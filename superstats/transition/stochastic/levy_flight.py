@@ -1,6 +1,8 @@
 """Lévy-flight transition models."""
 
 from typing import Dict, Any
+import warnings
+
 import numpy as np
 from numba import njit, prange
 
@@ -8,7 +10,7 @@ from .stochastic_transition import StochasticTransition, Prior
 
 
 @njit
-def _sample_alpha_stable(alpha: float, beta: float, scale: float) -> float:
+def _sample_alpha_stable(alpha: float, beta: float, scale: float, s0: bool = False) -> float:
     """Draw one symmetric-ish alpha-stable variate via Chambers-Mallows-Stuck.
 
     Parameters
@@ -20,6 +22,9 @@ def _sample_alpha_stable(alpha: float, beta: float, scale: float) -> float:
         Skewness in [-1, 1]. beta=0 is symmetric.
     scale : float
         Scale parameter (analogous to sigma for the increments).
+    s0    : bool, optional, default: False
+        If True, use Nolan's S0 parameterization (continuous in alpha).
+        Otherwise use S1, whose location jumps at alpha=1 when beta != 0.
 
     Returns
     -------
@@ -37,6 +42,8 @@ def _sample_alpha_stable(alpha: float, beta: float, scale: float) -> float:
             (np.pi / 2.0 + beta * u) * np.tan(u)
             - beta * np.log((np.pi / 2.0 * w * np.cos(u)) / (np.pi / 2.0 + beta * u))
         )
+        if s0:
+            return scale * x
         return scale * x + (2.0 / np.pi) * beta * scale * np.log(scale)
 
     zeta = beta * np.tan(np.pi * alpha / 2.0)
@@ -48,6 +55,9 @@ def _sample_alpha_stable(alpha: float, beta: float, scale: float) -> float:
         * (np.cos(u - alpha * (u + xi)) / w) ** ((1.0 - alpha) / alpha)
     )
 
+    if s0:
+        # S0 location: delta_0 = delta_1 + beta * scale * tan(pi * alpha / 2).
+        return scale * (x - zeta)
     return scale * x
 
 
@@ -58,6 +68,7 @@ def _sample_levy_flight(
     delta: np.ndarray,
     alpha: np.ndarray,
     beta: np.ndarray,
+    s0: bool = False,
 ) -> np.ndarray:
     """Vectorized Lévy-flight rollout across a batch, filled in place.
 
@@ -74,6 +85,8 @@ def _sample_levy_flight(
         Stability index in (0, 2], per trajectory.
     beta         : np.ndarray of shape (batch_size,)
         Skewness in [-1, 1], per trajectory.
+    s0           : bool, optional, default: False
+        If True, draw increments in the S0 parameterization instead of S1.
 
     Returns
     -------
@@ -84,7 +97,7 @@ def _sample_levy_flight(
 
     for b in prange(batch_size):
         for t in range(1, steps):
-            increment = delta[b] + _sample_alpha_stable(alpha[b], beta[b], sigma[b])
+            increment = delta[b] + _sample_alpha_stable(alpha[b], beta[b], sigma[b], s0)
             local_params[b, t] = local_params[b, t - 1] + increment
 
     return local_params
@@ -97,6 +110,7 @@ def _one_step_levy_flight(
     delta: float,
     alpha: float,
     beta: float,
+    s0: bool = False,
 ) -> float:
     """Advance a single Lévy-flight state by one step (scalar, JIT-compiled).
 
@@ -112,12 +126,14 @@ def _one_step_levy_flight(
         Stability index in (0, 2].
     beta  : float
         Skewness in [-1, 1].
+    s0    : bool, optional, default: False
+        If True, draw the increment in the S0 parameterization instead of S1.
 
     Returns
     -------
     x_next : float - the next latent state
     """
-    return x + delta + _sample_alpha_stable(alpha, beta, sigma)
+    return x + delta + _sample_alpha_stable(alpha, beta, sigma, s0)
 
 
 class LevyFlight(StochasticTransition):
@@ -140,6 +156,14 @@ class LevyFlight(StochasticTransition):
         Stability index in (0, 2] controlling tail heaviness.
     beta          : float or Prior or None, optional, default: None
         Skewness in [-1, 1]. Defaults to 0 (symmetric) if left unset.
+    parameterization : {"S1", "S0"}, optional, default: "S1"
+        Nolan's parameterization of the alpha-stable increments. For
+        `alpha != 1`, S1 increments equal S0 increments plus
+        `beta * sigma * tan(pi * alpha / 2)`, a shift that diverges as
+        `alpha` approaches 1, so S1 is discontinuous at `alpha = 1` when
+        `beta != 0`. S0 is continuous in `alpha`. Both agree when
+        `beta = 0`. A warning is issued when S1 is used with a nonzero
+        `beta` or a prior on `beta`.
 
     Notes
     -----
@@ -155,8 +179,13 @@ class LevyFlight(StochasticTransition):
         delta: float | Prior | None = None,
         alpha: float | Prior | None = None,
         beta: float | Prior | None = None,
+        parameterization: str = "S1",
     ):
         super().__init__(initial_prior)
+
+        if parameterization not in ("S0", "S1"):
+            raise ValueError(f"parameterization must be 'S0' or 'S1', got {parameterization!r}.")
+        self.parameterization = parameterization
 
         self.hyper_specs = {
             "sigma": sigma,
@@ -166,6 +195,15 @@ class LevyFlight(StochasticTransition):
         }
 
         self.transition_name = "levy"
+
+        beta_value, beta_inferred = self._resolve("beta", beta)
+        if parameterization == "S1" and (beta_inferred or beta_value != 0.0):
+            warnings.warn(
+                "LevyFlight with parameterization='S1' and a nonzero or random beta is discontinuous at "
+                "alpha = 1. Consider parameterization='S0' if alpha can be close to 1.",
+                UserWarning,
+                stacklevel=2,
+            )
 
     def sample(self, batch_size: int, num_steps: int) -> Dict[str, Any]:
         """Draw `batch_size` Lévy-flight trajectories of length `num_steps`.
@@ -207,6 +245,7 @@ class LevyFlight(StochasticTransition):
             delta,
             alpha,
             beta,
+            self.parameterization == "S0",
         )
 
         return {
@@ -235,4 +274,5 @@ class LevyFlight(StochasticTransition):
             params["delta"],
             params["alpha"],
             params.get("beta", 0.0),
+            self.parameterization == "S0",
         )
