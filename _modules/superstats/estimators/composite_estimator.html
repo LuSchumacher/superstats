@@ -1,0 +1,1638 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>superstats.estimators.composite_estimator &#8212; superstats</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../../../_static/documentation_options.js?v=e3a6060d"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/superstats/estimators/composite_estimator';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/superstats-square-dark.svg" class="logo__image only-light" alt="superstats - Home"/>
+    <img src="../../../_static/superstats-square-dark.svg" class="logo__image only-dark pst-js-only" alt="superstats - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../contributing.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/LuSchumacher/superstats" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../contributing.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/LuSchumacher/superstats" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">superstats.estimators.composite_estimator</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for superstats.estimators.composite_estimator</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Shared composition of a global posterior and a conditional sequence posterior.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">keras</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">bayesflow.adapters</span><span class="w"> </span><span class="kn">import</span> <span class="n">Adapter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bayesflow.estimators</span><span class="w"> </span><span class="kn">import</span> <span class="n">Estimator</span><span class="p">,</span> <span class="n">AutoregressiveEstimator</span><span class="p">,</span> <span class="n">BasicEstimator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bayesflow.networks</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecurrentNetwork</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bayesflow.networks.decoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecurrentDecoder</span><span class="p">,</span> <span class="n">TransformerDecoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bayesflow.networks.helpers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Standardization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bayesflow.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">filter_kwargs</span><span class="p">,</span> <span class="n">split_arrays</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bayesflow.utils.keras_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_seed</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bayesflow.utils.serialization</span><span class="w"> </span><span class="kn">import</span> <span class="n">serializable</span><span class="p">,</span> <span class="n">serialize</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">superstats.defaults</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DEFAULT_AUTOREGRESSIVE_DECODER_NETWORK</span><span class="p">,</span>
+    <span class="n">DEFAULT_FILTERING_DECODER_NETWORK</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="CompositeEstimator">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator">[docs]</a>
+<span class="nd">@serializable</span><span class="p">(</span><span class="s2">&quot;superstats.estimators&quot;</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CompositeEstimator</span><span class="p">(</span><span class="n">Estimator</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compose invariant and conditional time-varying posterior estimators.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    varying_inference_network : str or bayesflow.networks.InferenceNetwork, default: &quot;coupling&quot;</span>
+<span class="sd">        Conditional density network for the time-varying parameters.</span>
+<span class="sd">    invariant_inference_network : str or bayesflow.networks.InferenceNetwork, default: &quot;coupling&quot;</span>
+<span class="sd">        Separate conditional density network for the invariant parameters.</span>
+<span class="sd">        The two heads must use distinct network instances.</span>
+<span class="sd">    summary_network : str or keras.layers.Layer, default: &quot;recurrent&quot;</span>
+<span class="sd">        Observation encoder mapping (B, T, Dx) to (B, T, H), with known</span>
+<span class="sd">        conditions appended to its inputs when present. The default recurrent</span>
+<span class="sd">        encoder is bidirectional for smoothing and unidirectional for filtering.</span>
+<span class="sd">    invariant_pooling : keras.layers.Layer or None, optional, default: None</span>
+<span class="sd">        Pooling layer mapping encoded observations (B, T, H) to (B, G).</span>
+<span class="sd">        If None, use a masked mean with log(1 + valid sequence length)</span>
+<span class="sd">        appended, giving G = H + 1. Requires invariant targets.</span>
+<span class="sd">    adapter : bayesflow.adapters.Adapter or None, optional, default: None</span>
+<span class="sd">        Adapter mapping named data to the canonical keys described below.</span>
+<span class="sd">        If None, use an identity adapter. See `build_adapter` for named inputs.</span>
+<span class="sd">    mode : {&quot;smoothing&quot;, &quot;filtering&quot;}, optional, default: &quot;smoothing&quot;</span>
+<span class="sd">        Smoothing uses the complete observation sequence for each varying</span>
+<span class="sd">        factor. Filtering restricts each varying factor to its observation</span>
+<span class="sd">        prefix. The invariant head always uses the complete sequence.</span>
+<span class="sd">    standardize : str, sequence of str, or None, optional, default: &quot;all&quot;</span>
+<span class="sd">        Canonical variables to standardize: &quot;inference_variables&quot;,</span>
+<span class="sd">        &quot;invariant_variables&quot;, &quot;summary_variables&quot;, and &quot;inference_conditions&quot;.</span>
+<span class="sd">        &quot;all&quot; selects all four; None disables standardization. Each child</span>
+<span class="sd">        estimator standardizes its own targets.</span>
+<span class="sd">    decoder_network : keras.layers.Layer or None, optional, default: None</span>
+<span class="sd">        Decoder used when `joint` is True. Defaults to a TransformerDecoder</span>
+<span class="sd">        for smoothing or RecurrentDecoder for filtering. A custom filtering</span>
+<span class="sd">        decoder must be a RecurrentDecoder or declare supports_filtering=True.</span>
+<span class="sd">        Requires varying targets.</span>
+<span class="sd">    joint : bool, optional, default: False</span>
+<span class="sd">        If True, use an autoregressive sequence posterior. Otherwise, use</span>
+<span class="sd">        conditionally independent per-time posteriors given observations and</span>
+<span class="sd">        invariant parameters.</span>
+<span class="sd">    has_varying : bool, optional, default: True</span>
+<span class="sd">        Enable the time-varying target head.</span>
+<span class="sd">    has_invariant : bool, optional, default: True</span>
+<span class="sd">        Enable the invariant target head. At least one head must be enabled.</span>
+<span class="sd">        Disabled heads require their network argument to retain its default.</span>
+<span class="sd">    **kwargs</span>
+<span class="sd">        Additional arguments passed to the BayesFlow Estimator base class.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If the legacy `inference_network` constructor argument is supplied.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the mode, standardization keys, head configuration, network sharing,</span>
+<span class="sd">        or filtering decoder is invalid.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Canonical varying targets use &quot;inference_variables&quot; with shape (B, T, Dv),</span>
+<span class="sd">    invariant targets use &quot;invariant_variables&quot; with shape (B, Di), and</span>
+<span class="sd">    observations use &quot;summary_variables&quot; with shape (B, T, Dx). B denotes</span>
+<span class="sd">    datasets, T time steps, and Dv, Di, and Dx the respective feature counts.</span>
+<span class="sd">    Invariant targets are never tiled over time; they are broadcast only when</span>
+<span class="sd">    conditioning the varying head.</span>
+
+<span class="sd">    Filtering is conditional on the invariant parameters. Since the invariant</span>
+<span class="sd">    head sees the complete sequence, integrating its draws does not give strict</span>
+<span class="sd">    online filtering. That requires applying the complete estimator</span>
+<span class="sd">    separately to each observation prefix.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">varying_inference_network</span><span class="o">=</span><span class="s2">&quot;coupling&quot;</span><span class="p">,</span>
+        <span class="n">invariant_inference_network</span><span class="o">=</span><span class="s2">&quot;coupling&quot;</span><span class="p">,</span>
+        <span class="n">summary_network</span><span class="o">=</span><span class="s2">&quot;recurrent&quot;</span><span class="p">,</span>
+        <span class="n">invariant_pooling</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">adapter</span><span class="p">:</span> <span class="n">Adapter</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;smoothing&quot;</span><span class="p">,</span>
+        <span class="n">standardize</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">&quot;all&quot;</span><span class="p">,</span>
+        <span class="n">decoder_network</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">joint</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">has_varying</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">has_invariant</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the component networks using the class parameters.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="s2">&quot;inference_network&quot;</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Use varying_inference_network instead of inference_network.&quot;</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;smoothing&quot;</span><span class="p">,</span> <span class="s2">&quot;filtering&quot;</span><span class="p">}:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;mode must be &#39;smoothing&#39; or &#39;filtering&#39;.&quot;</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">has_varying</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">has_invariant</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;At least one target group is required.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">has_varying</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span>
+            <span class="nb">isinstance</span><span class="p">(</span><span class="n">varying_inference_network</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">varying_inference_network</span> <span class="o">==</span> <span class="s2">&quot;coupling&quot;</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;varying_inference_network requires varying targets.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">has_invariant</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span>
+            <span class="nb">isinstance</span><span class="p">(</span><span class="n">invariant_inference_network</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">invariant_inference_network</span> <span class="o">==</span> <span class="s2">&quot;coupling&quot;</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;invariant_inference_network requires invariant targets.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">has_varying</span> <span class="ow">and</span> <span class="n">decoder_network</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;decoder_network requires varying targets.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">has_invariant</span> <span class="ow">and</span> <span class="n">invariant_pooling</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;invariant_pooling requires invariant targets.&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">has_varying</span> <span class="o">=</span> <span class="n">has_varying</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span> <span class="o">=</span> <span class="n">has_invariant</span>
+
+        <span class="kn">from</span><span class="w"> </span><span class="nn">superstats.utils.dispatch</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_embedding_network</span><span class="p">,</span> <span class="n">find_inference_network</span>
+
+        <span class="n">varying_inference_network</span> <span class="o">=</span> <span class="n">find_inference_network</span><span class="p">(</span><span class="n">varying_inference_network</span><span class="p">)</span> <span class="k">if</span> <span class="n">has_varying</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">invariant_inference_network</span> <span class="o">=</span> <span class="n">find_inference_network</span><span class="p">(</span><span class="n">invariant_inference_network</span><span class="p">)</span> <span class="k">if</span> <span class="n">has_invariant</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">has_varying</span> <span class="ow">and</span> <span class="n">has_invariant</span> <span class="ow">and</span> <span class="n">varying_inference_network</span> <span class="ow">is</span> <span class="n">invariant_inference_network</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;The two inference heads must be separate network instances.&quot;</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">joint</span> <span class="ow">and</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;filtering&quot;</span> <span class="ow">and</span> <span class="n">decoder_network</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">decoder_network</span><span class="p">,</span> <span class="n">RecurrentDecoder</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">getattr</span><span class="p">(</span>
+                <span class="n">decoder_network</span><span class="p">,</span> <span class="s2">&quot;supports_filtering&quot;</span><span class="p">,</span> <span class="kc">False</span>
+            <span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;Joint filtering requires RecurrentDecoder or a custom decoder declaring &quot;</span>
+                    <span class="s2">&quot;supports_filtering=True. TransformerDecoder has unrestricted cross-attention.&quot;</span>
+                <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">=</span> <span class="n">mode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">joint</span> <span class="o">=</span> <span class="n">joint</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">adapter</span> <span class="o">=</span> <span class="n">adapter</span> <span class="k">if</span> <span class="n">adapter</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">Adapter</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">summary_network</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">summary_network</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;recurrent&quot;</span><span class="p">:</span>
+            <span class="n">summary_network</span> <span class="o">=</span> <span class="n">find_embedding_network</span><span class="p">(</span><span class="n">summary_network</span><span class="p">,</span> <span class="n">bidirectional</span><span class="o">=</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;smoothing&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">summary_network</span> <span class="o">=</span> <span class="n">find_embedding_network</span><span class="p">(</span><span class="n">summary_network</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">summary_network</span> <span class="o">=</span> <span class="n">summary_network</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">invariant_pooling</span> <span class="o">=</span> <span class="n">invariant_pooling</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_standardize</span> <span class="o">=</span> <span class="n">standardize</span>
+        <span class="n">keys</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">,</span> <span class="s2">&quot;invariant_variables&quot;</span><span class="p">,</span> <span class="s2">&quot;summary_variables&quot;</span><span class="p">,</span> <span class="s2">&quot;inference_conditions&quot;</span><span class="p">}</span>
+        <span class="n">selected</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">keys</span> <span class="k">if</span> <span class="n">standardize</span> <span class="o">==</span> <span class="s2">&quot;all&quot;</span> <span class="k">else</span> <span class="nb">set</span><span class="p">([</span><span class="n">standardize</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">standardize</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">standardize</span> <span class="ow">or</span> <span class="p">[])</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">selected</span> <span class="o">-</span> <span class="n">keys</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unknown standardization variables: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">selected</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">keys</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">standardizer</span> <span class="o">=</span> <span class="n">Standardization</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">selected</span> <span class="o">&amp;</span> <span class="p">{</span><span class="s2">&quot;summary_variables&quot;</span><span class="p">,</span> <span class="s2">&quot;inference_conditions&quot;</span><span class="p">}))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">invariant_estimator</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">BasicEstimator</span><span class="p">(</span>
+                <span class="n">inference_network</span><span class="o">=</span><span class="n">invariant_inference_network</span><span class="p">,</span>
+                <span class="n">standardize</span><span class="o">=</span><span class="s2">&quot;inference_variables&quot;</span> <span class="k">if</span> <span class="s2">&quot;invariant_variables&quot;</span> <span class="ow">in</span> <span class="n">selected</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">has_invariant</span>
+            <span class="k">else</span> <span class="kc">None</span>
+        <span class="p">)</span>
+        <span class="n">sequence_standardize</span> <span class="o">=</span> <span class="s2">&quot;inference_variables&quot;</span> <span class="k">if</span> <span class="s2">&quot;inference_variables&quot;</span> <span class="ow">in</span> <span class="n">selected</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">has_varying</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sequence_estimator</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">elif</span> <span class="n">joint</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">decoder_network</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;filtering&quot;</span><span class="p">:</span>
+                    <span class="n">decoder_network</span> <span class="o">=</span> <span class="n">RecurrentDecoder</span><span class="p">(</span><span class="o">**</span><span class="n">DEFAULT_FILTERING_DECODER_NETWORK</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">decoder_network</span> <span class="o">=</span> <span class="n">TransformerDecoder</span><span class="p">(</span><span class="o">**</span><span class="n">DEFAULT_AUTOREGRESSIVE_DECODER_NETWORK</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sequence_estimator</span> <span class="o">=</span> <span class="n">AutoregressiveEstimator</span><span class="p">(</span>
+                <span class="n">inference_network</span><span class="o">=</span><span class="n">varying_inference_network</span><span class="p">,</span>
+                <span class="n">encoder_network</span><span class="o">=</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Identity</span><span class="p">(),</span>
+                <span class="n">decoder_network</span><span class="o">=</span><span class="n">decoder_network</span><span class="p">,</span>
+                <span class="n">standardize</span><span class="o">=</span><span class="n">sequence_standardize</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sequence_estimator</span> <span class="o">=</span> <span class="n">BasicEstimator</span><span class="p">(</span>
+                <span class="n">inference_network</span><span class="o">=</span><span class="n">varying_inference_network</span><span class="p">,</span> <span class="n">standardize</span><span class="o">=</span><span class="n">sequence_standardize</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">has_distribution</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seed_generator</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">SeedGenerator</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_data_shapes</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inference_network</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;bayesflow.networks.InferenceNetwork: Varying head, or invariant head if varying targets are disabled.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">varying_inference_network</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">invariant_inference_network</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">varying_inference_network</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;bayesflow.networks.InferenceNetwork or None: Density network for enabled varying targets.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sequence_estimator</span><span class="o">.</span><span class="n">inference_network</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_varying</span> <span class="k">else</span> <span class="kc">None</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">invariant_inference_network</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;bayesflow.networks.InferenceNetwork or None: Density network for enabled invariant targets.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">invariant_estimator</span><span class="o">.</span><span class="n">inference_network</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span> <span class="k">else</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="CompositeEstimator.build_adapter">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator.build_adapter">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build_adapter</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span>
+        <span class="n">inference_variables</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">invariant_variables</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">summary_variables</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+        <span class="n">inference_conditions</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">sample_weight</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">summary_mask</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">summary_attention_mask</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">inference_mask</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">inference_attention_mask</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Adapter</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Build an adapter for named varying targets, invariant targets, and observations.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        inference_variables : str, sequence of str, or None</span>
+<span class="sd">            Names of varying targets, each shaped (B, T) or (B, T, D).</span>
+<span class="sd">            Pass None for an absent head and set has_varying=False in the</span>
+<span class="sd">            constructor.</span>
+<span class="sd">        invariant_variables : str, sequence of str, or None</span>
+<span class="sd">            Names of invariant targets, each shaped (B, D), including D=1.</span>
+<span class="sd">            Pass None for an absent head and set has_invariant=False in the</span>
+<span class="sd">            constructor. Names must not overlap with varying targets.</span>
+<span class="sd">        summary_variables : str or sequence of str</span>
+<span class="sd">            Nonempty observation names, each shaped (B, T) or (B, T, D).</span>
+<span class="sd">        inference_conditions : str, sequence of str, or None, optional, default: None</span>
+<span class="sd">            Names of known conditions shaped (B, C) or (B, T, C). Conditions</span>
+<span class="sd">            are concatenated along their last axis and must have compatible</span>
+<span class="sd">            leading dimensions.</span>
+<span class="sd">        sample_weight : str or None, optional, default: None</span>
+<span class="sd">            Name of dataset weights shaped (B,).</span>
+<span class="sd">        summary_mask : str or None, optional, default: None</span>
+<span class="sd">            Name of the observation padding mask shaped (B, T), with True</span>
+<span class="sd">            indicating valid time steps.</span>
+<span class="sd">        summary_attention_mask : str or None, optional, default: None</span>
+<span class="sd">            Name of the attention mask forwarded to the summary network.</span>
+<span class="sd">        inference_mask : str or None, optional, default: None</span>
+<span class="sd">            Name of the target padding mask shaped (B, T), with True</span>
+<span class="sd">            indicating valid time steps for the varying objective.</span>
+<span class="sd">        inference_attention_mask : str or None, optional, default: None</span>
+<span class="sd">            Name of the attention mask forwarded to the varying head.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        adapter : bayesflow.adapters.Adapter</span>
+<span class="sd">            Adapter concatenating each group into its canonical key and</span>
+<span class="sd">            preserving only requested keys. BayesFlow casts the output to</span>
+<span class="sd">            the configured Keras floating-point dtype.</span>
+<span class="sd">            Inverse adaptation restores named variables and their dimensions.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If both target groups or the observations are empty, or if target</span>
+<span class="sd">            names overlap.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">varying</span> <span class="o">=</span> <span class="p">[</span><span class="n">inference_variables</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inference_variables</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">inference_variables</span> <span class="ow">or</span> <span class="p">[])</span>
+        <span class="n">invariant</span> <span class="o">=</span> <span class="p">[</span><span class="n">invariant_variables</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">invariant_variables</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">invariant_variables</span> <span class="ow">or</span> <span class="p">[])</span>
+        <span class="n">observations</span> <span class="o">=</span> <span class="p">[</span><span class="n">summary_variables</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">summary_variables</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">summary_variables</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">varying</span> <span class="ow">or</span> <span class="n">invariant</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">observations</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;At least one target group and observations must be nonempty.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">varying</span><span class="p">)</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">invariant</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Varying and invariant target names must not overlap.&quot;</span><span class="p">)</span>
+        <span class="n">adapter</span> <span class="o">=</span> <span class="n">Adapter</span><span class="p">()</span><span class="o">.</span><span class="n">to_array</span><span class="p">()</span>
+        <span class="n">adapter</span><span class="o">.</span><span class="n">as_time_series</span><span class="p">(</span><span class="n">varying</span> <span class="o">+</span> <span class="n">observations</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">varying</span><span class="p">:</span>
+            <span class="n">adapter</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">varying</span><span class="p">,</span> <span class="n">into</span><span class="o">=</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">invariant</span><span class="p">:</span>
+            <span class="n">adapter</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">invariant</span><span class="p">,</span> <span class="n">into</span><span class="o">=</span><span class="s2">&quot;invariant_variables&quot;</span><span class="p">)</span>
+        <span class="n">adapter</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">observations</span><span class="p">,</span> <span class="n">into</span><span class="o">=</span><span class="s2">&quot;summary_variables&quot;</span><span class="p">)</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;summary_variables&quot;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">varying</span><span class="p">:</span>
+            <span class="n">keep</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">invariant</span><span class="p">:</span>
+            <span class="n">keep</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;invariant_variables&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">inference_conditions</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">conditions</span> <span class="o">=</span> <span class="p">[</span><span class="n">inference_conditions</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inference_conditions</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">inference_conditions</span><span class="p">)</span>
+            <span class="n">adapter</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">conditions</span><span class="p">,</span> <span class="n">into</span><span class="o">=</span><span class="s2">&quot;inference_conditions&quot;</span><span class="p">)</span>
+            <span class="n">keep</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;inference_conditions&quot;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">{</span>
+            <span class="s2">&quot;sample_weight&quot;</span><span class="p">:</span> <span class="n">sample_weight</span><span class="p">,</span>
+            <span class="s2">&quot;summary_mask&quot;</span><span class="p">:</span> <span class="n">summary_mask</span><span class="p">,</span>
+            <span class="s2">&quot;summary_attention_mask&quot;</span><span class="p">:</span> <span class="n">summary_attention_mask</span><span class="p">,</span>
+            <span class="s2">&quot;inference_mask&quot;</span><span class="p">:</span> <span class="n">inference_mask</span><span class="p">,</span>
+            <span class="s2">&quot;inference_attention_mask&quot;</span><span class="p">:</span> <span class="n">inference_attention_mask</span><span class="p">,</span>
+        <span class="p">}</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">adapter</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+                <span class="n">keep</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">adapter</span><span class="o">.</span><span class="n">keep</span><span class="p">(</span><span class="n">keep</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_shapes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_shapes</span><span class="p">,</span> <span class="n">targets</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check canonical batch, time, target, and mask dimensions.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        data_shapes : mapping of str to tuple</span>
+<span class="sd">            Shapes of adapted tensors. Observations must be (B, T, Dx), known</span>
+<span class="sd">            conditions (B, C) or (B, T, C), and padding masks (B, T).</span>
+<span class="sd">        targets : bool, optional, default: True</span>
+<span class="sd">            Also require enabled varying targets shaped (B, T, Dv) and</span>
+<span class="sd">            invariant targets shaped (B, Di).</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If required arrays are absent, the observation sequence is empty,</span>
+<span class="sd">            or batch and time dimensions are incompatible.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">summary</span> <span class="o">=</span> <span class="n">data_shapes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;summary_variables&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">summary</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;summary_variables must have shape (B, T, Dx).&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">summary</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;The observation sequence must not be empty.&quot;</span><span class="p">)</span>
+        <span class="n">conditions</span> <span class="o">=</span> <span class="n">data_shapes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;inference_conditions&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">conditions</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">conditions</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="n">conditions</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">summary</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="ow">or</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">conditions</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span> <span class="ow">and</span> <span class="n">conditions</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">summary</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;inference_conditions must have shape (B, C) or (B, T, C).&quot;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;summary_mask&quot;</span><span class="p">,</span> <span class="s2">&quot;inference_mask&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">data_shapes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">data_shapes</span><span class="p">[</span><span class="n">key</span><span class="p">])</span> <span class="o">!=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">summary</span><span class="p">[:</span><span class="mi">2</span><span class="p">]):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> must have shape (B, T).&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">targets</span><span class="p">:</span>
+            <span class="n">varying</span> <span class="o">=</span> <span class="n">data_shapes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">)</span>
+            <span class="n">invariant</span> <span class="o">=</span> <span class="n">data_shapes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;invariant_variables&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_varying</span> <span class="ow">and</span> <span class="p">(</span><span class="n">varying</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">varying</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span> <span class="ow">or</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">varying</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span> <span class="o">!=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">summary</span><span class="p">[:</span><span class="mi">2</span><span class="p">])):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;inference_variables must have shape (B, T, Dv), aligned with observations.&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span> <span class="ow">and</span> <span class="p">(</span><span class="n">invariant</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">invariant</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">invariant</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">summary</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;invariant_variables must have shape (B, Di); tiled invariant targets are not supported.&quot;</span>
+                <span class="p">)</span>
+
+<div class="viewcode-block" id="CompositeEstimator.build">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator.build">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_shapes</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Build the encoder, pooling layer, standardizers, and enabled heads.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        data_shapes : mapping of str to tuple</span>
+<span class="sd">            Shapes of adapted training arrays using the canonical keys.</span>
+<span class="sd">            Both observations and all enabled target groups are required.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If input shapes are invalid, the summary network does not return</span>
+<span class="sd">            (B, T, H), or invariant pooling does not return (B, G).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_validate_shapes</span><span class="p">(</span><span class="n">data_shapes</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_data_shapes</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">data_shapes</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">standardizer</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">data_shapes</span><span class="p">)</span>
+        <span class="n">summary_shape</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">data_shapes</span><span class="p">[</span><span class="s2">&quot;summary_variables&quot;</span><span class="p">])</span>
+        <span class="n">known_shape</span> <span class="o">=</span> <span class="n">data_shapes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;inference_conditions&quot;</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">known_shape</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">summary_shape</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">summary_shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">summary_shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">known_shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">summary_network</span><span class="o">.</span><span class="n">built</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">summary_network</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">summary_shape</span><span class="p">)</span>
+        <span class="n">feature_shape</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">summary_network</span><span class="o">.</span><span class="n">compute_output_shape</span><span class="p">(</span><span class="n">summary_shape</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">feature_shape</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span> <span class="ow">or</span> <span class="n">feature_shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">!=</span> <span class="n">summary_shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;summary_network must return one feature vector per observation: (B, T, H).&quot;</span><span class="p">)</span>
+        <span class="n">pooled_shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">feature_shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">feature_shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">invariant_pooling</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">invariant_pooling</span><span class="o">.</span><span class="n">built</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">invariant_pooling</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">feature_shape</span><span class="p">)</span>
+            <span class="n">pooled_shape</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">invariant_pooling</span><span class="o">.</span><span class="n">compute_output_shape</span><span class="p">(</span><span class="n">feature_shape</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pooled_shape</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">pooled_shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">summary_shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;invariant_pooling must map (B, T, H) to (B, G).&quot;</span><span class="p">)</span>
+
+        <span class="n">invariant_shape</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">data_shapes</span><span class="p">[</span><span class="s2">&quot;invariant_variables&quot;</span><span class="p">])</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">invariant_estimator</span><span class="o">.</span><span class="n">build</span><span class="p">(</span>
+                <span class="p">{</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">:</span> <span class="n">invariant_shape</span><span class="p">,</span> <span class="s2">&quot;inference_conditions&quot;</span><span class="p">:</span> <span class="n">pooled_shape</span><span class="p">}</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_varying</span><span class="p">:</span>
+            <span class="n">sequence_shapes</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">data_shapes</span><span class="p">[</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">])}</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">joint</span><span class="p">:</span>
+                <span class="n">sequence_shapes</span><span class="p">[</span><span class="s2">&quot;summary_variables&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">feature_shape</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span><span class="p">:</span>
+                    <span class="n">sequence_shapes</span><span class="p">[</span><span class="s2">&quot;inference_conditions&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">invariant_shape</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">sequence_shapes</span><span class="p">[</span><span class="s2">&quot;inference_conditions&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="o">*</span><span class="n">feature_shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+                    <span class="n">feature_shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">invariant_shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span> <span class="k">else</span> <span class="mi">0</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sequence_estimator</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">sequence_shapes</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">built</span> <span class="o">=</span> <span class="kc">True</span></div>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_tensorize</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert leaves of a nested data structure to backend tensors.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        data : nested structure of array-like</span>
+<span class="sd">            Arrays to convert using the active Keras backend.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        tensors : nested structure of tensors</span>
+<span class="sd">            Converted arrays with the same structure as `data`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">keras</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">map_structure</span><span class="p">(</span><span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">convert_to_tensor</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_call_summary</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">attention_mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Call the encoder with the mask arguments supported by its signature.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        inputs : tensor</span>
+<span class="sd">            Encoder inputs shaped (B, T, D), including any known conditions.</span>
+<span class="sd">        mask : tensor or None, optional, default: None</span>
+<span class="sd">            Observation padding mask shaped (B, T).</span>
+<span class="sd">        attention_mask : tensor or None, optional, default: None</span>
+<span class="sd">            Attention mask compatible with the encoder.</span>
+<span class="sd">        training : bool, optional, default: False</span>
+<span class="sd">            Whether the encoder runs in training mode.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        features : tensor</span>
+<span class="sd">            Encoded observations shaped (B, T, H).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;training&quot;</span><span class="p">:</span> <span class="n">training</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">mask</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;mask&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">mask</span>
+        <span class="k">if</span> <span class="n">attention_mask</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;attention_mask&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">attention_mask</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">summary_network</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="o">**</span><span class="n">filter_kwargs</span><span class="p">(</span><span class="n">kwargs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">summary_network</span><span class="o">.</span><span class="n">call</span><span class="p">))</span>
+
+<div class="viewcode-block" id="CompositeEstimator.pool_invariants">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator.pool_invariants">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pool_invariants</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Pool the complete encoded sequence for the invariant head.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        features : tensor</span>
+<span class="sd">            Encoded observations shaped (B, T, H).</span>
+<span class="sd">        mask : tensor or None, optional, default: None</span>
+<span class="sd">            Padding mask shaped (B, T), with True indicating valid steps.</span>
+<span class="sd">            If None, all steps contribute.</span>
+<span class="sd">        training : bool, optional, default: False</span>
+<span class="sd">            Training flag forwarded to a custom pooling layer when supported.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pooled : tensor</span>
+<span class="sd">            Invariant features shaped (B, G). Without a custom pooling layer,</span>
+<span class="sd">            G = H + 1: the masked mean followed by log(1 + valid length).</span>
+<span class="sd">            Fully masked sequences produce zeros under the default pooling.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">invariant_pooling</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;training&quot;</span><span class="p">:</span> <span class="n">training</span><span class="p">}</span>
+            <span class="k">if</span> <span class="n">mask</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;mask&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">mask</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">invariant_pooling</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="o">**</span><span class="n">filter_kwargs</span><span class="p">(</span><span class="n">kwargs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">invariant_pooling</span><span class="o">.</span><span class="n">call</span><span class="p">))</span>
+        <span class="n">weights</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">features</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">mask</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">weights</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">mask</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">features</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">valid</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="s2">&quot;bool&quot;</span><span class="p">),</span> <span class="n">features</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">mean</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">valid</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">mean</span><span class="p">,</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">count</span><span class="p">)],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="s2">&quot;inference&quot;</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Standardize observations and compute sequence and invariant features.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        data : mapping of str to tensor</span>
+<span class="sd">            Canonical observations, optional known conditions, and masks.</span>
+<span class="sd">        stage : str, optional, default: &quot;inference&quot;</span>
+<span class="sd">            Stage forwarded to standardization. The encoder and pooling layer</span>
+<span class="sd">            run in training mode only when this equals &quot;training&quot;.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        features : tensor</span>
+<span class="sd">            Sequence features shaped (B, T, H). In filtering mode, causal</span>
+<span class="sd">            encoders run once; other encoders are evaluated on prefixes.</span>
+<span class="sd">        pooled : tensor or None</span>
+<span class="sd">            Features shaped (B, G) pooled from the complete sequence, or None</span>
+<span class="sd">            when the invariant head is disabled.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;summary_mask&quot;</span><span class="p">)</span>
+        <span class="n">inputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">standardizer</span><span class="o">.</span><span class="n">maybe_standardize</span><span class="p">(</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">&quot;summary_variables&quot;</span><span class="p">],</span> <span class="n">key</span><span class="o">=</span><span class="s2">&quot;summary_variables&quot;</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="n">stage</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span>
+        <span class="p">)</span>
+        <span class="n">known</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">standardizer</span><span class="o">.</span><span class="n">maybe_standardize</span><span class="p">(</span>
+            <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;inference_conditions&quot;</span><span class="p">),</span>
+            <span class="n">key</span><span class="o">=</span><span class="s2">&quot;inference_conditions&quot;</span><span class="p">,</span>
+            <span class="n">stage</span><span class="o">=</span><span class="n">stage</span><span class="p">,</span>
+            <span class="n">mask</span><span class="o">=</span><span class="n">mask</span>
+            <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;inference_conditions&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;inference_conditions&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span>
+            <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">known</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">known</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="n">known</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">known</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:],</span> <span class="p">(</span><span class="o">*</span><span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">inputs</span><span class="p">)[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">known</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+            <span class="n">inputs</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">inputs</span><span class="p">,</span> <span class="n">known</span><span class="p">],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">attention_mask</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;summary_attention_mask&quot;</span><span class="p">)</span>
+        <span class="n">features</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call_summary</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">,</span> <span class="n">attention_mask</span><span class="o">=</span><span class="n">attention_mask</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="n">stage</span> <span class="o">==</span> <span class="s2">&quot;training&quot;</span><span class="p">)</span>
+        <span class="n">pooled</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pool_invariants</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="n">stage</span> <span class="o">==</span> <span class="s2">&quot;training&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span> <span class="k">else</span> <span class="kc">None</span>
+
+        <span class="c1"># A causal encoder can process the sequence once. Other encoders must</span>
+        <span class="c1"># see each prefix separately so varying factors cannot use future data.</span>
+        <span class="n">causal</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">summary_network</span><span class="p">,</span> <span class="n">RecurrentNetwork</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">summary_network</span><span class="o">.</span><span class="n">bidirectional</span>
+        <span class="p">)</span> <span class="ow">or</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">summary_network</span><span class="p">,</span> <span class="s2">&quot;supports_filtering&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;filtering&quot;</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_varying</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">causal</span><span class="p">:</span>
+            <span class="n">prefix_features</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">stop</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">inputs</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+                <span class="n">prefix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call_summary</span><span class="p">(</span>
+                    <span class="n">inputs</span><span class="p">[:,</span> <span class="p">:</span><span class="n">stop</span><span class="p">],</span>
+                    <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">[:,</span> <span class="p">:</span><span class="n">stop</span><span class="p">]</span> <span class="k">if</span> <span class="n">mask</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="n">attention_mask</span><span class="o">=</span><span class="n">attention_mask</span><span class="p">[:,</span> <span class="p">:</span><span class="n">stop</span><span class="p">]</span> <span class="k">if</span> <span class="n">attention_mask</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="n">training</span><span class="o">=</span><span class="n">stage</span> <span class="o">==</span> <span class="s2">&quot;training&quot;</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="n">prefix_features</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">prefix</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">:])</span>
+            <span class="n">features</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="o">*</span><span class="n">prefix_features</span><span class="p">,</span> <span class="n">features</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">:]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">features</span><span class="p">,</span> <span class="n">pooled</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_sequence_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">invariant</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Arrange encoded observations and invariants for the varying head.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        data : mapping of str to tensor</span>
+<span class="sd">            Canonical data containing any available varying targets and masks.</span>
+<span class="sd">        features : tensor</span>
+<span class="sd">            Sequence features shaped (B, T, H).</span>
+<span class="sd">        invariant : tensor or None</span>
+<span class="sd">            Paired invariant targets or draws shaped (B, Di).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        sequence_data : dict of str to tensor</span>
+<span class="sd">            For autoregressive estimation, features become summary variables</span>
+<span class="sd">            and invariants become conditions. For marginal estimation,</span>
+<span class="sd">            invariants are broadcast across time and appended to features as</span>
+<span class="sd">            conditions. Available target and attention masks are preserved.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">key</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">,</span> <span class="s2">&quot;inference_mask&quot;</span><span class="p">,</span> <span class="s2">&quot;inference_attention_mask&quot;</span><span class="p">,</span> <span class="s2">&quot;summary_mask&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">data</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">joint</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">[</span><span class="s2">&quot;summary_variables&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">features</span>
+            <span class="k">if</span> <span class="n">invariant</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;inference_conditions&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">invariant</span>
+        <span class="k">elif</span> <span class="n">invariant</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">broadcast</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span>
+                <span class="n">invariant</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:],</span> <span class="p">(</span><span class="o">*</span><span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">features</span><span class="p">)[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">invariant</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+            <span class="p">)</span>
+            <span class="n">result</span><span class="p">[</span><span class="s2">&quot;inference_conditions&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">features</span><span class="p">,</span> <span class="n">broadcast</span><span class="p">],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;summary_mask&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">[</span><span class="s2">&quot;inference_conditions&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">features</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;summary_mask&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">result</span>
+
+<div class="viewcode-block" id="CompositeEstimator.compute_metrics">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator.compute_metrics">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_metrics</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">summary_variables</span><span class="p">,</span>
+        <span class="n">inference_variables</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">invariant_variables</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">inference_conditions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">sample_weight</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">summary_mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">summary_attention_mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">inference_mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">inference_attention_mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">stage</span><span class="o">=</span><span class="s2">&quot;training&quot;</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the enabled heads&#39; metrics and combined training objective.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        summary_variables : array-like</span>
+<span class="sd">            Adapted observations shaped (B, T, Dx).</span>
+<span class="sd">        inference_variables : array-like or None, optional, default: None</span>
+<span class="sd">            Varying targets shaped (B, T, Dv). Required when the varying head</span>
+<span class="sd">            is enabled.</span>
+<span class="sd">        invariant_variables : array-like or None, optional, default: None</span>
+<span class="sd">            Invariant targets shaped (B, Di). Required when the invariant head</span>
+<span class="sd">            is enabled; tiled targets are not supported.</span>
+<span class="sd">        inference_conditions : array-like or None, optional, default: None</span>
+<span class="sd">            Known conditions shaped (B, C) or (B, T, C), appended to encoder</span>
+<span class="sd">            inputs after standardization.</span>
+<span class="sd">        sample_weight : array-like or None, optional, default: None</span>
+<span class="sd">            Dataset weights shaped (B,). Broadcast over time for the varying</span>
+<span class="sd">            head and multiplied by `inference_mask` when present.</span>
+<span class="sd">        summary_mask : array-like or None, optional, default: None</span>
+<span class="sd">            Observation padding mask shaped (B, T), with True indicating valid</span>
+<span class="sd">            steps. Used for observation standardization, encoding, and pooling.</span>
+<span class="sd">        summary_attention_mask : array-like or None, optional, default: None</span>
+<span class="sd">            Attention mask forwarded to the summary network when supported.</span>
+<span class="sd">        inference_mask : array-like or None, optional, default: None</span>
+<span class="sd">            Target padding mask shaped (B, T), with True indicating steps</span>
+<span class="sd">            included in the varying objective.</span>
+<span class="sd">        inference_attention_mask : array-like or None, optional, default: None</span>
+<span class="sd">            Attention mask forwarded to the varying estimator.</span>
+<span class="sd">        stage : str, optional, default: &quot;training&quot;</span>
+<span class="sd">            Stage passed to standardization and both child estimators,</span>
+<span class="sd">            typically &quot;training&quot;, &quot;validation&quot;, or &quot;inference&quot;.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        metrics : dict of str to tensor</span>
+<span class="sd">            Child metrics prefixed with &quot;varying/&quot; or &quot;invariant/&quot;, plus the</span>
+<span class="sd">            combined &quot;loss&quot; and layer-loss metrics. Child layer losses are</span>
+<span class="sd">            removed before combining objectives and included once through the</span>
+<span class="sd">            parent model&#39;s layer losses.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        Inputs are already adapted; this method does not apply `adapter`.</span>
+<span class="sd">        An unbuilt estimator is built from the supplied tensor shapes.</span>
+<span class="sd">        Child objectives retain their native BayesFlow reductions. The varying</span>
+<span class="sd">        training objective is generally averaged over time, whereas `log_prob`</span>
+<span class="sd">        sums the sequence log densities.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tensorize</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="n">key</span><span class="p">:</span> <span class="n">value</span>
+                <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">{</span>
+                    <span class="s2">&quot;inference_variables&quot;</span><span class="p">:</span> <span class="n">inference_variables</span><span class="p">,</span>
+                    <span class="s2">&quot;invariant_variables&quot;</span><span class="p">:</span> <span class="n">invariant_variables</span><span class="p">,</span>
+                    <span class="s2">&quot;summary_variables&quot;</span><span class="p">:</span> <span class="n">summary_variables</span><span class="p">,</span>
+                    <span class="s2">&quot;inference_conditions&quot;</span><span class="p">:</span> <span class="n">inference_conditions</span><span class="p">,</span>
+                    <span class="s2">&quot;summary_mask&quot;</span><span class="p">:</span> <span class="n">summary_mask</span><span class="p">,</span>
+                    <span class="s2">&quot;summary_attention_mask&quot;</span><span class="p">:</span> <span class="n">summary_attention_mask</span><span class="p">,</span>
+                    <span class="s2">&quot;inference_mask&quot;</span><span class="p">:</span> <span class="n">inference_mask</span><span class="p">,</span>
+                    <span class="s2">&quot;inference_attention_mask&quot;</span><span class="p">:</span> <span class="n">inference_attention_mask</span><span class="p">,</span>
+                <span class="p">}</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">built</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">keras</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">map_structure</span><span class="p">(</span><span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">data</span><span class="p">))</span>
+
+        <span class="n">features</span><span class="p">,</span> <span class="n">pooled</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_encode</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="n">stage</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">sample_weight</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">sample_weight</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">convert_to_tensor</span><span class="p">(</span><span class="n">sample_weight</span><span class="p">)</span>
+
+        <span class="n">invariant_metrics</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">invariant_estimator</span><span class="o">.</span><span class="n">compute_metrics</span><span class="p">(</span>
+                <span class="n">inference_variables</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;invariant_variables&quot;</span><span class="p">],</span>
+                <span class="n">inference_conditions</span><span class="o">=</span><span class="n">pooled</span><span class="p">,</span>
+                <span class="n">sample_weight</span><span class="o">=</span><span class="n">sample_weight</span><span class="p">,</span>
+                <span class="n">stage</span><span class="o">=</span><span class="n">stage</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span>
+            <span class="k">else</span> <span class="p">{}</span>
+        <span class="p">)</span>
+
+        <span class="n">sequence_weight</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">sample_weight</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">sample_weight</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">inference_mask</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">mask</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;inference_mask&quot;</span><span class="p">],</span> <span class="n">features</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="n">sequence_weight</span> <span class="o">=</span> <span class="n">mask</span> <span class="k">if</span> <span class="n">sequence_weight</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">sequence_weight</span> <span class="o">*</span> <span class="n">mask</span>
+
+        <span class="n">sequence_metrics</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sequence_estimator</span><span class="o">.</span><span class="n">compute_metrics</span><span class="p">(</span>
+                <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">_sequence_data</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;invariant_variables&quot;</span><span class="p">)),</span>
+                <span class="n">sample_weight</span><span class="o">=</span><span class="n">sequence_weight</span><span class="p">,</span>
+                <span class="n">stage</span><span class="o">=</span><span class="n">stage</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_varying</span>
+            <span class="k">else</span> <span class="p">{}</span>
+        <span class="p">)</span>
+
+        <span class="n">metrics</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">value</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">head</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">&quot;invariant&quot;</span><span class="p">,</span> <span class="n">invariant_metrics</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;varying&quot;</span><span class="p">,</span> <span class="n">sequence_metrics</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">head</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="p">}</span>
+
+        <span class="n">loss</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">head</span><span class="p">[</span><span class="s2">&quot;loss&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">head</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;layer_loss&quot;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">head</span> <span class="ow">in</span> <span class="p">(</span><span class="n">invariant_metrics</span><span class="p">,</span> <span class="n">sequence_metrics</span><span class="p">)</span> <span class="k">if</span> <span class="n">head</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">metrics</span> <span class="o">|</span> <span class="bp">self</span><span class="o">.</span><span class="n">_with_layer_losses</span><span class="p">(</span><span class="n">loss</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_batch_size_from_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read the batch size from canonical observations.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        data : mapping of str to tensor</span>
+<span class="sd">            Adapted data containing &quot;summary_variables&quot; shaped (B, T, Dx).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        batch_size : int or scalar tensor</span>
+<span class="sd">            Observation batch size B, regardless of the enabled target heads.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;summary_variables&quot;</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+
+<div class="viewcode-block" id="CompositeEstimator.fit">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator.fit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Train the estimator using its configured adapter.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        *args</span>
+<span class="sd">            Positional arguments forwarded to BayesFlow&#39;s `Estimator.fit`,</span>
+<span class="sd">            subject to that method&#39;s signature.</span>
+<span class="sd">        **kwargs</span>
+<span class="sd">            Dataset or simulator configuration and training options forwarded</span>
+<span class="sd">            to `Estimator.fit`. Any supplied adapter is replaced by this</span>
+<span class="sd">            estimator&#39;s configured adapter.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        history : keras.callbacks.History</span>
+<span class="sd">            Training and validation losses and metrics recorded during fitting.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="p">(</span><span class="n">kwargs</span> <span class="o">|</span> <span class="p">{</span><span class="s2">&quot;adapter&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">adapter</span><span class="p">}))</span></div>
+
+
+<div class="viewcode-block" id="CompositeEstimator.call">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator.call">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Route Keras batch calls or explicit tensors to `compute_metrics`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        inputs : mapping, array-like, or None, optional, default: None</span>
+<span class="sd">            Adapted batch mapping, or varying targets to use as</span>
+<span class="sd">            &quot;inference_variables&quot;. Other required tensors must be supplied</span>
+<span class="sd">            through keyword arguments when `inputs` is not a mapping.</span>
+<span class="sd">        training : bool or None, optional, default: None</span>
+<span class="sd">            If given, select &quot;training&quot; or &quot;validation&quot; unless an explicit</span>
+<span class="sd">            `stage` is already present in the keyword arguments.</span>
+<span class="sd">        **kwargs</span>
+<span class="sd">            Arguments for `compute_metrics`. For mapping inputs, these</span>
+<span class="sd">            override matching batch entries and unsupported keys are filtered.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        metrics : dict of str to tensor</span>
+<span class="sd">            Combined loss and metrics returned by `compute_metrics`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">training</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;stage&quot;</span><span class="p">,</span> <span class="s2">&quot;training&quot;</span> <span class="k">if</span> <span class="n">training</span> <span class="k">else</span> <span class="s2">&quot;validation&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_metrics</span><span class="p">(</span><span class="o">**</span><span class="n">filter_kwargs</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span> <span class="o">|</span> <span class="n">kwargs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_metrics</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">inputs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">inputs</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_metrics</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="CompositeEstimator.sample">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator.sample">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">num_samples</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">conditions</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+        <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">split</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">return_summaries</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">sequence_kwargs</span><span class="p">:</span> <span class="n">Mapping</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">invariant_kwargs</span><span class="p">:</span> <span class="n">Mapping</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sample paired invariant parameters and conditional trajectories.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        num_samples : int</span>
+<span class="sd">            Number S of paired posterior draws per dataset.</span>
+<span class="sd">        conditions : mapping of str to np.ndarray</span>
+<span class="sd">            Observations and optional known conditions and masks before</span>
+<span class="sd">            adaptation. With an identity adapter, observations have shape</span>
+<span class="sd">            (B, T, Dx) under &quot;summary_variables&quot;. Target arrays are not required.</span>
+<span class="sd">        batch_size : int or None, optional, default: None</span>
+<span class="sd">            Number of datasets encoded and expanded at once. If None, process</span>
+<span class="sd">            all datasets in one batch.</span>
+<span class="sd">        split : bool, optional, default: False</span>
+<span class="sd">            Split multichannel outputs along their final feature axis using</span>
+<span class="sd">            BayesFlow&#39;s array splitting convention. Named scalar time series</span>
+<span class="sd">            retain their time axis.</span>
+<span class="sd">        return_summaries : bool, optional, default: False</span>
+<span class="sd">            Include sequence features under &quot;_summaries&quot; with shape (B, T, H).</span>
+<span class="sd">            When invariants are enabled, also include pooled features under</span>
+<span class="sd">            &quot;_invariant_summaries&quot; with shape (B, G).</span>
+<span class="sd">        seed : int, keras.random.SeedGenerator, or None, optional, default: None</span>
+<span class="sd">            Random seed passed to the child samplers. If None, use this</span>
+<span class="sd">            estimator&#39;s seed generator.</span>
+<span class="sd">        sequence_kwargs : mapping or None, optional, default: None</span>
+<span class="sd">            Additional arguments for the varying estimator&#39;s `sample`.</span>
+<span class="sd">            Must not duplicate arguments supplied directly by this method,</span>
+<span class="sd">            such as `num_samples`, `conditions`, `sample_shape`, or `seed`.</span>
+<span class="sd">        invariant_kwargs : mapping or None, optional, default: None</span>
+<span class="sd">            Additional arguments for the invariant estimator&#39;s `sample`,</span>
+<span class="sd">            subject to the same restriction on duplicate arguments.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        samples : dict of str to np.ndarray</span>
+<span class="sd">            Samples after inverse adaptation. With an identity adapter,</span>
+<span class="sd">            &quot;inference_variables&quot; has shape (B, S, T, Dv) and</span>
+<span class="sd">            &quot;invariant_variables&quot; has shape (B, S, Di), for enabled heads.</span>
+<span class="sd">            Named adapters restore original parameter keys and dimensions.</span>
+<span class="sd">            Optional summaries have no posterior sample axis.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        Each invariant draw conditions exactly one trajectory. Marginal mode</span>
+<span class="sd">        samples per-time factors conditional on that draw; joint mode samples</span>
+<span class="sd">        an autoregressive trajectory. Filtering factors use observation</span>
+<span class="sd">        prefixes conditional on invariants inferred from the complete sequence.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">adapted</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">adapter</span><span class="p">(</span><span class="n">conditions</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="s2">&quot;inference&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_validate_shapes</span><span class="p">(</span><span class="n">keras</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">map_structure</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">adapted</span><span class="p">),</span> <span class="n">targets</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">size</span> <span class="o">=</span> <span class="n">adapted</span><span class="p">[</span><span class="s2">&quot;summary_variables&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="n">batch_size</span> <span class="o">=</span> <span class="n">size</span> <span class="k">if</span> <span class="n">batch_size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">batch_size</span>
+
+        <span class="n">seed</span> <span class="o">=</span> <span class="n">resolve_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">seed_generator</span><span class="p">)</span>
+
+        <span class="n">batches</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">):</span>
+            <span class="n">batch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tensorize</span><span class="p">({</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span><span class="p">[</span><span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="n">batch_size</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">adapted</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+            <span class="n">features</span><span class="p">,</span> <span class="n">pooled</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_encode</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+            <span class="n">count</span><span class="p">,</span> <span class="n">steps</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">features</span><span class="p">)[:</span><span class="mi">2</span><span class="p">]</span>
+            <span class="n">invariant</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">invariant_estimator</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span>
+                    <span class="n">num_samples</span><span class="o">=</span><span class="n">num_samples</span><span class="p">,</span>
+                    <span class="n">conditions</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;inference_conditions&quot;</span><span class="p">:</span> <span class="n">pooled</span><span class="p">},</span>
+                    <span class="n">sample_shape</span><span class="o">=</span><span class="p">(),</span>
+                    <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+                    <span class="o">**</span><span class="p">(</span><span class="n">invariant_kwargs</span> <span class="ow">or</span> <span class="p">{}),</span>
+                <span class="p">)[</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">]</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span>
+                <span class="k">else</span> <span class="kc">None</span>
+            <span class="p">)</span>
+            <span class="c1"># Expand only this batch. The native ancestral_sample implementation</span>
+            <span class="c1"># uses generic continuous condition resolution even for its AR</span>
+            <span class="c1"># subclass, so call each child&#39;s actual sample method explicitly.</span>
+            <span class="n">expanded</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">key</span><span class="p">:</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">num_samples</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">batch</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">,</span> <span class="s2">&quot;invariant_variables&quot;</span><span class="p">}</span>
+            <span class="p">}</span>
+            <span class="n">expanded_features</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">num_samples</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">flat_invariant</span> <span class="o">=</span> <span class="n">invariant</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">count</span> <span class="o">*</span> <span class="n">num_samples</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">invariant</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="n">sequence</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">sequence_estimator</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span>
+                    <span class="n">num_samples</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                    <span class="n">conditions</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_sequence_data</span><span class="p">(</span>
+                        <span class="n">expanded</span><span class="p">,</span>
+                        <span class="n">expanded_features</span><span class="p">,</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_tensorize</span><span class="p">(</span><span class="n">flat_invariant</span><span class="p">)</span> <span class="k">if</span> <span class="n">flat_invariant</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="p">),</span>
+                    <span class="n">sample_shape</span><span class="o">=</span><span class="p">(</span><span class="n">steps</span><span class="p">,),</span>
+                    <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+                    <span class="o">**</span><span class="p">(</span><span class="n">sequence_kwargs</span> <span class="ow">or</span> <span class="p">{}),</span>
+                <span class="p">)[</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">][:,</span> <span class="mi">0</span><span class="p">]</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_varying</span>
+                <span class="k">else</span> <span class="kc">None</span>
+            <span class="p">)</span>
+
+            <span class="c1"># Invert on (B*S, T, D), so time-series adapter transforms see their</span>
+            <span class="c1"># training axes, before introducing the posterior sample axis.</span>
+            <span class="n">varying_samples</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">adapter</span><span class="p">({</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">:</span> <span class="n">sequence</span><span class="p">},</span> <span class="n">inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="s2">&quot;inference&quot;</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_varying</span>
+                <span class="k">else</span> <span class="p">{}</span>
+            <span class="p">)</span>
+            <span class="n">invariant_samples</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">adapter</span><span class="p">({</span><span class="s2">&quot;invariant_variables&quot;</span><span class="p">:</span> <span class="n">flat_invariant</span><span class="p">},</span> <span class="n">inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="s2">&quot;inference&quot;</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span>
+                <span class="k">else</span> <span class="p">{}</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">split</span><span class="p">:</span>
+                <span class="c1"># Named scalar time series may already be (B*S, T). Their last</span>
+                <span class="c1"># axis is time, whereas unsqueezed series still have channels.</span>
+                <span class="n">scalar_series</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">varying_samples</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">}</span>
+                <span class="n">channel_series</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">varying_samples</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">}</span>
+                <span class="n">varying_samples</span> <span class="o">=</span> <span class="n">scalar_series</span> <span class="o">|</span> <span class="n">split_arrays</span><span class="p">(</span><span class="n">channel_series</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+                <span class="n">invariant_samples</span> <span class="o">=</span> <span class="n">split_arrays</span><span class="p">(</span><span class="n">invariant_samples</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">samples</span> <span class="o">=</span> <span class="n">varying_samples</span> <span class="o">|</span> <span class="n">invariant_samples</span>
+            <span class="n">samples</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">num_samples</span><span class="p">,</span> <span class="o">*</span><span class="n">value</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">samples</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+            <span class="k">if</span> <span class="n">return_summaries</span><span class="p">:</span>
+                <span class="n">samples</span><span class="p">[</span><span class="s2">&quot;_summaries&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">convert_to_numpy</span><span class="p">(</span><span class="n">features</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">pooled</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">samples</span><span class="p">[</span><span class="s2">&quot;_invariant_summaries&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">convert_to_numpy</span><span class="p">(</span><span class="n">pooled</span><span class="p">)</span>
+            <span class="n">batches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">samples</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">keras</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">map_structure</span><span class="p">(</span><span class="k">lambda</span> <span class="o">*</span><span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="o">*</span><span class="n">batches</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="CompositeEstimator.log_prob">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator.log_prob">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">log_prob</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">return_components</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Evaluate the posterior log density with invariants counted once.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        data : mapping of str to np.ndarray</span>
+<span class="sd">            Targets, observations, and optional conditions and masks before</span>
+<span class="sd">            adaptation. Canonical training shapes are (B, T, Dv) for varying</span>
+<span class="sd">            targets, (B, Di) for invariants, and (B, T, Dx) for observations.</span>
+<span class="sd">            There is no posterior sample axis.</span>
+<span class="sd">        return_components : bool, optional, default: False</span>
+<span class="sd">            Return separate &quot;invariant&quot; and &quot;varying&quot; log-density terms</span>
+<span class="sd">            instead of their sum.</span>
+<span class="sd">        **kwargs</span>
+<span class="sd">            Additional arguments forwarded to both enabled child estimators&#39;</span>
+<span class="sd">            `log_prob` methods.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        log_prob : np.ndarray or dict of str to np.ndarray</span>
+<span class="sd">            Total log density shaped (B,), or the two component arrays, each</span>
+<span class="sd">            shaped (B,), when `return_components` is True. Disabled heads</span>
+<span class="sd">            contribute zero. Adapter target Jacobians are included.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If varying steps are masked and the adapter supplies a nonzero</span>
+<span class="sd">            varying-target Jacobian. Dataset-level Jacobians cannot be</span>
+<span class="sd">            apportioned across valid time steps.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        The result is log q(phi | x) + log q(theta | phi, x). In marginal mode,</span>
+<span class="sd">        the sequence term sums conditional per-time log densities; it does not</span>
+<span class="sd">        model dependence between varying parameters beyond shared invariants.</span>
+<span class="sd">        In joint mode, it is an autoregressive trajectory density. Filtering</span>
+<span class="sd">        factors use observation prefixes conditional on phi.</span>
+
+<span class="sd">        Target-changing adapters must provide their log-determinant Jacobians</span>
+<span class="sd">        following BayesFlow&#39;s adapter contract. Densities are evaluated on the</span>
+<span class="sd">        supplied parameter scale, without resolving simulator formulas or links.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">adapted</span><span class="p">,</span> <span class="n">jacobian</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">adapter</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">log_det_jac</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="s2">&quot;inference&quot;</span><span class="p">)</span>
+        <span class="n">adapted</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tensorize</span><span class="p">(</span><span class="n">adapted</span><span class="p">)</span>
+        <span class="n">target_jacobians</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">key</span><span class="p">:</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">convert_to_numpy</span><span class="p">(</span><span class="n">jacobian</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
+            <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">,</span> <span class="s2">&quot;invariant_variables&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">jacobian</span>
+        <span class="p">}</span>
+        <span class="n">sequence_jacobian</span> <span class="o">=</span> <span class="n">target_jacobians</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">adapted</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;inference_mask&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">valid</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">convert_to_numpy</span><span class="p">(</span><span class="n">adapted</span><span class="p">[</span><span class="s2">&quot;inference_mask&quot;</span><span class="p">])</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">valid</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">sequence_jacobian</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;Masked sequence log_prob requires zero varying-target adapter Jacobians. &quot;</span>
+                    <span class="s2">&quot;BayesFlow&#39;s dataset-level Jacobian cannot be split over valid time points.&quot;</span>
+                <span class="p">)</span>
+        <span class="n">features</span><span class="p">,</span> <span class="n">pooled</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_encode</span><span class="p">(</span><span class="n">adapted</span><span class="p">)</span>
+        <span class="n">invariant</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">invariant_estimator</span><span class="o">.</span><span class="n">log_prob</span><span class="p">(</span>
+                <span class="p">{</span><span class="s2">&quot;inference_variables&quot;</span><span class="p">:</span> <span class="n">adapted</span><span class="p">[</span><span class="s2">&quot;invariant_variables&quot;</span><span class="p">],</span> <span class="s2">&quot;inference_conditions&quot;</span><span class="p">:</span> <span class="n">pooled</span><span class="p">},</span> <span class="o">**</span><span class="n">kwargs</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span>
+            <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">features</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="p">)</span>
+        <span class="n">sequence</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sequence_estimator</span><span class="o">.</span><span class="n">log_prob</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_sequence_data</span><span class="p">(</span><span class="n">adapted</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">adapted</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;invariant_variables&quot;</span><span class="p">)),</span> <span class="o">**</span><span class="n">kwargs</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_varying</span>
+            <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">features</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="p">)</span>
+        <span class="n">sequence</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">convert_to_numpy</span><span class="p">(</span><span class="n">sequence</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_varying</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">joint</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">adapted</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;inference_mask&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">sequence</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">convert_to_numpy</span><span class="p">(</span><span class="n">adapted</span><span class="p">[</span><span class="s2">&quot;inference_mask&quot;</span><span class="p">]),</span> <span class="n">sequence</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+            <span class="n">sequence</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">sequence</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">components</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;invariant&quot;</span><span class="p">:</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">convert_to_numpy</span><span class="p">(</span><span class="n">invariant</span><span class="p">)</span> <span class="o">+</span> <span class="n">target_jacobians</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;invariant_variables&quot;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+            <span class="s2">&quot;varying&quot;</span><span class="p">:</span> <span class="n">sequence</span> <span class="o">+</span> <span class="n">sequence_jacobian</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="n">components</span> <span class="k">if</span> <span class="n">return_components</span> <span class="k">else</span> <span class="n">components</span><span class="p">[</span><span class="s2">&quot;invariant&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">components</span><span class="p">[</span><span class="s2">&quot;varying&quot;</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="CompositeEstimator.summarize">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator.summarize">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">summarize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">conditions</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Encode observations into one summary vector per time step.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        conditions : mapping of str to array-like</span>
+<span class="sd">            Observations, optional known conditions, and masks before</span>
+<span class="sd">            adaptation. Canonical observations have shape (B, T, Dx).</span>
+<span class="sd">        **kwargs</span>
+<span class="sd">            Accepted for compatibility with the BayesFlow summary interface;</span>
+<span class="sd">            currently ignored.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        summaries : np.ndarray</span>
+<span class="sd">            Sequence features shaped (B, T, H), respecting the configured</span>
+<span class="sd">            smoothing or filtering mode. Pooled invariant features are omitted.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">adapted</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">adapter</span><span class="p">(</span><span class="n">conditions</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="s2">&quot;inference&quot;</span><span class="p">)</span>
+        <span class="n">features</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_encode</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_tensorize</span><span class="p">(</span><span class="n">adapted</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">keras</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">convert_to_numpy</span><span class="p">(</span><span class="n">features</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="CompositeEstimator.compile">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator.compile">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">invariant_inference_metrics</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compile training and optionally configure invariant-head metrics.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        *args</span>
+<span class="sd">            Positional arguments forwarded to `Estimator.compile`.</span>
+<span class="sd">        invariant_inference_metrics : keras.metrics.Metric, sequence, or None, optional, default: None</span>
+<span class="sd">            Metrics assigned to the invariant density network when that head</span>
+<span class="sd">            is enabled. If None, retain its existing metrics.</span>
+<span class="sd">        **kwargs</span>
+<span class="sd">            Compilation options forwarded to BayesFlow and Keras, including</span>
+<span class="sd">            optimizer settings, `inference_metrics` for the primary density</span>
+<span class="sd">            network, and `summary_metrics` for the encoder. The primary density</span>
+<span class="sd">            network is the varying head when enabled, otherwise the invariant</span>
+<span class="sd">            head. Forwarded options are applied after the invariant metrics.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">invariant_inference_metrics</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">invariant_inference_network</span><span class="o">.</span><span class="n">_metrics</span> <span class="o">=</span> <span class="n">invariant_inference_metrics</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="CompositeEstimator.get_compile_config">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator.get_compile_config">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_compile_config</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return serialized compilation settings for checkpoint restoration.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        config : dict</span>
+<span class="sd">            Base compilation settings and invariant-head metrics when enabled,</span>
+<span class="sd">            or an empty dictionary if the model has not been compiled.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">compiled</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_compile_config</span><span class="p">()</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_compile_config</span><span class="p">()</span> <span class="o">|</span> <span class="n">serialize</span><span class="p">(</span>
+            <span class="p">{</span><span class="s2">&quot;invariant_inference_metrics&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">invariant_inference_network</span><span class="o">.</span><span class="n">_metrics</span><span class="p">}</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="CompositeEstimator.get_config">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator.get_config">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_config</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Serialize the network architecture, adapter, and head configuration.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        config : dict</span>
+<span class="sd">            Keras-compatible constructor configuration. Includes the decoder</span>
+<span class="sd">            only for an enabled joint varying head. The `joint` flag is stored</span>
+<span class="sd">            for this base class and inferred from the class for public subclasses.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;varying_inference_network&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">varying_inference_network</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_varying</span> <span class="k">else</span> <span class="s2">&quot;coupling&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;invariant_inference_network&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">invariant_inference_network</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span> <span class="k">else</span> <span class="s2">&quot;coupling&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;summary_network&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">summary_network</span><span class="p">,</span>
+            <span class="s2">&quot;invariant_pooling&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">invariant_pooling</span><span class="p">,</span>
+            <span class="s2">&quot;adapter&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">adapter</span><span class="p">,</span>
+            <span class="s2">&quot;mode&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span>
+            <span class="s2">&quot;has_varying&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_varying</span><span class="p">,</span>
+            <span class="s2">&quot;has_invariant&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_invariant</span><span class="p">,</span>
+            <span class="s2">&quot;standardize&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_standardize</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">joint</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_varying</span><span class="p">:</span>
+            <span class="n">config</span><span class="p">[</span><span class="s2">&quot;decoder_network&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sequence_estimator</span><span class="o">.</span><span class="n">decoder_network</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="ow">is</span> <span class="n">CompositeEstimator</span><span class="p">:</span>
+            <span class="n">config</span><span class="p">[</span><span class="s2">&quot;joint&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">joint</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_config</span><span class="p">()</span> <span class="o">|</span> <span class="n">serialize</span><span class="p">(</span><span class="n">config</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="CompositeEstimator.from_config">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator.from_config">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_config</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">custom_objects</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Restore an estimator from its serialized constructor configuration.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        config : dict</span>
+<span class="sd">            Configuration returned by `get_config`. Legacy configurations using</span>
+<span class="sd">            &quot;inference_network&quot; are migrated to &quot;varying_inference_network&quot;.</span>
+<span class="sd">        custom_objects : dict or None, optional, default: None</span>
+<span class="sd">            Custom classes or functions supplied to Keras deserialization.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        estimator : CompositeEstimator</span>
+<span class="sd">            Restored instance of the requested class. Network weights are</span>
+<span class="sd">            restored separately by the checkpoint loading mechanism.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># Previously saved composite checkpoints used the asymmetric name.</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">&quot;inference_network&quot;</span> <span class="ow">in</span> <span class="n">config</span><span class="p">:</span>
+            <span class="n">config</span><span class="p">[</span><span class="s2">&quot;varying_inference_network&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;inference_network&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">from_config</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">custom_objects</span><span class="o">=</span><span class="n">custom_objects</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="CompositeEstimator.get_build_config">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator.get_build_config">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_build_config</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the canonical shapes needed to rebuild network weights.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        config : dict</span>
+<span class="sd">            Recorded training shapes under &quot;data_shapes&quot;, or an empty</span>
+<span class="sd">            dictionary when no build shapes have been recorded.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;data_shapes&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_shapes</span><span class="p">}</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_shapes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{}</span></div>
+
+
+<div class="viewcode-block" id="CompositeEstimator.build_from_config">
+<a class="viewcode-back" href="../../../api/generated/superstats.estimators.composite_estimator.html#superstats.estimators.CompositeEstimator.build_from_config">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build_from_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Rebuild component networks from saved canonical data shapes.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        config : dict</span>
+<span class="sd">            Build configuration returned by `get_build_config`. If no</span>
+<span class="sd">            &quot;data_shapes&quot; entry is present, leave the model unchanged.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;data_shapes&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;data_shapes&quot;</span><span class="p">])</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Lukas Schumacher and Stefan Radev.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

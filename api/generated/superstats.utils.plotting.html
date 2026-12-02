@@ -32,7 +32,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
   
   <!-- So that users can add custom icons -->
@@ -44,7 +44,7 @@
     <script src="../../_static/documentation_options.js?v=e3a6060d"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/superstats.utils.plotting';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -143,7 +143,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -265,7 +265,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -355,7 +355,9 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.transition.html">superstats.transition</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="superstats.transition.deterministic.html">superstats.transition.deterministic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="superstats.transition.deterministic.deterministic_transition.html">superstats.transition.deterministic.deterministic_transition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.transition.deterministic.exponential.html">superstats.transition.deterministic.exponential</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.transition.deterministic.linear.html">superstats.transition.deterministic.linear</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.transition.deterministic.logarithmic.html">superstats.transition.deterministic.logarithmic</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.transition.deterministic.polynomial.html">superstats.transition.deterministic.polynomial</a></li>
 </ul>
 </details></li>
@@ -381,61 +383,92 @@
 <li class="toctree-l3"><a class="reference internal" href="superstats.simulation.augmentation.random_missing.html">superstats.simulation.augmentation.random_missing</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.categorical.html">superstats.simulation.categorical</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="superstats.simulation.cognitive.html">superstats.simulation.cognitive</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="superstats.simulation.cognitive.cdm.html">superstats.simulation.cognitive.cdm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.simulation.cognitive.cpt.html">superstats.simulation.cognitive.cpt</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.simulation.cognitive.ddm.html">superstats.simulation.cognitive.ddm</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.simulation.cognitive.rdm.html">superstats.simulation.cognitive.rdm</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.generative_model.html">superstats.simulation.generative_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.conditional.html">superstats.simulation.conditional</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="superstats.simulation.context.html">superstats.simulation.context</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="superstats.simulation.context.context_simulator.html">superstats.simulation.context.context_simulator</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.formula.html">superstats.simulation.formula</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.link_function.html">superstats.simulation.link_function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.model.html">superstats.simulation.model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.simulation.cognitive.html">superstats.simulation.cognitive</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="superstats.simulation.cognitive.cdm.html">superstats.simulation.cognitive.cdm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.cognitive.cpt.html">superstats.simulation.cognitive.cpt</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.simulation.cognitive.ddm.html">superstats.simulation.cognitive.ddm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.simulation.cognitive.rdm.html">superstats.simulation.cognitive.rdm</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.workflow.html">superstats.workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="superstats.workflow.categorical.html">superstats.workflow.categorical</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.workflow.workflow.html">superstats.workflow.workflow</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="superstats.networks.html">superstats.networks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="superstats.networks.recurrent.html">superstats.networks.recurrent</a></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.networks.utils.html">superstats.networks.utils</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="superstats.estimators.html">superstats.estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="superstats.estimators.composite_estimator.html">superstats.estimators.composite_estimator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.estimators.joint_estimator.html">superstats.estimators.joint_estimator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.estimators.marginal_estimator.html">superstats.estimators.marginal_estimator</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.diagnostics.html">superstats.diagnostics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.metrics.html">superstats.diagnostics.metrics</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="superstats.diagnostics.plots.html">superstats.diagnostics.plots</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.calibration.html">superstats.diagnostics.plots.calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.conditional_parameters.html">superstats.diagnostics.plots.conditional_parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.joint_prior.html">superstats.diagnostics.plots.joint_prior</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.posterior_resimulation.html">superstats.diagnostics.plots.posterior_resimulation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.posterior_samples.html">superstats.diagnostics.plots.posterior_samples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.prior_push_forward.html">superstats.diagnostics.plots.prior_push_forward</a></li>
-<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.prior_samples.html">superstats.diagnostics.plots.prior_samples</a></li>
-<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_verification.html">superstats.diagnostics.plots.time_invariant_verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.recovery.html">superstats.diagnostics.plots.recovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_forest.html">superstats.diagnostics.plots.time_invariant_forest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_marginals.html">superstats.diagnostics.plots.time_invariant_marginals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_pairs.html">superstats.diagnostics.plots.time_invariant_pairs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_posterior.html">superstats.diagnostics.plots.time_invariant_posterior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_prior.html">superstats.diagnostics.plots.time_invariant_prior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_posterior.html">superstats.diagnostics.plots.time_varying_posterior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_prior.html">superstats.diagnostics.plots.time_varying_prior</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_verification.html">superstats.diagnostics.plots.time_varying_verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.z_score_contraction.html">superstats.diagnostics.plots.z_score_contraction</a></li>
 </ul>
 </details></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.diagnostics.plots.html">superstats.diagnostics.plots</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.calibration.html">superstats.diagnostics.plots.calibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.conditional_parameters.html">superstats.diagnostics.plots.conditional_parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.joint_prior.html">superstats.diagnostics.plots.joint_prior</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.posterior_resimulation.html">superstats.diagnostics.plots.posterior_resimulation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.posterior_samples.html">superstats.diagnostics.plots.posterior_samples</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.prior_push_forward.html">superstats.diagnostics.plots.prior_push_forward</a></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.prior_samples.html">superstats.diagnostics.plots.prior_samples</a></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_verification.html">superstats.diagnostics.plots.time_invariant_verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.recovery.html">superstats.diagnostics.plots.recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_forest.html">superstats.diagnostics.plots.time_invariant_forest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_marginals.html">superstats.diagnostics.plots.time_invariant_marginals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_pairs.html">superstats.diagnostics.plots.time_invariant_pairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_posterior.html">superstats.diagnostics.plots.time_invariant_posterior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_prior.html">superstats.diagnostics.plots.time_invariant_prior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_posterior.html">superstats.diagnostics.plots.time_varying_posterior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_prior.html">superstats.diagnostics.plots.time_varying_prior</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_verification.html">superstats.diagnostics.plots.time_varying_verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.z_score_contraction.html">superstats.diagnostics.plots.z_score_contraction</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.defaults.html">superstats.defaults</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="superstats.defaults.augmentation_defaults.html">superstats.defaults.augmentation_defaults</a></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.defaults.color_palette.html">superstats.defaults.color_palette</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.defaults.network_defaults.html">superstats.defaults.network_defaults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.defaults.plotting.html">superstats.defaults.plotting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.defaults.transition_defaults.html">superstats.defaults.transition_defaults</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="superstats.utils.html">superstats.utils</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="superstats.utils.dispatch.html">superstats.utils.dispatch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.utils.indexing.html">superstats.utils.indexing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.utils.logging.html">superstats.utils.logging</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">superstats.utils.plotting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.utils.transformations.html">superstats.utils.transformations</a></li>
@@ -506,16 +539,332 @@
                   
   <section id="module-superstats.utils.plotting">
 <span id="superstats-utils-plotting"></span><h1>superstats.utils.plotting<a class="headerlink" href="#module-superstats.utils.plotting" title="Link to this heading">#</a></h1>
-<p>Shared data preparation helpers for plotting functions.</p>
+<p>Shared data preparation and rendering helpers for plotting functions.</p>
 <p class="rubric">Functions</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table autosummary">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#superstats.utils.plotting.prepare_plot_data" title="superstats.utils.plotting.prepare_plot_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prepare_plot_data</span></code></a>(estimates, targets[, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#superstats.utils.plotting.add_prior_heading" title="superstats.utils.plotting.add_prior_heading"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_prior_heading</span></code></a>(fig, spec, text, offset, ...)</p></td>
+<td><p>Center a heading above its span of subplot columns.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#superstats.utils.plotting.add_prior_trajectory_legend" title="superstats.utils.plotting.add_prior_trajectory_legend"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_prior_trajectory_legend</span></code></a>(fig, color, ...)</p></td>
+<td><p>Use the panel line styles in the trajectory legend.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#superstats.utils.plotting.adjust_prior_layout" title="superstats.utils.plotting.adjust_prior_layout"><code class="xref py py-obj docutils literal notranslate"><span class="pre">adjust_prior_layout</span></code></a>(fig, grid, *, ...[, ...])</p></td>
+<td><p>Reserve room for headings and ticks before positioning figure text.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#superstats.utils.plotting.compute_uncertainty_band" title="superstats.utils.plotting.compute_uncertainty_band"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_uncertainty_band</span></code></a>(trajectories, ...)</p></td>
+<td><p>Compute an uncertainty interval across trajectory axis 0.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#superstats.utils.plotting.compute_uncertainty_bands" title="superstats.utils.plotting.compute_uncertainty_bands"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_uncertainty_bands</span></code></a>(trajectories, ...)</p></td>
+<td><p>Compute outer and inner uncertainty intervals across trajectory axis 0.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#superstats.utils.plotting.flatten_time_invariant_parameters" title="superstats.utils.plotting.flatten_time_invariant_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flatten_time_invariant_parameters</span></code></a>(estimates, ...)</p></td>
+<td><p>Flatten posterior sample/step axes and resample the draw count.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#superstats.utils.plotting.format_condition_label" title="superstats.utils.plotting.format_condition_label"><code class="xref py py-obj docutils literal notranslate"><span class="pre">format_condition_label</span></code></a>(condition)</p></td>
+<td><p>Format fixed predictor values as a comma-separated plot label.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#superstats.utils.plotting.get_default_num_cols" title="superstats.utils.plotting.get_default_num_cols"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_default_num_cols</span></code></a>(num_panels)</p></td>
+<td><p>Return the compact default number of plot columns.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#superstats.utils.plotting.get_layout" title="superstats.utils.plotting.get_layout"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_layout</span></code></a>(num_rows, num_cols[, figsize, ...])</p></td>
+<td><p>Return figure size, bottom margin, and legend anchor.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#superstats.utils.plotting.normalize_time_invariant_target" title="superstats.utils.plotting.normalize_time_invariant_target"><code class="xref py py-obj docutils literal notranslate"><span class="pre">normalize_time_invariant_target</span></code></a>(name, ...)</p></td>
+<td><p>Collapse a step-expanded invariant target to dataset by component.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#superstats.utils.plotting.plot_dist" title="superstats.utils.plotting.plot_dist"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_dist</span></code></a>(values, ax, dist_type, color[, ...])</p></td>
+<td><p>Plot a histogram, KDE, or both.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#superstats.utils.plotting.plot_prior_distribution" title="superstats.utils.plotting.plot_prior_distribution"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_prior_distribution</span></code></a>(ax, values, *, ...)</p></td>
+<td><p>Show grouped distributions with a legend for mixture components.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#superstats.utils.plotting.plot_prior_trajectories" title="superstats.utils.plotting.plot_prior_trajectories"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_prior_trajectories</span></code></a>(ax, values, *, ...)</p></td>
+<td><p>Plot draws, condition-wise means, and optional marginals in one grid cell.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#superstats.utils.plotting.plot_uncertainty_band" title="superstats.utils.plotting.plot_uncertainty_band"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_uncertainty_band</span></code></a>(ax, steps, lower, ...)</p></td>
+<td><p>Shade lower and upper uncertainty regions with distinct opacity.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#superstats.utils.plotting.plot_uncertainty_bands" title="superstats.utils.plotting.plot_uncertainty_bands"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_uncertainty_bands</span></code></a>(ax, steps, outer, ...)</p></td>
+<td><p>Draw a bright outer ribbon and, when available, a darker inner ribbon.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#superstats.utils.plotting.prepare_plot_data" title="superstats.utils.plotting.prepare_plot_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prepare_plot_data</span></code></a>(estimates, targets[, ...])</p></td>
 <td><p>Resolve dict-or-array estimates/targets into stacked arrays plus display names.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#superstats.utils.plotting.prepare_time_invariant_data" title="superstats.utils.plotting.prepare_time_invariant_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prepare_time_invariant_data</span></code></a>(estimates, ...)</p></td>
+<td><p>Normalize time-invariant posterior inputs while preserving components.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#superstats.utils.plotting.resolve_dist_alpha" title="superstats.utils.plotting.resolve_dist_alpha"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_dist_alpha</span></code></a>(dist_alpha, num_distributions)</p></td>
+<td><p>Resolve automatic distribution opacity from the number of overlays.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#superstats.utils.plotting.select_data_variable" title="superstats.utils.plotting.select_data_variable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">select_data_variable</span></code></a>(data, data_dim)</p></td>
+<td><p>Resolve named data to one <code class="docutils literal notranslate"><span class="pre">(batch_size,</span> <span class="pre">num_steps)</span></code> variable.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#superstats.utils.plotting.smooth_trajectories" title="superstats.utils.plotting.smooth_trajectories"><code class="xref py py-obj docutils literal notranslate"><span class="pre">smooth_trajectories</span></code></a>(arr, smoothing[, ...])</p></td>
+<td><p>Apply causal SMA or EMA smoothing along the last array axis.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.add_prior_heading">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">add_prior_heading</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fig</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fontsize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'bold'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#add_prior_heading"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.add_prior_heading" title="Link to this definition">#</a></dt>
+<dd><p>Center a heading above its span of subplot columns.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.add_prior_trajectory_legend">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">add_prior_trajectory_legend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fig</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fontsize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">legend_y</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#add_prior_trajectory_legend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.add_prior_trajectory_legend" title="Link to this definition">#</a></dt>
+<dd><p>Use the panel line styles in the trajectory legend.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.adjust_prior_layout">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">adjust_prior_layout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fig</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">heading_height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_gap</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">section_gap_row</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">section_gap_height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#adjust_prior_layout"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.adjust_prior_layout" title="Link to this definition">#</a></dt>
+<dd><p>Reserve room for headings and ticks before positioning figure text.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.compute_uncertainty_band">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">compute_uncertainty_band</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trajectories</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uncertainty_fun</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#compute_uncertainty_band"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.compute_uncertainty_band" title="Link to this definition">#</a></dt>
+<dd><p>Compute an uncertainty interval across trajectory axis 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>trajectories</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>uncertainty_fun</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><em>Literal</em></a><em>[</em><em>'std'</em><em>, </em><em>'ci'</em><em>, </em><em>'mad'</em><em>, </em><em>'hdi'</em><em>] </em><em>| </em><em>~collections.abc.Callable</em>)</p></li>
+<li><p><strong>center</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.compute_uncertainty_bands">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">compute_uncertainty_bands</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trajectories</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uncertainty_fun</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#compute_uncertainty_bands"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.compute_uncertainty_bands" title="Link to this definition">#</a></dt>
+<dd><p>Compute outer and inner uncertainty intervals across trajectory axis 0.</p>
+<p>Named uncertainty methods return two nested intervals: ±1 and ±0.5
+standard deviations, central 95% and 65% intervals, ±1.48 and
+±0.74 median absolute deviations, or 95% and 65% highest-density
+intervals. A custom callable defines one interval, so its inner interval
+is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>trajectories</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>uncertainty_fun</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><em>Literal</em></a><em>[</em><em>'std'</em><em>, </em><em>'ci'</em><em>, </em><em>'mad'</em><em>, </em><em>'hdi'</em><em>] </em><em>| </em><em>~collections.abc.Callable</em>)</p></li>
+<li><p><strong>center</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>], <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>] | None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.flatten_time_invariant_parameters">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">flatten_time_invariant_parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estimates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mixture_names</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#flatten_time_invariant_parameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.flatten_time_invariant_parameters" title="Link to this definition">#</a></dt>
+<dd><p>Flatten posterior sample/step axes and resample the draw count.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>estimates</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>]</em>)</p></li>
+<li><p><strong>targets</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>names</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>)</p></li>
+<li><p><strong>mixture_names</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a> | None, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.format_condition_label">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">format_condition_label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">condition</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#format_condition_label"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.format_condition_label" title="Link to this definition">#</a></dt>
+<dd><p>Format fixed predictor values as a comma-separated plot label.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>condition</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.get_default_num_cols">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">get_default_num_cols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_panels</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#get_default_num_cols"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.get_default_num_cols" title="Link to this definition">#</a></dt>
+<dd><p>Return the compact default number of plot columns.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>num_panels</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.get_layout">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">get_layout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_rows</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_cols</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row_height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">legend_space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">legend_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#get_layout"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.get_layout" title="Link to this definition">#</a></dt>
+<dd><p>Return figure size, bottom margin, and legend anchor.</p>
+<p>The layout is calculated in inches before being converted to figure
+coordinates. This keeps the legend spacing constant as rows are added.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_rows</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+<li><p><strong>num_cols</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+<li><p><strong>figsize</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>col_width</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>row_height</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>legend_space</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>legend_offset</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>], <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.normalize_time_invariant_target">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">normalize_time_invariant_target</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_datasets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_components</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#normalize_time_invariant_target"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.normalize_time_invariant_target" title="Link to this definition">#</a></dt>
+<dd><p>Collapse a step-expanded invariant target to dataset by component.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+<li><p><strong>values</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>num_datasets</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+<li><p><strong>num_components</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.plot_dist">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">plot_dist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">orientation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'horizontal'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hide_axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#plot_dist"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.plot_dist" title="Link to this definition">#</a></dt>
+<dd><p>Plot a histogram, KDE, or both.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>values</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a></span></dt><dd><p>Values to plot.</p>
+</dd>
+<dt><strong>ax</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></span></dt><dd><p>Matplotlib axis on which to draw the distribution.</p>
+</dd>
+<dt><strong>dist_type</strong><span class="classifier">{“hist”, “kde”, “both”}</span></dt><dd><p>Plot type.</p>
+</dd>
+<dt><strong>color</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>Plot color.</p>
+</dd>
+<dt><strong>orientation</strong><span class="classifier">{“horizontal”, “vertical”}, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: “horizontal”</span></dt><dd><p>Put values on the x-axis (horizontal) or y-axis (vertical).</p>
+</dd>
+<dt><strong>num_bins</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></span></dt><dd><p>Number of histogram bins. If None, Seaborn selects the bins.</p>
+</dd>
+<dt><strong>alpha</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <code class="xref py py-obj docutils literal notranslate"><span class="pre">DIST_ALPHA</span></code></span></dt><dd><p>Opacity of the histogram or KDE.</p>
+</dd>
+<dt><strong>label</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></span></dt><dd><p>Legend label for the distribution.</p>
+</dd>
+<dt><strong>hide_axis</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bltin-boolean-values" title="(in Python v3.15)"><span class="xref std std-ref">bool</span></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#False" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">False</span></code></a></span></dt><dd><p>Whether to hide the axis after plotting.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">dist_type</span></code> or <code class="docutils literal notranslate"><span class="pre">orientation</span></code> is invalid.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>values</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em>)</p></li>
+<li><p><strong>dist_type</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><em>Literal</em></a><em>[</em><em>'hist'</em><em>, </em><em>'kde'</em><em>, </em><em>'both'</em><em>]</em>)</p></li>
+<li><p><strong>color</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+<li><p><strong>orientation</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><em>Literal</em></a><em>[</em><em>'horizontal'</em><em>, </em><em>'vertical'</em><em>]</em>)</p></li>
+<li><p><strong>num_bins</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>alpha</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>label</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>hide_axis</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.plot_prior_distribution">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">plot_prior_distribution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">component_names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_bins</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist_alpha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fontsize</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#plot_prior_distribution"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.plot_prior_distribution" title="Link to this definition">#</a></dt>
+<dd><p>Show grouped distributions with a legend for mixture components.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.plot_prior_trajectories">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">plot_prior_trajectories</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">marginal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_bins</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist_alpha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#plot_prior_trajectories"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.plot_prior_trajectories" title="Link to this definition">#</a></dt>
+<dd><p>Plot draws, condition-wise means, and optional marginals in one grid cell.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.plot_uncertainty_band">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">plot_uncertainty_band</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zorder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#plot_uncertainty_band"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.plot_uncertainty_band" title="Link to this definition">#</a></dt>
+<dd><p>Shade lower and upper uncertainty regions with distinct opacity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ax</strong> (<em>Axes</em>)</p></li>
+<li><p><strong>steps</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>lower</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>upper</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>color</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+<li><p><strong>alpha</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>zorder</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>center</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.plot_uncertainty_bands">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">plot_uncertainty_bands</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inner</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zorder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#plot_uncertainty_bands"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.plot_uncertainty_bands" title="Link to this definition">#</a></dt>
+<dd><p>Draw a bright outer ribbon and, when available, a darker inner ribbon.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ax</strong> (<em>Axes</em>)</p></li>
+<li><p><strong>steps</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>outer</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>]</em>)</p></li>
+<li><p><strong>inner</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>color</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+<li><p><strong>alpha</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>zorder</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
+<li><p><strong>center</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="superstats.utils.plotting.prepare_plot_data">
 <span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">prepare_plot_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estimates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable_keys</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#prepare_plot_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.prepare_plot_data" title="Link to this definition">#</a></dt>
@@ -527,20 +876,20 @@ is ignored.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>estimates</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Mapping</span></code>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a>] <code class="xref py py-obj docutils literal notranslate"><span class="pre">or</span></code> <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a></span></dt><dd><p>If a dict, per-key arrays sharing the same leading shape, to
+<dt><strong>estimates</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Mapping</span></code>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a>] <code class="xref py py-obj docutils literal notranslate"><span class="pre">or</span></code> <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a></span></dt><dd><p>If a dict, per-key arrays sharing the same leading shape, to
 be stacked into a new last axis. If an array, used directly
 (already includes the params axis). Must be the same kind
 (dict or array) as <cite>targets</cite>.</p>
 </dd>
-<dt><strong>targets</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Mapping</span></code>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a>] <code class="xref py py-obj docutils literal notranslate"><span class="pre">or</span></code> <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a></span></dt><dd><p>Same convention as <cite>estimates</cite>, one fewer axis than
+<dt><strong>targets</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Mapping</span></code>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a>] <code class="xref py py-obj docutils literal notranslate"><span class="pre">or</span></code> <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a></span></dt><dd><p>Same convention as <cite>estimates</cite>, one fewer axis than
 <cite>estimates</cite> in the array case (no sample axis). Must be the
 same kind (dict or array) as <cite>estimates</cite>.</p>
 </dd>
-<dt><strong>variable_keys</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/glossary.html#term-sequence" title="(in Python v3.14)"><span>sequence</span></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></span></dt><dd><p>Which keys to select from <cite>estimates</cite>/<cite>targets</cite> when they are
+<dt><strong>variable_keys</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/glossary.html#term-sequence" title="(in Python v3.15)"><span>sequence</span></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></span></dt><dd><p>Which keys to select from <cite>estimates</cite>/<cite>targets</cite> when they are
 dicts, and in what order. By default, all keys, in dict
 insertion order. Ignored if <cite>estimates</cite>/<cite>targets</cite> are arrays.</p>
 </dd>
-<dt><strong>variable_names</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/glossary.html#term-sequence" title="(in Python v3.14)"><span>sequence</span></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></span></dt><dd><p>Display names for the columns, in the same order as the
+<dt><strong>variable_names</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/glossary.html#term-sequence" title="(in Python v3.15)"><span>sequence</span></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></span></dt><dd><p>Display names for the columns, in the same order as the
 selected variables. Defaults to <cite>variable_keys</cite> (if dicts) or
 <cite>param_0</cite>, <cite>param_1</cite>, … (if arrays).</p>
 </dd>
@@ -548,14 +897,14 @@ selected variables. Defaults to <cite>variable_keys</cite> (if dicts) or
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl>
-<dt><strong>estimates_arr, targets_arr, names</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">tuple</span></code></a></span></dt><dd><p>Stacked arrays of shape (…, num_params) and a list of
+<dt><strong>estimates_arr, targets_arr, names</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">tuple</span></code></a></span></dt><dd><p>Stacked arrays of shape (…, num_params) and a list of
 display names, one per column.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></dt><dd><p>If <cite>estimates</cite> and <cite>targets</cite> are not both dicts or both
+<dt><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></dt><dd><p>If <cite>estimates</cite> and <cite>targets</cite> are not both dicts or both
 arrays, if <cite>variable_keys</cite> references a key missing from
 either dict, or if <cite>variable_names</cite> doesn’t match the number
 of selected/resolved variables.</p>
@@ -564,14 +913,86 @@ of selected/resolved variables.</p>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>estimates</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.14)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>] </em><em>| </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
-<li><p><strong>targets</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.14)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>] </em><em>| </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
-<li><p><strong>variable_keys</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
-<li><p><strong>variable_names</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>estimates</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>] </em><em>| </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>targets</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>] </em><em>| </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>variable_keys</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>variable_names</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
 </ul>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)">list</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>]]</p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.prepare_time_invariant_data">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">prepare_time_invariant_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estimates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable_keys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable_names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mixture_names</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#prepare_time_invariant_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.prepare_time_invariant_data" title="Link to this definition">#</a></dt>
+<dd><p>Normalize time-invariant posterior inputs while preserving components.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>estimates</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>] </em><em>| </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>targets</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>] </em><em>| </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>variable_keys</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>variable_names</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>mixture_names</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>], <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>] | None, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>], <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>]]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.resolve_dist_alpha">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">resolve_dist_alpha</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dist_alpha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_distributions</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#resolve_dist_alpha"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.resolve_dist_alpha" title="Link to this definition">#</a></dt>
+<dd><p>Resolve automatic distribution opacity from the number of overlays.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dist_alpha</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>num_distributions</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.select_data_variable">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">select_data_variable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_dim</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#select_data_variable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.select_data_variable" title="Link to this definition">#</a></dt>
+<dd><p>Resolve named data to one <code class="docutils literal notranslate"><span class="pre">(batch_size,</span> <span class="pre">num_steps)</span></code> variable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>]</em>)</p></li>
+<li><p><strong>data_dim</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="superstats.utils.plotting.smooth_trajectories">
+<span class="sig-prename descclassname"><span class="pre">superstats.utils.plotting.</span></span><span class="sig-name descname"><span class="pre">smooth_trajectories</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smoothing</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smoothing_window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/utils/plotting.html#smooth_trajectories"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.utils.plotting.smooth_trajectories" title="Link to this definition">#</a></dt>
+<dd><p>Apply causal SMA or EMA smoothing along the last array axis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>arr</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>smoothing</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><em>Literal</em></a><em>[</em><em>'sma'</em><em>, </em><em>'ema'</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>smoothing_window</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -625,7 +1046,26 @@ of selected/resolved variables.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.add_prior_heading"><code class="docutils literal notranslate"><span class="pre">add_prior_heading()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.add_prior_trajectory_legend"><code class="docutils literal notranslate"><span class="pre">add_prior_trajectory_legend()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.adjust_prior_layout"><code class="docutils literal notranslate"><span class="pre">adjust_prior_layout()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.compute_uncertainty_band"><code class="docutils literal notranslate"><span class="pre">compute_uncertainty_band()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.compute_uncertainty_bands"><code class="docutils literal notranslate"><span class="pre">compute_uncertainty_bands()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.flatten_time_invariant_parameters"><code class="docutils literal notranslate"><span class="pre">flatten_time_invariant_parameters()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.format_condition_label"><code class="docutils literal notranslate"><span class="pre">format_condition_label()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.get_default_num_cols"><code class="docutils literal notranslate"><span class="pre">get_default_num_cols()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.get_layout"><code class="docutils literal notranslate"><span class="pre">get_layout()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.normalize_time_invariant_target"><code class="docutils literal notranslate"><span class="pre">normalize_time_invariant_target()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.plot_dist"><code class="docutils literal notranslate"><span class="pre">plot_dist()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.plot_prior_distribution"><code class="docutils literal notranslate"><span class="pre">plot_prior_distribution()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.plot_prior_trajectories"><code class="docutils literal notranslate"><span class="pre">plot_prior_trajectories()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.plot_uncertainty_band"><code class="docutils literal notranslate"><span class="pre">plot_uncertainty_band()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.plot_uncertainty_bands"><code class="docutils literal notranslate"><span class="pre">plot_uncertainty_bands()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.prepare_plot_data"><code class="docutils literal notranslate"><span class="pre">prepare_plot_data()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.prepare_time_invariant_data"><code class="docutils literal notranslate"><span class="pre">prepare_time_invariant_data()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.resolve_dist_alpha"><code class="docutils literal notranslate"><span class="pre">resolve_dist_alpha()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.select_data_variable"><code class="docutils literal notranslate"><span class="pre">select_data_variable()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#superstats.utils.plotting.smooth_trajectories"><code class="docutils literal notranslate"><span class="pre">smooth_trajectories()</span></code></a></li>
 </ul>
   </nav></div>
 

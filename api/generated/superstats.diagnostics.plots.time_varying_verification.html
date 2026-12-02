@@ -32,7 +32,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
   
   <!-- So that users can add custom icons -->
@@ -44,13 +44,13 @@
     <script src="../../_static/documentation_options.js?v=e3a6060d"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/superstats.diagnostics.plots.time_varying_verification';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="superstats.defaults" href="superstats.defaults.html" />
-    <link rel="prev" title="superstats.diagnostics.plots.time_invariant_verification" href="superstats.diagnostics.plots.time_invariant_verification.html" />
+    <link rel="next" title="superstats.diagnostics.plots.z_score_contraction" href="superstats.diagnostics.plots.z_score_contraction.html" />
+    <link rel="prev" title="superstats.diagnostics.plots.time_varying_prior" href="superstats.diagnostics.plots.time_varying_prior.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
@@ -143,7 +143,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -265,7 +265,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -355,7 +355,9 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.transition.html">superstats.transition</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="superstats.transition.deterministic.html">superstats.transition.deterministic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="superstats.transition.deterministic.deterministic_transition.html">superstats.transition.deterministic.deterministic_transition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.transition.deterministic.exponential.html">superstats.transition.deterministic.exponential</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.transition.deterministic.linear.html">superstats.transition.deterministic.linear</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.transition.deterministic.logarithmic.html">superstats.transition.deterministic.logarithmic</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.transition.deterministic.polynomial.html">superstats.transition.deterministic.polynomial</a></li>
 </ul>
 </details></li>
@@ -381,61 +383,92 @@
 <li class="toctree-l3"><a class="reference internal" href="superstats.simulation.augmentation.random_missing.html">superstats.simulation.augmentation.random_missing</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.categorical.html">superstats.simulation.categorical</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="superstats.simulation.cognitive.html">superstats.simulation.cognitive</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="superstats.simulation.cognitive.cdm.html">superstats.simulation.cognitive.cdm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.simulation.cognitive.cpt.html">superstats.simulation.cognitive.cpt</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.simulation.cognitive.ddm.html">superstats.simulation.cognitive.ddm</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.simulation.cognitive.rdm.html">superstats.simulation.cognitive.rdm</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.generative_model.html">superstats.simulation.generative_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.conditional.html">superstats.simulation.conditional</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="superstats.simulation.context.html">superstats.simulation.context</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="superstats.simulation.context.context_simulator.html">superstats.simulation.context.context_simulator</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.formula.html">superstats.simulation.formula</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.link_function.html">superstats.simulation.link_function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.model.html">superstats.simulation.model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.simulation.cognitive.html">superstats.simulation.cognitive</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="superstats.simulation.cognitive.cdm.html">superstats.simulation.cognitive.cdm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.cognitive.cpt.html">superstats.simulation.cognitive.cpt</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.simulation.cognitive.ddm.html">superstats.simulation.cognitive.ddm</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.simulation.cognitive.rdm.html">superstats.simulation.cognitive.rdm</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.workflow.html">superstats.workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="superstats.workflow.categorical.html">superstats.workflow.categorical</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.workflow.workflow.html">superstats.workflow.workflow</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="superstats.networks.html">superstats.networks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="superstats.networks.recurrent.html">superstats.networks.recurrent</a></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.networks.utils.html">superstats.networks.utils</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="superstats.estimators.html">superstats.estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="superstats.estimators.composite_estimator.html">superstats.estimators.composite_estimator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.estimators.joint_estimator.html">superstats.estimators.joint_estimator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.estimators.marginal_estimator.html">superstats.estimators.marginal_estimator</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="superstats.diagnostics.html">superstats.diagnostics</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.metrics.html">superstats.diagnostics.metrics</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="superstats.diagnostics.plots.html">superstats.diagnostics.plots</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.calibration.html">superstats.diagnostics.plots.calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.conditional_parameters.html">superstats.diagnostics.plots.conditional_parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.joint_prior.html">superstats.diagnostics.plots.joint_prior</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.posterior_resimulation.html">superstats.diagnostics.plots.posterior_resimulation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.posterior_samples.html">superstats.diagnostics.plots.posterior_samples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.prior_push_forward.html">superstats.diagnostics.plots.prior_push_forward</a></li>
-<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.prior_samples.html">superstats.diagnostics.plots.prior_samples</a></li>
-<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_verification.html">superstats.diagnostics.plots.time_invariant_verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.recovery.html">superstats.diagnostics.plots.recovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_forest.html">superstats.diagnostics.plots.time_invariant_forest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_marginals.html">superstats.diagnostics.plots.time_invariant_marginals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_pairs.html">superstats.diagnostics.plots.time_invariant_pairs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_posterior.html">superstats.diagnostics.plots.time_invariant_posterior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_prior.html">superstats.diagnostics.plots.time_invariant_prior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_posterior.html">superstats.diagnostics.plots.time_varying_posterior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_prior.html">superstats.diagnostics.plots.time_varying_prior</a></li>
 <li class="toctree-l3 current active"><a class="current reference internal" href="#">superstats.diagnostics.plots.time_varying_verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.z_score_contraction.html">superstats.diagnostics.plots.z_score_contraction</a></li>
 </ul>
 </details></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="superstats.diagnostics.plots.html">superstats.diagnostics.plots</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.calibration.html">superstats.diagnostics.plots.calibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.conditional_parameters.html">superstats.diagnostics.plots.conditional_parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.joint_prior.html">superstats.diagnostics.plots.joint_prior</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.posterior_resimulation.html">superstats.diagnostics.plots.posterior_resimulation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.posterior_samples.html">superstats.diagnostics.plots.posterior_samples</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.prior_push_forward.html">superstats.diagnostics.plots.prior_push_forward</a></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.prior_samples.html">superstats.diagnostics.plots.prior_samples</a></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_verification.html">superstats.diagnostics.plots.time_invariant_verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.recovery.html">superstats.diagnostics.plots.recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_forest.html">superstats.diagnostics.plots.time_invariant_forest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_marginals.html">superstats.diagnostics.plots.time_invariant_marginals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_pairs.html">superstats.diagnostics.plots.time_invariant_pairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_posterior.html">superstats.diagnostics.plots.time_invariant_posterior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_prior.html">superstats.diagnostics.plots.time_invariant_prior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_posterior.html">superstats.diagnostics.plots.time_varying_posterior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_prior.html">superstats.diagnostics.plots.time_varying_prior</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">superstats.diagnostics.plots.time_varying_verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.z_score_contraction.html">superstats.diagnostics.plots.z_score_contraction</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.defaults.html">superstats.defaults</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="superstats.defaults.augmentation_defaults.html">superstats.defaults.augmentation_defaults</a></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.defaults.color_palette.html">superstats.defaults.color_palette</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.defaults.network_defaults.html">superstats.defaults.network_defaults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.defaults.plotting.html">superstats.defaults.plotting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.defaults.transition_defaults.html">superstats.defaults.transition_defaults</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.utils.html">superstats.utils</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="superstats.utils.dispatch.html">superstats.utils.dispatch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.utils.indexing.html">superstats.utils.indexing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.utils.logging.html">superstats.utils.logging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.utils.plotting.html">superstats.utils.plotting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.utils.transformations.html">superstats.utils.transformations</a></li>
@@ -526,40 +559,42 @@
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>estimates</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Mapping</span></code>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a>] <code class="xref py py-obj docutils literal notranslate"><span class="pre">or</span></code> <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a></span></dt><dd><p>Posterior samples. If a dict, values of shape
+<dt><strong>estimates</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Mapping</span></code>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a>] <code class="xref py py-obj docutils literal notranslate"><span class="pre">or</span></code> <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a></span></dt><dd><p>Posterior samples. If a dict, values of shape
 (num_sim, num_samples, num_steps), keyed by variable. If an
 array, shape (num_sim, num_samples, num_steps, num_params)
 directly.</p>
 </dd>
-<dt><strong>targets</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Mapping</span></code>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a>] <code class="xref py py-obj docutils literal notranslate"><span class="pre">or</span></code> <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a></span></dt><dd><p>Ground-truth parameter trajectories, matching the input type
+<dt><strong>targets</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Mapping</span></code>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a>] <code class="xref py py-obj docutils literal notranslate"><span class="pre">or</span></code> <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a></span></dt><dd><p>Ground-truth parameter trajectories, matching the input type
 of <cite>estimates</cite>. If a dict, values of shape
 (num_sim, num_steps). If an array, shape
 (num_sim, num_steps, num_params) directly.</p>
 </dd>
-<dt><strong>variable_keys</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/glossary.html#term-sequence" title="(in Python v3.14)"><span>sequence</span></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></span></dt><dd><p>Which variables to select and plot, and in what order, when
+<dt><strong>variable_keys</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/glossary.html#term-sequence" title="(in Python v3.15)"><span>sequence</span></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></span></dt><dd><p>Which variables to select and plot, and in what order, when
 <cite>estimates</cite>/<cite>targets</cite> are dicts. By default, all keys, in
 dict insertion order. Ignored for array input.</p>
 </dd>
-<dt><strong>variable_names</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/glossary.html#term-sequence" title="(in Python v3.14)"><span>sequence</span></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></span></dt><dd><p>Display names for the plotted columns, in the same order as
+<dt><strong>variable_names</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/glossary.html#term-sequence" title="(in Python v3.15)"><span>sequence</span></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></span></dt><dd><p>Display names for the plotted columns, in the same order as
 <cite>variable_keys</cite> (or the array’s last axis). Defaults to
 <cite>variable_keys</cite> for dict input, or <cite>param_0</cite>, <cite>param_1</cite>, …
 for array input.</p>
 </dd>
-<dt><strong>aggregation</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/functions.html#callable" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">callable()</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <code class="xref py py-obj docutils literal notranslate"><span class="pre">np.median</span></code></span></dt><dd><p>Aggregation function passed through to each metric (nrmse,
+<dt><strong>aggregation</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#callable" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">callable()</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <code class="xref py py-obj docutils literal notranslate"><span class="pre">np.median</span></code></span></dt><dd><p>Aggregation function passed through to each metric (nrmse,
 contraction, calibration) when collapsing across simulations.
 Typically np.mean or np.median.</p>
 </dd>
-<dt><strong>colors</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/glossary.html#term-sequence" title="(in Python v3.14)"><span>sequence</span></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <code class="xref py py-obj docutils literal notranslate"><span class="pre">METRIC_COLORS</span></code></span></dt><dd><p>Row colors, one per metric in the fixed order: correlation,
+<dt><strong>colors</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/glossary.html#term-sequence" title="(in Python v3.15)"><span>sequence</span></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <code class="xref py py-obj docutils literal notranslate"><span class="pre">METRIC_COLORS</span></code></span></dt><dd><p>Row colors, one per metric in the fixed order: correlation,
 nrmse, contraction, calibration. A single str is applied to
 all four rows.</p>
 </dd>
-<dt><strong>title_fontsize</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: 22</span></dt><dd><p>The font size of the column titles (parameter names).</p>
+<dt><strong>title_fontsize</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: 22</span></dt><dd><p>The font size of the column titles (parameter names). For a single
+parameter, the parameter name is the figure title and metric names
+are the panel titles.</p>
 </dd>
-<dt><strong>label_fontsize</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: 18</span></dt><dd><p>The font size of the axis label texts and row labels.</p>
+<dt><strong>label_fontsize</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: 18</span></dt><dd><p>The font size of the axis label texts and row labels.</p>
 </dd>
-<dt><strong>tick_fontsize</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: 16</span></dt><dd><p>The font size of the axis tick labels.</p>
+<dt><strong>tick_fontsize</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: 16</span></dt><dd><p>The font size of the axis tick labels.</p>
 </dd>
-<dt><strong>figsize</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">tuple</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">two</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">floats</span></code> or <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></span></dt><dd><p>Explicit figure size in inches. If None, the default layout size
+<dt><strong>figsize</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">tuple</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">two</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">floats</span></code> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></span></dt><dd><p>Explicit figure size in inches. If None, the default layout size
 is used.</p>
 </dd>
 </dl>
@@ -571,7 +606,7 @@ is used.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></dt><dd><p>If <cite>estimates</cite>/<cite>targets</cite> are inconsistent (see
+<dt><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></dt><dd><p>If <cite>estimates</cite>/<cite>targets</cite> are inconsistent (see
 <cite>_prepare_plot_data</cite>), or if <cite>colors</cite> is a sequence whose
 length doesn’t match the number of metrics (4).</p>
 </dd>
@@ -579,16 +614,16 @@ length doesn’t match the number of metrics (4).</p>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>estimates</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.14)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>] </em><em>| </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
-<li><p><strong>targets</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.14)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>] </em><em>| </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
-<li><p><strong>variable_keys</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
-<li><p><strong>variable_names</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
-<li><p><strong>aggregation</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.14)"><em>Callable</em></a>)</p></li>
-<li><p><strong>colors</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.14)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>]</em>)</p></li>
-<li><p><strong>title_fontsize</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>)</p></li>
-<li><p><strong>label_fontsize</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>)</p></li>
-<li><p><strong>tick_fontsize</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>)</p></li>
-<li><p><strong>figsize</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>estimates</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>] </em><em>| </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>targets</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>] </em><em>| </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>variable_keys</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>variable_names</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>aggregation</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><em>Callable</em></a>)</p></li>
+<li><p><strong>colors</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>)</p></li>
+<li><p><strong>title_fontsize</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+<li><p><strong>label_fontsize</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+<li><p><strong>tick_fontsize</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+<li><p><strong>figsize</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -607,20 +642,20 @@ length doesn’t match the number of metrics (4).</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="superstats.diagnostics.plots.time_invariant_verification.html"
+       href="superstats.diagnostics.plots.time_varying_prior.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">superstats.diagnostics.plots.time_invariant_verification</p>
+        <p class="prev-next-title">superstats.diagnostics.plots.time_varying_prior</p>
       </div>
     </a>
     <a class="right-next"
-       href="superstats.defaults.html"
+       href="superstats.diagnostics.plots.z_score_contraction.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">superstats.defaults</p>
+        <p class="prev-next-title">superstats.diagnostics.plots.z_score_contraction</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

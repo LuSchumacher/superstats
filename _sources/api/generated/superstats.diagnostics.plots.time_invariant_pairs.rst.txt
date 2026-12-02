@@ -1,0 +1,12 @@
+superstats.diagnostics.plots.time\_invariant\_pairs
+===================================================
+
+.. automodule:: superstats.diagnostics.plots.time_invariant_pairs
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_pairs
+   

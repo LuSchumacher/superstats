@@ -32,7 +32,7 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
   
   <!-- So that users can add custom icons -->
@@ -44,15 +44,13 @@
     <script src="../_static/documentation_options.js?v=e3a6060d"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
-    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'examples/index';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Minimal Workflow Demonstration" href="minimal_workflow_demo.html" />
-    <link rel="prev" title="3. Joint Prior" href="../user_guide/joint_prior.html" />
+    <link rel="next" title="API Reference" href="../api/index.html" />
+    <link rel="prev" title="8. Diagnostics" href="../user_guide/diagnostics.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
@@ -145,7 +143,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -267,7 +265,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -348,10 +346,7 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="minimal_workflow_demo.html">Minimal Workflow Demonstration</a></li>
-</ul>
-</div>
+  <div class="bd-toc-item navbar-nav"></div>
 </nav></div>
     </div>
   
@@ -409,7 +404,8 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="examples">
 <h1>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h1>
-<p>This page collects notebook-based examples for Superstats. The notebooks are stored in the repository’s <a class="reference external" href="https://github.com/LuSchumacher/superstats/tree/main/examples">examples directory</a>.</p>
+<p>This page collects notebook-based demos and case studies for Superstats.
+The notebooks are stored in the repository’s <a class="reference external" href="https://github.com/LuSchumacher/superstats/tree/main/examples">examples directory</a>.</p>
 <section id="demos">
 <h2>Demos<a class="headerlink" href="#demos" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -419,8 +415,14 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="minimal_workflow_demo.html"><span class="std std-doc">Minimal workflow demo</span></a></p></td>
-<td><p>Short path from prior to posterior</p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/LuSchumacher/superstats/blob/main/examples/workflow_demo.ipynb">Workflow demo</a></p></td>
+<td><p>Demonstration of full modeling workflow</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/LuSchumacher/superstats/blob/main/examples/joint_vs_marginal.ipynb">Marginal versus joint smoothing</a></p></td>
+<td><p>Compact comparison of the two trajectory approximations</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/LuSchumacher/superstats/blob/main/examples/context_and_regression.ipynb">Context and regressors</a></p></td>
+<td><p>Context generation and regression formulas</p></td>
 </tr>
 </tbody>
 </table>
@@ -433,11 +435,6 @@
 <section id="contribute">
 <h2>Contribute<a class="headerlink" href="#contribute" title="Link to this heading">#</a></h2>
 <p>More examples are always welcome. If you have an application, please consider opening a pull request.</p>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="minimal_workflow_demo.html">Minimal Workflow Demonstration</a></li>
-</ul>
-</div>
 </section>
 </section>
 
@@ -452,20 +449,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../user_guide/joint_prior.html"
+       href="../user_guide/diagnostics.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">3. </span>Joint Prior</p>
+        <p class="prev-next-title"><span class="section-number">8. </span>Diagnostics</p>
       </div>
     </a>
     <a class="right-next"
-       href="minimal_workflow_demo.html"
+       href="../api/index.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Minimal Workflow Demonstration</p>
+        <p class="prev-next-title">API Reference</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

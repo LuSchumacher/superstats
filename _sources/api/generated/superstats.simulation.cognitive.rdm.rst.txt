@@ -9,4 +9,5 @@ superstats.simulation.cognitive.rdm
    .. autosummary::
    
       sample_rdm
+      stable_softplus
    

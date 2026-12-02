@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>User Guide &#8212; superstats</title>
+    <title>User guide &#8212; superstats</title>
   
   
   
@@ -32,7 +32,7 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
   
   <!-- So that users can add custom icons -->
@@ -44,14 +44,14 @@
     <script src="../_static/documentation_options.js?v=e3a6060d"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/index';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="1. Introduction" href="introduction.html" />
+    <link rel="next" title="1. Core concepts" href="introduction.html" />
     <link rel="prev" title="Superstats" href="../index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -145,7 +145,7 @@
     
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -267,7 +267,7 @@
     
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -349,9 +349,14 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Core concepts</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulator.html">2. Simulator</a></li>
 <li class="toctree-l1"><a class="reference internal" href="joint_prior.html">3. Joint Prior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">4. Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="context.html">5. Context</a></li>
+<li class="toctree-l1"><a class="reference internal" href="augmentation.html">6. Data Augmentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimators.html">7. Posterior estimators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagnostics.html">8. Diagnostics</a></li>
 </ul>
 </div>
 </nav></div>
@@ -392,7 +397,7 @@
         <i class="fa-solid fa-home"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">User Guide</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">User guide</span></li>
   </ul>
 </nav>
 </div>
@@ -410,16 +415,49 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="user-guide">
-<h1>User Guide<a class="headerlink" href="#user-guide" title="Link to this heading">#</a></h1>
-<p>Welcome to the user guide!</p>
-<p>The following pages are intended to make you familiar with the core functionalities of Superstats and provides an entry point into the basic principles. End-to-end application examples can be found under <a class="reference internal" href="../examples/index.html"><span class="std std-doc">Examples</span></a>.</p>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
-<li class="toctree-l1"><a class="reference internal" href="simulator.html">2. Simulator</a></li>
-<li class="toctree-l1"><a class="reference internal" href="joint_prior.html">3. Joint Prior</a></li>
-</ul>
+<h1>User guide<a class="headerlink" href="#user-guide" title="Link to this heading">#</a></h1>
+<p>This guide takes you from a simulator to posterior estimates for models with time-varying parameters.</p>
+<section id="choose-a-route">
+<h2>Choose a route<a class="headerlink" href="#choose-a-route" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>If you want to…</p></th>
+<th class="head"><p>Start here</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Understand the modeling assumptions</p></td>
+<td><p><a class="reference internal" href="introduction.html"><span class="std std-doc">Core concepts</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Connect your own data-generating process</p></td>
+<td><p><a class="reference internal" href="simulator.html"><span class="std std-doc">Simulator</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Decide which parameters vary over time</p></td>
+<td><p><a class="reference internal" href="joint_prior.html"><span class="std std-doc">Joint prior</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Check what the complete model generates</p></td>
+<td><p><a class="reference internal" href="model.html"><span class="std std-doc">Model</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Add experimental designs and simulator inputs</p></td>
+<td><p><a class="reference internal" href="context.html"><span class="std std-doc">Context</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Represent missing or contaminated observations</p></td>
+<td><p><a class="reference internal" href="augmentation.html"><span class="std std-doc">Data augmentation</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Estimate varying and invariant parameters together</p></td>
+<td><p><a class="reference internal" href="estimators.html"><span class="std std-doc">Posterior estimators</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Check the model and posterior approximation</p></td>
+<td><p><a class="reference internal" href="diagnostics.html"><span class="std std-doc">Diagnostics</span></a></p></td>
+</tr>
+</tbody>
+</table>
 </div>
+<p>For a compact end-to-end demo notebook, see the <a class="reference external" href="https://github.com/LuSchumacher/superstats/tree/main/examples">examples folder</a>.
+For individual classes and function signatures, use the <a class="reference internal" href="../api/index.html"><span class="std std-doc">API reference</span></a>.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
 </section>
 
 
@@ -446,7 +484,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">1. </span>Introduction</p>
+        <p class="prev-next-title"><span class="section-number">1. </span>Core concepts</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -460,6 +498,18 @@
                 <dialog id="pst-secondary-sidebar-modal"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-a-route">Choose a route</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 

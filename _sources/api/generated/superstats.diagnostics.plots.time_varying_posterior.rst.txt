@@ -1,0 +1,12 @@
+superstats.diagnostics.plots.time\_varying\_posterior
+=====================================================
+
+.. automodule:: superstats.diagnostics.plots.time_varying_posterior
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_time_varying_posterior
+   

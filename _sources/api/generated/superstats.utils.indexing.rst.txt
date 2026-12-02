@@ -1,0 +1,13 @@
+superstats.utils.indexing
+=========================
+
+.. automodule:: superstats.utils.indexing
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      format_dataset_label
+      normalize_data_indices
+   

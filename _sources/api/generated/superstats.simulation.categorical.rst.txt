@@ -1,0 +1,12 @@
+superstats.simulation.categorical
+=================================
+
+.. automodule:: superstats.simulation.categorical
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Categorical
+   

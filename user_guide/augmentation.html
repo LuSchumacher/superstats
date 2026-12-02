@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6. Data Augmentation &#8212; superstats</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=e3a6060d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/augmentation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7. Posterior estimators" href="estimators.html" />
+    <link rel="prev" title="5. Context" href="context.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/superstats-square-dark.svg" class="logo__image only-light" alt="superstats - Home"/>
+    <img src="../_static/superstats-square-dark.svg" class="logo__image only-dark pst-js-only" alt="superstats - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/LuSchumacher/superstats" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/LuSchumacher/superstats" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Core concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulator.html">2. Simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="joint_prior.html">3. Joint Prior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">4. Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="context.html">5. Context</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">6. Data Augmentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimators.html">7. Posterior estimators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagnostics.html">8. Diagnostics</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">6. </span>Data Augmentation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="data-augmentation">
+<h1><span class="section-number">6. </span>Data Augmentation<a class="headerlink" href="#data-augmentation" title="Link to this heading">#</a></h1>
+<p>Real data often contain missing observations, lapses, guesses, or unusually fast and slow responses. If these features are expected in the empirical data, they should also occur in the simulations used to train the neural estimator. Otherwise, the estimator is asked to fit data that differ systematically from its training distribution.</p>
+<p>Superstats supports two data augmentation processes in the <code class="docutils literal notranslate"><span class="pre">Model</span></code> class:</p>
+<ul class="simple">
+<li><p><strong>Missingness</strong> removes a complete observation at a time step and records it in a <code class="docutils literal notranslate"><span class="pre">missing_mask</span></code>.</p></li>
+<li><p><strong>Contamination</strong> replaces selected observations with draws from a contaminant distribution.</p></li>
+</ul>
+<p>Both processes are optional modeling assumptions. Their probabilities should describe plausible imperfections in the application and should be checked through prior push-forward simulations. Contamination is applied first and missingness second.</p>
+<section id="example">
+<h2><span class="section-number">6.1. </span>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h2>
+<p>Let us continue with the DDM example from the previous pages. We first define the observation model and joint prior without attaching an augmentation process.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">superstats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sup</span>
+
+<span class="n">simulator</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">simulation</span><span class="o">.</span><span class="n">sample_ddm</span>
+
+<span class="n">prior</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">JointPrior</span><span class="p">(</span>
+    <span class="n">v</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">transition</span><span class="o">.</span><span class="n">RandomWalk</span><span class="p">(),</span>
+    <span class="n">a</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;halfnormal&quot;</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">shift</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+    <span class="n">tau</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;halfnormal&quot;</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.3</span><span class="p">),</span>
+    <span class="n">bias</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">p_missing</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;beta&quot;</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">15.0</span><span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="missing-observations">
+<h2><span class="section-number">6.2. </span>Missing Observations<a class="headerlink" href="#missing-observations" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">RandomMissingProcess</span></code> implements missing completely at random (MCAR). For every simulated dataset, it draws a missingness probability and independently decides whether each time step is missing. When a time step is selected, every summary variable at that step—including observations and context—is replaced by <code class="docutils literal notranslate"><span class="pre">missing_value</span></code>. For the DDM, response time and choice are therefore always missing together.</p>
+<p>By default, <code class="docutils literal notranslate"><span class="pre">Model</span></code> uses <code class="docutils literal notranslate"><span class="pre">missing=&quot;random&quot;</span></code>, which constructs <code class="docutils literal notranslate"><span class="pre">RandomMissingProcess()</span></code> with the package’s default prior for <code class="docutils literal notranslate"><span class="pre">p_missing</span></code>. Set <code class="docutils literal notranslate"><span class="pre">missing=None</span></code> to disable missingness. Here, we specify the process explicitly and use a Beta prior so that the missing proportion can differ across simulated datasets.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">missing_process</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">simulation</span><span class="o">.</span><span class="n">RandomMissingProcess</span><span class="p">(</span>
+    <span class="n">missing_value</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">model_missing</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">simulator</span><span class="o">=</span><span class="n">simulator</span><span class="p">,</span>
+    <span class="n">prior</span><span class="o">=</span><span class="n">prior</span><span class="p">,</span>
+    <span class="n">latent_link_function</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;v&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">LinkFunction</span><span class="p">(</span><span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">)),</span>
+    <span class="p">},</span>
+    <span class="n">missing</span><span class="o">=</span><span class="n">missing_process</span><span class="p">,</span>
+    <span class="n">contamination</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">missing_data</span> <span class="o">=</span> <span class="n">model_missing</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+    <span class="n">rng</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Missing mask shape:&quot;</span><span class="p">,</span> <span class="n">missing_data</span><span class="p">[</span><span class="s2">&quot;missing_mask&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Missing observations per dataset:&quot;</span><span class="p">,</span> <span class="n">missing_data</span><span class="p">[</span><span class="s2">&quot;missing_mask&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Missing probabilities:&quot;</span><span class="p">,</span> <span class="n">missing_data</span><span class="p">[</span><span class="s2">&quot;p_missing&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">squeeze</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>The output contains the augmented observation variables, a Boolean <code class="docutils literal notranslate"><span class="pre">missing_mask</span></code> with shape <code class="docutils literal notranslate"><span class="pre">(batch_size,</span> <span class="pre">num_steps)</span></code>, and the sampled <code class="docutils literal notranslate"><span class="pre">p_missing</span></code> for each dataset. The mask is included in the summary variables used by the default workflow adapter, allowing the neural network to distinguish a sentinel value from an actual observation. <code class="docutils literal notranslate"><span class="pre">p_missing</span></code> describes the augmentation process but is never an inference target; its transition hyperparameters are excluded as well. The beta prior already produces valid probabilities, so it does not need a link.</p>
+<section id="controlling-the-missingness-process">
+<h3><span class="section-number">6.2.1. </span>Controlling the Missingness Process<a class="headerlink" href="#controlling-the-missingness-process" title="Link to this heading">#</a></h3>
+<p>The missingness probability can be specified in two ways:</p>
+<ul class="simple">
+<li><p>A scalar such as <code class="docutils literal notranslate"><span class="pre">p_missing=0.1</span></code> fixes the probability for all simulated datasets.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">Prior</span></code>, such as <code class="docutils literal notranslate"><span class="pre">Prior(&quot;beta&quot;,</span> <span class="pre">a=1.5,</span> <span class="pre">b=15)</span></code>, draws a different probability for every dataset.</p></li>
+</ul>
+<p>Set <code class="docutils literal notranslate"><span class="pre">shared_across_batch=True</span></code> to draw one probability and one mask that are shared by the entire simulated batch. This is mainly useful when the batch represents repeated versions of the same design. The default, <code class="docutils literal notranslate"><span class="pre">False</span></code>, generates independent missingness patterns for independent datasets.</p>
+<p>Missingness is applied by default in <code class="docutils literal notranslate"><span class="pre">Model.sample()</span></code>, including simulations
+used for training. Prior push-forward plots and posterior resimulation produce
+complete observations by default; pass <code class="docutils literal notranslate"><span class="pre">apply_missing=True</span></code> to include the
+configured missingness process. Posterior resimulation then draws a fresh
+missingness probability from its prior because <code class="docutils literal notranslate"><span class="pre">p_missing</span></code> is never estimated.
+Direct calls to a missingness process must receive <code class="docutils literal notranslate"><span class="pre">probability</span></code> explicitly.</p>
+<p><code class="docutils literal notranslate"><span class="pre">missing_value</span></code> may be one scalar for every summary variable, a mapping from summary names to values, or an array containing one value per summary variable. Choose sentinels that cannot be confused with valid observations. Models with context therefore require context entries in mapping-based missing values, or positions for them in array-based missing values.</p>
+</section>
+</section>
+<section id="contaminated-responses">
+<h2><span class="section-number">6.3. </span>Contaminated Responses<a class="headerlink" href="#contaminated-responses" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">RandomChoiceContamination</span></code> implements the random-choice contaminant process described by <a class="reference external" href="https://arxiv.org/abs/2412.20586">Wu, Radev, and Tuerlinckx (2026)</a>. At every selected time step, it replaces both DDM outputs:</p>
+<ul class="simple">
+<li><p>Response times are drawn from a heavy-tailed Student’s <span class="math notranslate nohighlight">\(t\)</span> distribution on the log-response-time scale. Its location and scale are adapted to each simulated dataset.</p></li>
+<li><p>Discrete choices are sampled from the choice values observed in the batch. Continuous choices are sampled uniformly over their observed range.</p></li>
+</ul>
+<p>Non-positive response times, such as DDM timeouts, are left unchanged. Contamination is disabled by default; use <code class="docutils literal notranslate"><span class="pre">contamination=&quot;random_choice&quot;</span></code> for the package defaults or pass a configured process as shown below.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">contamination_prior</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">JointPrior</span><span class="p">(</span>
+    <span class="o">**</span><span class="n">prior</span><span class="o">.</span><span class="n">params</span><span class="p">,</span>
+    <span class="n">p_contaminated</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;beta&quot;</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">15.0</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">contamination_process</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">simulation</span><span class="o">.</span><span class="n">RandomChoiceContamination</span><span class="p">(</span><span class="n">infer</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">model_contaminated</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">simulator</span><span class="o">=</span><span class="n">simulator</span><span class="p">,</span>
+    <span class="n">prior</span><span class="o">=</span><span class="n">contamination_prior</span><span class="p">,</span>
+    <span class="n">latent_link_function</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;v&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">LinkFunction</span><span class="p">(</span><span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">)),</span>
+    <span class="p">},</span>
+    <span class="n">missing</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">contamination</span><span class="o">=</span><span class="n">contamination_process</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">contaminated_data</span> <span class="o">=</span> <span class="n">model_contaminated</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">num_steps</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Contamination probabilities:&quot;</span><span class="p">,</span> <span class="n">contaminated_data</span><span class="p">[</span><span class="s2">&quot;p_contaminated&quot;</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">infer=False</span></code>, <code class="docutils literal notranslate"><span class="pre">p_contaminated</span></code> is a nuisance variable: it varies across training simulations and is returned as augmentation metadata, but the neural estimator is not trained to estimate it. This is appropriate when contamination should make inference robust without being scientifically interpreted.</p>
+<section id="inferring-the-contamination-probability">
+<h3><span class="section-number">6.3.1. </span>Inferring the Contamination Probability<a class="headerlink" href="#inferring-the-contamination-probability" title="Link to this heading">#</a></h3>
+<p>The contamination probability can be fixed, drawn once per dataset, or allowed to change over time. Set <code class="docutils literal notranslate"><span class="pre">infer=True</span></code> to register it with the <code class="docutils literal notranslate"><span class="pre">Model</span></code>. Its specification determines the parameter category, following the same rules as <code class="docutils literal notranslate"><span class="pre">JointPrior</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Specification</p></th>
+<th class="head"><p>Parameter category</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Scalar</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fixed_param</span></code></p></td>
+<td><p>Known probability; not estimated because it has no uncertainty</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Prior</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">shared_param</span></code></p></td>
+<td><p>One estimated probability per dataset</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">StochasticTransition</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">local_param</span></code></p></td>
+<td><p>Estimated probability trajectory, plus estimated transition hyperparameters</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DeterministicTransition</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">deterministic_param</span></code></p></td>
+<td><p>Structured probability trajectory; its prior-valued transition parameters are estimated</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A probability transition must be paired with a <code class="docutils literal notranslate"><span class="pre">Model</span></code> link whose bounds fall within <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>. The following example lets contamination change gradually across time according to a random walk.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">time_varying_contamination_prior</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">JointPrior</span><span class="p">(</span>
+    <span class="o">**</span><span class="n">prior</span><span class="o">.</span><span class="n">params</span><span class="p">,</span>
+    <span class="n">p_contaminated</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">transition</span><span class="o">.</span><span class="n">RandomWalk</span><span class="p">(</span>
+        <span class="n">initial_prior</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=-</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;halfnormal&quot;</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.05</span><span class="p">),</span>
+        <span class="n">delta</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">time_varying_contamination</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">simulation</span><span class="o">.</span><span class="n">RandomChoiceContamination</span><span class="p">(</span><span class="n">infer</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">model_time_varying_contamination</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">simulator</span><span class="o">=</span><span class="n">simulator</span><span class="p">,</span>
+    <span class="n">prior</span><span class="o">=</span><span class="n">time_varying_contamination_prior</span><span class="p">,</span>
+    <span class="n">latent_link_function</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;v&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">LinkFunction</span><span class="p">(</span><span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">)),</span>
+        <span class="s2">&quot;p_contaminated&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">LinkFunction</span><span class="p">(</span><span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">)),</span>
+    <span class="p">},</span>
+    <span class="n">missing</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">contamination</span><span class="o">=</span><span class="n">time_varying_contamination</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dynamic_data</span> <span class="o">=</span> <span class="n">model_time_varying_contamination</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+    <span class="n">tile_to_steps</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Local parameters:&quot;</span><span class="p">,</span> <span class="n">model_time_varying_contamination</span><span class="o">.</span><span class="n">local_keys</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hyperparameters:&quot;</span><span class="p">,</span> <span class="n">model_time_varying_contamination</span><span class="o">.</span><span class="n">hyper_keys</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;p_contaminated shape:&quot;</span><span class="p">,</span> <span class="n">dynamic_data</span><span class="p">[</span><span class="s2">&quot;p_contaminated&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">p_contaminated</span></code> is a local parameter with shape <code class="docutils literal notranslate"><span class="pre">(batch_size,</span> <span class="pre">num_steps,</span> <span class="pre">1)</span></code>, while <code class="docutils literal notranslate"><span class="pre">p_contaminated_sigma</span></code> is a time-invariant hyperparameter. The default workflow adapter automatically includes both as inference variables. Fixed transition parameters such as <code class="docutils literal notranslate"><span class="pre">p_contaminated_delta</span></code> remain excluded from inference.</p>
+<p>During posterior resimulation, an inferred contamination probability is taken
+from the paired posterior draw. When <code class="docutils literal notranslate"><span class="pre">infer=False</span></code>, contamination remains
+active but its probability is drawn afresh from the prior. Calling the
+contamination process directly, outside <code class="docutils literal notranslate"><span class="pre">Model</span></code>, requires probabilities that
+are already within <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p>
+</section>
+</section>
+<section id="combining-missingness-and-contamination">
+<h2><span class="section-number">6.4. </span>Combining Missingness and Contamination<a class="headerlink" href="#combining-missingness-and-contamination" title="Link to this heading">#</a></h2>
+<p>Missingness and contamination can be used together. Superstats first contaminates the simulated observations and then applies missingness. Consequently, an observation selected by both processes is represented as missing in the final data. The returned dictionary retains <code class="docutils literal notranslate"><span class="pre">p_contaminated</span></code>, <code class="docutils literal notranslate"><span class="pre">missing_mask</span></code>, and <code class="docutils literal notranslate"><span class="pre">p_missing</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model_augmented</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">simulator</span><span class="o">=</span><span class="n">simulator</span><span class="p">,</span>
+    <span class="n">prior</span><span class="o">=</span><span class="n">contamination_prior</span><span class="p">,</span>
+    <span class="n">latent_link_function</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;v&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">LinkFunction</span><span class="p">(</span><span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">)),</span>
+    <span class="p">},</span>
+    <span class="n">missing</span><span class="o">=</span><span class="n">missing_process</span><span class="p">,</span>
+    <span class="n">contamination</span><span class="o">=</span><span class="n">contamination_process</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">augmented_data</span> <span class="o">=</span> <span class="n">model_augmented</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+    <span class="n">rng</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="n">key</span><span class="p">:</span> <span class="n">augmented_data</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span>
+        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;response_time&quot;</span><span class="p">,</span> <span class="s2">&quot;choice&quot;</span><span class="p">,</span> <span class="s2">&quot;missing_mask&quot;</span><span class="p">,</span> <span class="s2">&quot;p_missing&quot;</span><span class="p">,</span> <span class="s2">&quot;p_contaminated&quot;</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Before training, use <code class="docutils literal notranslate"><span class="pre">model.plot_push_forward()</span></code> to compare the augmented simulations with realistic data characteristics: missing proportions, response-time tails, choice frequencies, and changes over time. Augmentation cannot repair a misspecified observation model; it should represent specific imperfections that are plausible in the data collection process.</p>
+</section>
+<section id="custom-augmentation-processes">
+<h2><span class="section-number">6.5. </span>Custom Augmentation Processes<a class="headerlink" href="#custom-augmentation-processes" title="Link to this heading">#</a></h2>
+<p>Custom processes can be passed as callable objects. A missingness callable receives the named data dictionary and must return the modified observations together with a Boolean <code class="docutils literal notranslate"><span class="pre">missing_mask</span></code>. A contamination callable returns the modified observations and may include additional metadata. Both may accept an <code class="docutils literal notranslate"><span class="pre">rng</span></code> argument.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">custom_missing</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="o">...</span>
+    <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">filled_data</span><span class="p">,</span> <span class="s2">&quot;missing_mask&quot;</span><span class="p">:</span> <span class="n">mask</span><span class="p">}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">custom_contamination</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="o">...</span>
+    <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">contaminated_data</span><span class="p">,</span> <span class="s2">&quot;custom_metadata&quot;</span><span class="p">:</span> <span class="n">values</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>For reusable implementations, subclass <code class="docutils literal notranslate"><span class="pre">MissingProcess</span></code> or <code class="docutils literal notranslate"><span class="pre">ContaminationProcess</span></code> and implement <code class="docutils literal notranslate"><span class="pre">apply()</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="context.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">5. </span>Context</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="estimators.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">7. </span>Posterior estimators</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">6.1. Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#missing-observations">6.2. Missing Observations</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#controlling-the-missingness-process">6.2.1. Controlling the Missingness Process</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contaminated-responses">6.3. Contaminated Responses</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inferring-the-contamination-probability">6.3.1. Inferring the Contamination Probability</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#combining-missingness-and-contamination">6.4. Combining Missingness and Contamination</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#custom-augmentation-processes">6.5. Custom Augmentation Processes</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/user_guide/augmentation.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Lukas Schumacher and Stefan Radev.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+superstats.transition.deterministic.exponential
+===============================================
+
+.. automodule:: superstats.transition.deterministic.exponential
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Exponential
+   

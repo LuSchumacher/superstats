@@ -10,9 +10,18 @@ superstats.diagnostics.plots
    :toctree:
    :recursive:
 
+   calibration
+   conditional_parameters
+   joint_prior
    posterior_resimulation
-   posterior_samples
    prior_push_forward
-   prior_samples
-   time_invariant_verification
+   recovery
+   time_invariant_forest
+   time_invariant_marginals
+   time_invariant_pairs
+   time_invariant_posterior
+   time_invariant_prior
+   time_varying_posterior
+   time_varying_prior
    time_varying_verification
+   z_score_contraction

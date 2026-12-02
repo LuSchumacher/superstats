@@ -32,7 +32,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
   
   <!-- So that users can add custom icons -->
@@ -44,12 +44,12 @@
     <script src="../../_static/documentation_options.js?v=e3a6060d"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/superstats.simulation.cognitive.rdm';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="superstats.simulation.generative_model" href="superstats.simulation.generative_model.html" />
+    <link rel="next" title="superstats.simulation.conditional" href="superstats.simulation.conditional.html" />
     <link rel="prev" title="superstats.simulation.cognitive.ddm" href="superstats.simulation.cognitive.ddm.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -143,7 +143,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -265,7 +265,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -355,7 +355,9 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.transition.html">superstats.transition</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="superstats.transition.deterministic.html">superstats.transition.deterministic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="superstats.transition.deterministic.deterministic_transition.html">superstats.transition.deterministic.deterministic_transition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.transition.deterministic.exponential.html">superstats.transition.deterministic.exponential</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.transition.deterministic.linear.html">superstats.transition.deterministic.linear</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.transition.deterministic.logarithmic.html">superstats.transition.deterministic.logarithmic</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.transition.deterministic.polynomial.html">superstats.transition.deterministic.polynomial</a></li>
 </ul>
 </details></li>
@@ -381,61 +383,92 @@
 <li class="toctree-l3"><a class="reference internal" href="superstats.simulation.augmentation.random_missing.html">superstats.simulation.augmentation.random_missing</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.categorical.html">superstats.simulation.categorical</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="superstats.simulation.cognitive.html">superstats.simulation.cognitive</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="superstats.simulation.cognitive.cdm.html">superstats.simulation.cognitive.cdm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.simulation.cognitive.cpt.html">superstats.simulation.cognitive.cpt</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.simulation.cognitive.ddm.html">superstats.simulation.cognitive.ddm</a></li>
 <li class="toctree-l3 current active"><a class="current reference internal" href="#">superstats.simulation.cognitive.rdm</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.generative_model.html">superstats.simulation.generative_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.conditional.html">superstats.simulation.conditional</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="superstats.simulation.context.html">superstats.simulation.context</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="superstats.simulation.context.context_simulator.html">superstats.simulation.context.context_simulator</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.formula.html">superstats.simulation.formula</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.link_function.html">superstats.simulation.link_function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.model.html">superstats.simulation.model</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="superstats.simulation.cognitive.html">superstats.simulation.cognitive</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="superstats.simulation.cognitive.cdm.html">superstats.simulation.cognitive.cdm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.simulation.cognitive.cpt.html">superstats.simulation.cognitive.cpt</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.simulation.cognitive.ddm.html">superstats.simulation.cognitive.ddm</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">superstats.simulation.cognitive.rdm</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.workflow.html">superstats.workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="superstats.workflow.categorical.html">superstats.workflow.categorical</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.workflow.workflow.html">superstats.workflow.workflow</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="superstats.networks.html">superstats.networks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="superstats.networks.recurrent.html">superstats.networks.recurrent</a></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.networks.utils.html">superstats.networks.utils</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="superstats.estimators.html">superstats.estimators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="superstats.estimators.composite_estimator.html">superstats.estimators.composite_estimator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.estimators.joint_estimator.html">superstats.estimators.joint_estimator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.estimators.marginal_estimator.html">superstats.estimators.marginal_estimator</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.diagnostics.html">superstats.diagnostics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.metrics.html">superstats.diagnostics.metrics</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="superstats.diagnostics.plots.html">superstats.diagnostics.plots</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.calibration.html">superstats.diagnostics.plots.calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.conditional_parameters.html">superstats.diagnostics.plots.conditional_parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.joint_prior.html">superstats.diagnostics.plots.joint_prior</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.posterior_resimulation.html">superstats.diagnostics.plots.posterior_resimulation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.posterior_samples.html">superstats.diagnostics.plots.posterior_samples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.prior_push_forward.html">superstats.diagnostics.plots.prior_push_forward</a></li>
-<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.prior_samples.html">superstats.diagnostics.plots.prior_samples</a></li>
-<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_verification.html">superstats.diagnostics.plots.time_invariant_verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.recovery.html">superstats.diagnostics.plots.recovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_forest.html">superstats.diagnostics.plots.time_invariant_forest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_marginals.html">superstats.diagnostics.plots.time_invariant_marginals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_pairs.html">superstats.diagnostics.plots.time_invariant_pairs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_posterior.html">superstats.diagnostics.plots.time_invariant_posterior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_prior.html">superstats.diagnostics.plots.time_invariant_prior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_posterior.html">superstats.diagnostics.plots.time_varying_posterior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_prior.html">superstats.diagnostics.plots.time_varying_prior</a></li>
 <li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_verification.html">superstats.diagnostics.plots.time_varying_verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="superstats.diagnostics.plots.z_score_contraction.html">superstats.diagnostics.plots.z_score_contraction</a></li>
 </ul>
 </details></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.diagnostics.plots.html">superstats.diagnostics.plots</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.calibration.html">superstats.diagnostics.plots.calibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.conditional_parameters.html">superstats.diagnostics.plots.conditional_parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.joint_prior.html">superstats.diagnostics.plots.joint_prior</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.posterior_resimulation.html">superstats.diagnostics.plots.posterior_resimulation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.posterior_samples.html">superstats.diagnostics.plots.posterior_samples</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.prior_push_forward.html">superstats.diagnostics.plots.prior_push_forward</a></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.prior_samples.html">superstats.diagnostics.plots.prior_samples</a></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_verification.html">superstats.diagnostics.plots.time_invariant_verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.recovery.html">superstats.diagnostics.plots.recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_forest.html">superstats.diagnostics.plots.time_invariant_forest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_marginals.html">superstats.diagnostics.plots.time_invariant_marginals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_pairs.html">superstats.diagnostics.plots.time_invariant_pairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_posterior.html">superstats.diagnostics.plots.time_invariant_posterior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_invariant_prior.html">superstats.diagnostics.plots.time_invariant_prior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_posterior.html">superstats.diagnostics.plots.time_varying_posterior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_prior.html">superstats.diagnostics.plots.time_varying_prior</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.time_varying_verification.html">superstats.diagnostics.plots.time_varying_verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.diagnostics.plots.z_score_contraction.html">superstats.diagnostics.plots.z_score_contraction</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.defaults.html">superstats.defaults</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="superstats.defaults.augmentation_defaults.html">superstats.defaults.augmentation_defaults</a></li>
-<li class="toctree-l2"><a class="reference internal" href="superstats.defaults.color_palette.html">superstats.defaults.color_palette</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.defaults.network_defaults.html">superstats.defaults.network_defaults</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.defaults.plotting.html">superstats.defaults.plotting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.defaults.transition_defaults.html">superstats.defaults.transition_defaults</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="superstats.utils.html">superstats.utils</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="superstats.utils.dispatch.html">superstats.utils.dispatch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="superstats.utils.indexing.html">superstats.utils.indexing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.utils.logging.html">superstats.utils.logging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.utils.plotting.html">superstats.utils.plotting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="superstats.utils.transformations.html">superstats.utils.transformations</a></li>
@@ -513,67 +546,86 @@
 <p class="rubric">Functions</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table autosummary">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#superstats.simulation.cognitive.rdm.sample_rdm" title="superstats.simulation.cognitive.rdm.sample_rdm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_rdm</span></code></a>(v_base, v_diff, a_base, tau, ...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#superstats.simulation.cognitive.rdm.sample_rdm" title="superstats.simulation.cognitive.rdm.sample_rdm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_rdm</span></code></a>(v_base, v_diff, a_base, a_diff, ...)</p></td>
 <td><p>Sample from the Racing Diffusion Model (RDM).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">stable_softplus</span></code>(x)</p></td>
+<td><p></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <dl class="py function">
 <dt class="sig sig-object py" id="superstats.simulation.cognitive.rdm.sample_rdm">
-<span class="sig-prename descclassname"><span class="pre">superstats.simulation.cognitive.rdm.</span></span><span class="sig-name descname"><span class="pre">sample_rdm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v_base</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_diff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_base</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bias</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_diff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_accumulators</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">correct_idx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/simulation/cognitive/rdm.html#sample_rdm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.simulation.cognitive.rdm.sample_rdm" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">superstats.simulation.cognitive.rdm.</span></span><span class="sig-name descname"><span class="pre">sample_rdm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v_base</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_diff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_base</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a_diff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_diff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boost_idx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bias_idx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_accumulators</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/superstats/simulation/cognitive/rdm.html#sample_rdm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#superstats.simulation.cognitive.rdm.sample_rdm" title="Link to this definition">#</a></dt>
 <dd><p>Sample from the Racing Diffusion Model (RDM).</p>
-<p>Simulates <cite>num_accumulators</cite> independent diffusion accumulators racing
-from a starting point of 0 toward their own threshold; the first to
-cross wins and determines the response and response time. On each
-trial, the accumulator at index <cite>correct_idx[i]</cite> is treated as the
-correct/target accumulator: it receives a drift advantage of
-<cite>v_diff</cite>, a bias-scaled threshold, and noise scaled by <cite>sigma_diff</cite>.
-All other accumulators on that trial share the disadvantaged drift,
-an unscaled threshold, and noise fixed at <cite>sigma_base</cite>.</p>
+<p>Simulates independent diffusion accumulators racing from zero toward
+response-specific boundaries. The first accumulator to cross its
+boundary determines the choice and response time.</p>
+<p>Drift rates and boundaries are obtained by applying a softplus link
+to unconstrained latent predictors. Noise scales use a symmetric log-scale
+contrast around <cite>sigma_base</cite>. On each trial, the accumulator selected by <cite>boost_idx</cite>
+receives the positive half-contrast for drift and noise; all other
+accumulators receive the negative half-contrast. The accumulator
+selected by <cite>bias_idx</cite> receives the positive half-contrast for the
+boundary; all other accumulators receive the negative half-contrast.</p>
+<p>Specifically:</p>
+<blockquote>
+<div><p>v_boost = softplus(v_base + v_diff / 2)
+v_other = softplus(v_base - v_diff / 2)</p>
+<p>s_boost = sigma_base * exp(sigma_diff / 2)
+s_other = sigma_base * exp(-sigma_diff / 2)</p>
+<p>a_bias  = softplus(a_base + a_diff / 2)
+a_other = softplus(a_base - a_diff / 2)</p>
+</div></blockquote>
+<p>This contrast coding is unchanged when <cite>num_accumulators &gt; 2</cite>: one
+accumulator receives the positive half-contrast and every remaining
+accumulator receives the negative half-contrast.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>v_base</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code> (num_trials,)</span></dt><dd><p>Base drift rate shared by all accumulators before the
-correct/incorrect adjustment.</p>
+<dt><strong>v_base</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code> (num_trials,)</span></dt><dd><p>Midpoint of the drift rate.
+When <cite>v_diff</cite> is zero, both drift rates equal softplus(v_base).</p>
 </dd>
-<dt><strong>v_diff</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code> (num_trials,)</span></dt><dd><p>Drift rate difference between the correct and incorrect
-accumulators. The correct accumulator gets <cite>v_base + v_diff / 2</cite>;
-all other accumulators get <cite>v_base - v_diff / 2</cite>.</p>
+<dt><strong>v_diff</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code> (num_trials,)</span></dt><dd><p>Difference between the boosted and nonboosted drift rate
+before applying the softplus link.</p>
 </dd>
-<dt><strong>a_base</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code> (num_trials,)</span></dt><dd><p>Base threshold distance from the origin for each trial.</p>
+<dt><strong>a_base</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code> (num_trials,)</span></dt><dd><p>Midpoint of the latent boundary predictors.
+When <cite>a_diff</cite> is zero, both boundaries equal softplus(a_base).</p>
 </dd>
-<dt><strong>tau</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code> (num_trials,)</span></dt><dd><p>Non-decision times for each trial.</p>
+<dt><strong>a_diff</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code> (num_trials,)</span></dt><dd><p>Difference between the selected and nonselected latent boundary
+predictors before applying the softplus link.</p>
 </dd>
-<dt><strong>bias</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code> (num_trials,)</span></dt><dd><p>Threshold scaling factor in [0, 1] for the correct/target
-accumulator: its threshold is <cite>a_base * bias</cite>. All other
-accumulators use the unscaled threshold <cite>a_base</cite>.</p>
+<dt><strong>tau</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code> (num_trials,)</span></dt><dd><p>Trial-wise nondecision time, added to the simulated decision time.</p>
 </dd>
-<dt><strong>sigma_diff</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code> (num_trials,)</span></dt><dd><p>Noise scaling factor in [0, +inf) for the correct/target
-accumulator: its noise SD is <cite>sigma_base * sigma_diff</cite>. All other
-accumulators always use <cite>sigma_base</cite> directly.</p>
+<dt><strong>sigma_diff</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code> (num_trials,)</span></dt><dd><p>Log-noise difference between the boosted and nonboosted accumulators.</p>
 </dd>
-<dt><strong>num_accumulators</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd><p>Number of racing accumulators per trial (fixed across trials).</p>
+<dt><strong>boost_idx</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code> (num_trials,), <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code></span></dt><dd><p>Index of the accumulator receiving the positive drift and noise
+contrasts on each trial. If omitted, accumulator 0 is boosted.</p>
 </dd>
-<dt><strong>correct_idx</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code> (num_trials,), <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code></span></dt><dd><p>Index (into <cite>0 .. num_accumulators - 1</cite>) of the correct/target
-accumulator for each trial. If left empty, accumulator 0 is
-treated as correct on every trial.</p>
+<dt><strong>bias_idx</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code> (num_trials,), <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code></span></dt><dd><p>Index of the accumulator receiving the positive boundary
+contrast on each trial. If omitted, accumulator 0 receives the
+positive boundary contrast.</p>
 </dd>
-<dt><strong>sigma_base</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: 1.0</span></dt><dd><p>Diffusion noise standard deviation of the non-correct
-accumulators. Fixed (not estimated per trial) for identifiability.</p>
+<dt><strong>num_accumulators</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a>, default=2</span></dt><dd><p>Number of racing accumulators. Valid accumulator indices range
+from 0 to <cite>num_accumulators - 1</cite>.</p>
 </dd>
-<dt><strong>dt</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: 0.001</span></dt><dd><p>Time step size.</p>
+<dt><strong>sigma_base</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a>, default=1.0</span></dt><dd><p>Baseline noise scale. It is the geometric mean of the boosted
+and nonboosted noise scales.</p>
 </dd>
-<dt><strong>max_steps</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code>, default: 10000</span></dt><dd><p>Maximum number of diffusion steps per trial before timing out.</p>
+<dt><strong>dt</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a>, default=0.001</span></dt><dd><p>Simulation time-step size in seconds.</p>
+</dd>
+<dt><strong>max_steps</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a>, default=10000</span></dt><dd><p>Maximum number of diffusion steps per trial.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl>
-<dt><strong>data</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><code class="docutils literal notranslate"><span class="pre">dict</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a></span></dt><dd><p>Named decision data. <cite>“response_time”</cite> contains response times
-(or -1.0 on timeout) and <cite>“choice”</cite> contains the index of the
-winning accumulator (or -1.0 on timeout). Each array has shape
-(num_trials,).</p>
+<dd class="field-even"><dl class="simple">
+<dt><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">dict</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">np.ndarray</span></code></a>]</dt><dd><p><cite>“response_time”</cite> contains response times, including
+nondecision time, and <cite>“choice”</cite> contains the winning
+accumulator indices. Both arrays have shape <cite>(num_trials,)</cite>
+and dtype <cite>float32</cite>. Trials without a boundary crossing before
+<cite>max_steps</cite> receive <cite>-1.0</cite> for both values.</p>
 </dd>
 </dl>
 </dd>
@@ -582,18 +634,13 @@ winning accumulator (or -1.0 on timeout). Each array has shape
 <li><p><strong>v_base</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
 <li><p><strong>v_diff</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
 <li><p><strong>a_base</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>a_diff</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
 <li><p><strong>tau</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
-<li><p><strong>bias</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
 <li><p><strong>sigma_diff</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
-<li><p><strong>num_accumulators</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>)</p></li>
-<li><p><strong>correct_idx</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>)</p></li>
-<li><p><strong>sigma_base</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
-<li><p><strong>dt</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
-<li><p><strong>max_steps</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>)</p></li>
+<li><p><strong>boost_idx</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>bias_idx</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>num_accumulators</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
 </ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -620,11 +667,11 @@ winning accumulator (or -1.0 on timeout). Each array has shape
       </div>
     </a>
     <a class="right-next"
-       href="superstats.simulation.generative_model.html"
+       href="superstats.simulation.conditional.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">superstats.simulation.generative_model</p>
+        <p class="prev-next-title">superstats.simulation.conditional</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

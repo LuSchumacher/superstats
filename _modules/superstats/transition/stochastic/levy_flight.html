@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css" />
   
   <!-- So that users can add custom icons -->
@@ -43,7 +43,7 @@
     <script src="../../../../_static/documentation_options.js?v=e3a6060d"></script>
     <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/superstats/transition/stochastic/levy_flight';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
@@ -140,7 +140,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -260,7 +260,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -388,16 +388,16 @@
 <span></span><span class="sd">&quot;&quot;&quot;Lévy-flight transition models.&quot;&quot;&quot;</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Any</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numba</span><span class="w"> </span><span class="kn">import</span> <span class="n">njit</span><span class="p">,</span> <span class="n">prange</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.stochastic_transition</span><span class="w"> </span><span class="kn">import</span> <span class="n">StochasticTransition</span><span class="p">,</span> <span class="n">Prior</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">superstats.utils.transformations</span><span class="w"> </span><span class="kn">import</span> <span class="n">scaled_sigmoid</span>
 
 
 <span class="nd">@njit</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">_sample_alpha_stable</span><span class="p">(</span><span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">beta</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_sample_alpha_stable</span><span class="p">(</span><span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">beta</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">s0</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Draw one symmetric-ish alpha-stable variate via Chambers-Mallows-Stuck.</span>
 
 <span class="sd">    Parameters</span>
@@ -409,30 +409,42 @@
 <span class="sd">        Skewness in [-1, 1]. beta=0 is symmetric.</span>
 <span class="sd">    scale : float</span>
 <span class="sd">        Scale parameter (analogous to sigma for the increments).</span>
+<span class="sd">    s0    : bool, optional, default: False</span>
+<span class="sd">        If True, use Nolan&#39;s S0 parameterization (continuous in alpha).</span>
+<span class="sd">        Otherwise use S1, whose location jumps at alpha=1 when beta != 0.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    x : float - a single alpha-stable increment</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">scale</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+
     <span class="n">u</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span>
     <span class="n">w</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">())</span>
 
     <span class="k">if</span> <span class="n">alpha</span> <span class="o">==</span> <span class="mf">1.0</span><span class="p">:</span>
-        <span class="c1"># Special-case alpha == 1 to avoid division by zero.</span>
+        <span class="c1"># Special-case alpha == 1 to avoid division by zero (Nolan S1 scaling).</span>
         <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span>
             <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.0</span> <span class="o">+</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">u</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
             <span class="o">-</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">w</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">u</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">2.0</span> <span class="o">+</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">u</span><span class="p">))</span>
         <span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">zeta</span> <span class="o">=</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">alpha</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
-        <span class="n">xi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">(</span><span class="n">zeta</span><span class="p">)</span> <span class="o">/</span> <span class="n">alpha</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">zeta</span> <span class="o">*</span> <span class="n">zeta</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">alpha</span><span class="p">))</span>
-            <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">alpha</span> <span class="o">*</span> <span class="p">(</span><span class="n">u</span> <span class="o">+</span> <span class="n">xi</span><span class="p">))</span>
-            <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">alpha</span><span class="p">))</span>
-            <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">alpha</span> <span class="o">*</span> <span class="p">(</span><span class="n">u</span> <span class="o">+</span> <span class="n">xi</span><span class="p">))</span> <span class="o">/</span> <span class="n">w</span><span class="p">)</span> <span class="o">**</span> <span class="p">((</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">alpha</span><span class="p">)</span> <span class="o">/</span> <span class="n">alpha</span><span class="p">)</span>
-        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">s0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">scale</span> <span class="o">*</span> <span class="n">x</span>
+        <span class="k">return</span> <span class="n">scale</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span> <span class="o">*</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">scale</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">scale</span><span class="p">)</span>
 
+    <span class="n">zeta</span> <span class="o">=</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">alpha</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
+    <span class="n">xi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">(</span><span class="n">zeta</span><span class="p">)</span> <span class="o">/</span> <span class="n">alpha</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">zeta</span> <span class="o">*</span> <span class="n">zeta</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">alpha</span><span class="p">))</span>
+        <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">alpha</span> <span class="o">*</span> <span class="p">(</span><span class="n">u</span> <span class="o">+</span> <span class="n">xi</span><span class="p">))</span>
+        <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">alpha</span><span class="p">))</span>
+        <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">alpha</span> <span class="o">*</span> <span class="p">(</span><span class="n">u</span> <span class="o">+</span> <span class="n">xi</span><span class="p">))</span> <span class="o">/</span> <span class="n">w</span><span class="p">)</span> <span class="o">**</span> <span class="p">((</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">alpha</span><span class="p">)</span> <span class="o">/</span> <span class="n">alpha</span><span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">s0</span><span class="p">:</span>
+        <span class="c1"># S0 location: delta_0 = delta_1 + beta * scale * tan(pi * alpha / 2).</span>
+        <span class="k">return</span> <span class="n">scale</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">zeta</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">scale</span> <span class="o">*</span> <span class="n">x</span>
 
 
@@ -443,7 +455,7 @@
     <span class="n">delta</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">alpha</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">beta</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">bounds</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">s0</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Vectorized Lévy-flight rollout across a batch, filled in place.</span>
 
@@ -460,22 +472,20 @@
 <span class="sd">        Stability index in (0, 2], per trajectory.</span>
 <span class="sd">    beta         : np.ndarray of shape (batch_size,)</span>
 <span class="sd">        Skewness in [-1, 1], per trajectory.</span>
-<span class="sd">    bounds       : np.ndarray of shape (2,)</span>
-<span class="sd">        (lower, upper) bounds passed to `scaled_sigmoid`.</span>
+<span class="sd">    s0           : bool, optional, default: False</span>
+<span class="sd">        If True, draw increments in the S0 parameterization instead of S1.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    local_params : np.ndarray of shape (batch_size, steps) - the same</span>
-<span class="sd">        array, filled with the bounded Lévy-flight rollout</span>
+<span class="sd">        array, filled with the raw Lévy-flight rollout</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">batch_size</span><span class="p">,</span> <span class="n">steps</span> <span class="o">=</span> <span class="n">local_params</span><span class="o">.</span><span class="n">shape</span>
-    <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">bounds</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
 
     <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">prange</span><span class="p">(</span><span class="n">batch_size</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">steps</span><span class="p">):</span>
-            <span class="n">increment</span> <span class="o">=</span> <span class="n">delta</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">+</span> <span class="n">_sample_alpha_stable</span><span class="p">(</span><span class="n">alpha</span><span class="p">[</span><span class="n">b</span><span class="p">],</span> <span class="n">beta</span><span class="p">[</span><span class="n">b</span><span class="p">],</span> <span class="n">sigma</span><span class="p">[</span><span class="n">b</span><span class="p">])</span>
+            <span class="n">increment</span> <span class="o">=</span> <span class="n">delta</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">+</span> <span class="n">_sample_alpha_stable</span><span class="p">(</span><span class="n">alpha</span><span class="p">[</span><span class="n">b</span><span class="p">],</span> <span class="n">beta</span><span class="p">[</span><span class="n">b</span><span class="p">],</span> <span class="n">sigma</span><span class="p">[</span><span class="n">b</span><span class="p">],</span> <span class="n">s0</span><span class="p">)</span>
             <span class="n">local_params</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">local_params</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">increment</span>
-        <span class="n">local_params</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">scaled_sigmoid</span><span class="p">(</span><span class="n">local_params</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="p">:],</span> <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">local_params</span>
 
@@ -487,6 +497,7 @@
     <span class="n">delta</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">beta</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">s0</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Advance a single Lévy-flight state by one step (scalar, JIT-compiled).</span>
 
@@ -502,12 +513,14 @@
 <span class="sd">        Stability index in (0, 2].</span>
 <span class="sd">    beta  : float</span>
 <span class="sd">        Skewness in [-1, 1].</span>
+<span class="sd">    s0    : bool, optional, default: False</span>
+<span class="sd">        If True, draw the increment in the S0 parameterization instead of S1.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    x_next : float - the next latent state</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="n">delta</span> <span class="o">+</span> <span class="n">_sample_alpha_stable</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="n">delta</span> <span class="o">+</span> <span class="n">_sample_alpha_stable</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">s0</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="LevyFlight">
@@ -522,8 +535,6 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    bounds        : tuple or None, optional, default: None</span>
-<span class="sd">        Lower and upper bounds for the latent state.</span>
 <span class="sd">    initial_prior : Prior or None, optional, default: None</span>
 <span class="sd">        Prior for the initial latent state.</span>
 <span class="sd">    sigma         : float or Prior or None, optional, default: None</span>
@@ -534,6 +545,14 @@
 <span class="sd">        Stability index in (0, 2] controlling tail heaviness.</span>
 <span class="sd">    beta          : float or Prior or None, optional, default: None</span>
 <span class="sd">        Skewness in [-1, 1]. Defaults to 0 (symmetric) if left unset.</span>
+<span class="sd">    parameterization : {&quot;S1&quot;, &quot;S0&quot;}, optional, default: &quot;S1&quot;</span>
+<span class="sd">        Nolan&#39;s parameterization of the alpha-stable increments. For</span>
+<span class="sd">        `alpha != 1`, S1 increments equal S0 increments plus</span>
+<span class="sd">        `beta * sigma * tan(pi * alpha / 2)`, a shift that diverges as</span>
+<span class="sd">        `alpha` approaches 1, so S1 is discontinuous at `alpha = 1` when</span>
+<span class="sd">        `beta != 0`. S0 is continuous in `alpha`. Both agree when</span>
+<span class="sd">        `beta = 0`. A warning is issued when S1 is used with a nonzero</span>
+<span class="sd">        `beta` or a prior on `beta`.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
@@ -544,14 +563,18 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">bounds</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">initial_prior</span><span class="p">:</span> <span class="n">Prior</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Prior</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">delta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Prior</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Prior</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">beta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Prior</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">parameterization</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;S1&quot;</span><span class="p">,</span>
     <span class="p">):</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="n">initial_prior</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">initial_prior</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">parameterization</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;S0&quot;</span><span class="p">,</span> <span class="s2">&quot;S1&quot;</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;parameterization must be &#39;S0&#39; or &#39;S1&#39;, got </span><span class="si">{</span><span class="n">parameterization</span><span class="si">!r}</span><span class="s2">.&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parameterization</span> <span class="o">=</span> <span class="n">parameterization</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">hyper_specs</span> <span class="o">=</span> <span class="p">{</span>
             <span class="s2">&quot;sigma&quot;</span><span class="p">:</span> <span class="n">sigma</span><span class="p">,</span>
@@ -561,6 +584,15 @@
         <span class="p">}</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">transition_name</span> <span class="o">=</span> <span class="s2">&quot;levy&quot;</span>
+
+        <span class="n">beta_value</span><span class="p">,</span> <span class="n">beta_inferred</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve</span><span class="p">(</span><span class="s2">&quot;beta&quot;</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">parameterization</span> <span class="o">==</span> <span class="s2">&quot;S1&quot;</span> <span class="ow">and</span> <span class="p">(</span><span class="n">beta_inferred</span> <span class="ow">or</span> <span class="n">beta_value</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">):</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+                <span class="s2">&quot;LevyFlight with parameterization=&#39;S1&#39; and a nonzero or random beta is discontinuous at &quot;</span>
+                <span class="s2">&quot;alpha = 1. Consider parameterization=&#39;S0&#39; if alpha can be close to 1.&quot;</span><span class="p">,</span>
+                <span class="ne">UserWarning</span><span class="p">,</span>
+                <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+            <span class="p">)</span>
 
 <div class="viewcode-block" id="LevyFlight.sample">
 <a class="viewcode-back" href="../../../../api/generated/superstats.transition.stochastic.levy_flight.html#superstats.transition.LevyFlight.sample">[docs]</a>
@@ -604,7 +636,7 @@
             <span class="n">delta</span><span class="p">,</span>
             <span class="n">alpha</span><span class="p">,</span>
             <span class="n">beta</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">bounds</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">parameterization</span> <span class="o">==</span> <span class="s2">&quot;S0&quot;</span><span class="p">,</span>
         <span class="p">)</span>
 
         <span class="k">return</span> <span class="p">{</span>
@@ -636,6 +668,7 @@
             <span class="n">params</span><span class="p">[</span><span class="s2">&quot;delta&quot;</span><span class="p">],</span>
             <span class="n">params</span><span class="p">[</span><span class="s2">&quot;alpha&quot;</span><span class="p">],</span>
             <span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;beta&quot;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">parameterization</span> <span class="o">==</span> <span class="s2">&quot;S0&quot;</span><span class="p">,</span>
         <span class="p">)</span></div>
 </div>
 

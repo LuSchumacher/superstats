@@ -1,0 +1,12 @@
+superstats.diagnostics.plots.joint\_prior
+=========================================
+
+.. automodule:: superstats.diagnostics.plots.joint_prior
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_joint_prior
+   

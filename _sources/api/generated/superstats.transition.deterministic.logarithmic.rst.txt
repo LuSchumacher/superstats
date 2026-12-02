@@ -1,0 +1,12 @@
+superstats.transition.deterministic.logarithmic
+===============================================
+
+.. automodule:: superstats.transition.deterministic.logarithmic
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Logarithmic
+   

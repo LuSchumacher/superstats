@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css" />
   
   <!-- So that users can add custom icons -->
@@ -43,7 +43,7 @@
     <script src="../../../../_static/documentation_options.js?v=e3a6060d"></script>
     <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/superstats/simulation/cognitive/rdm';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
@@ -140,7 +140,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -260,7 +260,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -391,6 +391,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">numba</span><span class="w"> </span><span class="kn">import</span> <span class="n">njit</span><span class="p">,</span> <span class="n">prange</span>
 
 
+<span class="nd">@njit</span><span class="p">(</span><span class="n">inline</span><span class="o">=</span><span class="s2">&quot;always&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">stable_softplus</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+
+
 <div class="viewcode-block" id="sample_rdm">
 <a class="viewcode-back" href="../../../../api/generated/superstats.simulation.cognitive.rdm.html#superstats.simulation.sample_rdm">[docs]</a>
 <span class="nd">@njit</span><span class="p">(</span><span class="n">parallel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -398,114 +405,138 @@
     <span class="n">v_base</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">v_diff</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">a_base</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">a_diff</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">tau</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">bias</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">sigma_diff</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">boost_idx</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">bias_idx</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">num_accumulators</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">correct_idx</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">sigma_base</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">dt</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.001</span><span class="p">,</span>
-    <span class="n">max_steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10000</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+    <span class="n">sigma_base</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">dt</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span>
+    <span class="n">max_steps</span><span class="o">=</span><span class="mi">10000</span><span class="p">,</span>
+<span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Sample from the Racing Diffusion Model (RDM).</span>
 
-<span class="sd">    Simulates `num_accumulators` independent diffusion accumulators racing</span>
-<span class="sd">    from a starting point of 0 toward their own threshold; the first to</span>
-<span class="sd">    cross wins and determines the response and response time. On each</span>
-<span class="sd">    trial, the accumulator at index `correct_idx[i]` is treated as the</span>
-<span class="sd">    correct/target accumulator: it receives a drift advantage of</span>
-<span class="sd">    `v_diff`, a bias-scaled threshold, and noise scaled by `sigma_diff`.</span>
-<span class="sd">    All other accumulators on that trial share the disadvantaged drift,</span>
-<span class="sd">    an unscaled threshold, and noise fixed at `sigma_base`.</span>
+<span class="sd">    Simulates independent diffusion accumulators racing from zero toward</span>
+<span class="sd">    response-specific boundaries. The first accumulator to cross its</span>
+<span class="sd">    boundary determines the choice and response time.</span>
+
+<span class="sd">    Drift rates and boundaries are obtained by applying a softplus link</span>
+<span class="sd">    to unconstrained latent predictors. Noise scales use a symmetric log-scale</span>
+<span class="sd">    contrast around `sigma_base`. On each trial, the accumulator selected by `boost_idx`</span>
+<span class="sd">    receives the positive half-contrast for drift and noise; all other</span>
+<span class="sd">    accumulators receive the negative half-contrast. The accumulator</span>
+<span class="sd">    selected by `bias_idx` receives the positive half-contrast for the</span>
+<span class="sd">    boundary; all other accumulators receive the negative half-contrast.</span>
+
+<span class="sd">    Specifically:</span>
+
+<span class="sd">        v_boost = softplus(v_base + v_diff / 2)</span>
+<span class="sd">        v_other = softplus(v_base - v_diff / 2)</span>
+
+<span class="sd">        s_boost = sigma_base * exp(sigma_diff / 2)</span>
+<span class="sd">        s_other = sigma_base * exp(-sigma_diff / 2)</span>
+
+<span class="sd">        a_bias  = softplus(a_base + a_diff / 2)</span>
+<span class="sd">        a_other = softplus(a_base - a_diff / 2)</span>
+
+<span class="sd">    This contrast coding is unchanged when `num_accumulators &gt; 2`: one</span>
+<span class="sd">    accumulator receives the positive half-contrast and every remaining</span>
+<span class="sd">    accumulator receives the negative half-contrast.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    v_base      : np.ndarray of shape (num_trials,)</span>
-<span class="sd">        Base drift rate shared by all accumulators before the</span>
-<span class="sd">        correct/incorrect adjustment.</span>
-<span class="sd">    v_diff      : np.ndarray of shape (num_trials,)</span>
-<span class="sd">        Drift rate difference between the correct and incorrect</span>
-<span class="sd">        accumulators. The correct accumulator gets `v_base + v_diff / 2`;</span>
-<span class="sd">        all other accumulators get `v_base - v_diff / 2`.</span>
-<span class="sd">    a_base      : np.ndarray of shape (num_trials,)</span>
-<span class="sd">        Base threshold distance from the origin for each trial.</span>
-<span class="sd">    tau         : np.ndarray of shape (num_trials,)</span>
-<span class="sd">        Non-decision times for each trial.</span>
-<span class="sd">    bias        : np.ndarray of shape (num_trials,)</span>
-<span class="sd">        Threshold scaling factor in [0, 1] for the correct/target</span>
-<span class="sd">        accumulator: its threshold is `a_base * bias`. All other</span>
-<span class="sd">        accumulators use the unscaled threshold `a_base`.</span>
-<span class="sd">    sigma_diff  : np.ndarray of shape (num_trials,)</span>
-<span class="sd">        Noise scaling factor in [0, +inf) for the correct/target</span>
-<span class="sd">        accumulator: its noise SD is `sigma_base * sigma_diff`. All other</span>
-<span class="sd">        accumulators always use `sigma_base` directly.</span>
-<span class="sd">    num_accumulators : int</span>
-<span class="sd">        Number of racing accumulators per trial (fixed across trials).</span>
-<span class="sd">    correct_idx : np.ndarray of shape (num_trials,), optional</span>
-<span class="sd">        Index (into `0 .. num_accumulators - 1`) of the correct/target</span>
-<span class="sd">        accumulator for each trial. If left empty, accumulator 0 is</span>
-<span class="sd">        treated as correct on every trial.</span>
-<span class="sd">    sigma_base  : float, optional, default: 1.0</span>
-<span class="sd">        Diffusion noise standard deviation of the non-correct</span>
-<span class="sd">        accumulators. Fixed (not estimated per trial) for identifiability.</span>
-<span class="sd">    dt          : float, optional, default: 0.001</span>
-<span class="sd">        Time step size.</span>
-<span class="sd">    max_steps   : int, optional, default: 10000</span>
-<span class="sd">        Maximum number of diffusion steps per trial before timing out.</span>
+<span class="sd">    v_base           : np.ndarray of shape (num_trials,)</span>
+<span class="sd">        Midpoint of the drift rate.</span>
+<span class="sd">        When `v_diff` is zero, both drift rates equal softplus(v_base).</span>
+<span class="sd">    v_diff           : np.ndarray of shape (num_trials,)</span>
+<span class="sd">        Difference between the boosted and nonboosted drift rate</span>
+<span class="sd">        before applying the softplus link.</span>
+<span class="sd">    a_base           : np.ndarray of shape (num_trials,)</span>
+<span class="sd">        Midpoint of the latent boundary predictors.</span>
+<span class="sd">        When `a_diff` is zero, both boundaries equal softplus(a_base).</span>
+<span class="sd">    a_diff           : np.ndarray of shape (num_trials,)</span>
+<span class="sd">        Difference between the selected and nonselected latent boundary</span>
+<span class="sd">        predictors before applying the softplus link.</span>
+<span class="sd">    tau              : np.ndarray of shape (num_trials,)</span>
+<span class="sd">        Trial-wise nondecision time, added to the simulated decision time.</span>
+<span class="sd">    sigma_diff       : np.ndarray of shape (num_trials,)</span>
+<span class="sd">        Log-noise difference between the boosted and nonboosted accumulators.</span>
+<span class="sd">    boost_idx        : np.ndarray of shape (num_trials,), optional</span>
+<span class="sd">        Index of the accumulator receiving the positive drift and noise</span>
+<span class="sd">        contrasts on each trial. If omitted, accumulator 0 is boosted.</span>
+<span class="sd">    bias_idx         : np.ndarray of shape (num_trials,), optional</span>
+<span class="sd">        Index of the accumulator receiving the positive boundary</span>
+<span class="sd">        contrast on each trial. If omitted, accumulator 0 receives the</span>
+<span class="sd">        positive boundary contrast.</span>
+<span class="sd">    num_accumulators : int, default=2</span>
+<span class="sd">        Number of racing accumulators. Valid accumulator indices range</span>
+<span class="sd">        from 0 to `num_accumulators - 1`.</span>
+<span class="sd">    sigma_base       : float, default=1.0</span>
+<span class="sd">        Baseline noise scale. It is the geometric mean of the boosted</span>
+<span class="sd">        and nonboosted noise scales.</span>
+<span class="sd">    dt               : float, default=0.001</span>
+<span class="sd">        Simulation time-step size in seconds.</span>
+<span class="sd">    max_steps        : int, default=10000</span>
+<span class="sd">        Maximum number of diffusion steps per trial.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    data : dict of np.ndarray</span>
-<span class="sd">        Named decision data. `&quot;response_time&quot;` contains response times</span>
-<span class="sd">        (or -1.0 on timeout) and `&quot;choice&quot;` contains the index of the</span>
-<span class="sd">        winning accumulator (or -1.0 on timeout). Each array has shape</span>
-<span class="sd">        (num_trials,).</span>
+<span class="sd">    dict[str, np.ndarray]</span>
+<span class="sd">        `&quot;response_time&quot;` contains response times, including</span>
+<span class="sd">        nondecision time, and `&quot;choice&quot;` contains the winning</span>
+<span class="sd">        accumulator indices. Both arrays have shape `(num_trials,)`</span>
+<span class="sd">        and dtype `float32`. Trials without a boundary crossing before</span>
+<span class="sd">        `max_steps` receive `-1.0` for both values.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">num_trials</span> <span class="o">=</span> <span class="n">v_base</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">correct_idx</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">correct_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">num_trials</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
-    <span class="n">response_time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">num_trials</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
-    <span class="n">choice</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">num_trials</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">v_base</span><span class="o">.</span><span class="n">size</span>
+    <span class="n">rt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="n">choice</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
     <span class="n">sqrt_dt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span>
 
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">prange</span><span class="p">(</span><span class="n">num_trials</span><span class="p">):</span>
-        <span class="n">t</span> <span class="o">=</span> <span class="n">tau</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-        <span class="n">correct</span> <span class="o">=</span> <span class="n">correct_idx</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">prange</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">boost</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">boost_idx</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">boost_idx</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">bias</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">bias_idx</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">bias_idx</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
 
-        <span class="n">thresholds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">num_accumulators</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
-        <span class="n">drifts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">num_accumulators</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
-        <span class="n">noise_scales</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">num_accumulators</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">num_accumulators</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="n">dv</span> <span class="o">=</span> <span class="n">v_diff</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.5</span>
+        <span class="n">da</span> <span class="o">=</span> <span class="n">a_diff</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.5</span>
+        <span class="n">ds</span> <span class="o">=</span> <span class="n">sigma_diff</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.5</span>
 
-        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_accumulators</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="n">correct</span><span class="p">:</span>
-                <span class="n">thresholds</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">a_base</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">bias</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-                <span class="n">drifts</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">v_base</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">v_diff</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="mi">2</span>
-                <span class="n">noise_scales</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">sigma_base</span> <span class="o">*</span> <span class="n">sigma_diff</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">sqrt_dt</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">thresholds</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">a_base</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-                <span class="n">drifts</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">v_base</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">v_diff</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="mi">2</span>
-                <span class="n">noise_scales</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">sigma_base</span> <span class="o">*</span> <span class="n">sqrt_dt</span>
+        <span class="n">vc</span> <span class="o">=</span> <span class="n">stable_softplus</span><span class="p">(</span><span class="n">v_base</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">dv</span><span class="p">)</span> <span class="o">*</span> <span class="n">dt</span>
+        <span class="n">vi</span> <span class="o">=</span> <span class="n">stable_softplus</span><span class="p">(</span><span class="n">v_base</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">dv</span><span class="p">)</span> <span class="o">*</span> <span class="n">dt</span>
+        <span class="n">ar</span> <span class="o">=</span> <span class="n">stable_softplus</span><span class="p">(</span><span class="n">a_base</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">da</span><span class="p">)</span>
+        <span class="n">ao</span> <span class="o">=</span> <span class="n">stable_softplus</span><span class="p">(</span><span class="n">a_base</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">da</span><span class="p">)</span>
+        <span class="n">sc</span> <span class="o">=</span> <span class="n">sigma_base</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">ds</span><span class="p">)</span> <span class="o">*</span> <span class="n">sqrt_dt</span>
+        <span class="n">si</span> <span class="o">=</span> <span class="n">sigma_base</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">ds</span><span class="p">)</span> <span class="o">*</span> <span class="n">sqrt_dt</span>
 
-        <span class="n">drift_dt</span> <span class="o">=</span> <span class="n">drifts</span> <span class="o">*</span> <span class="n">dt</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">num_accumulators</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 
-        <span class="n">winner</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
         <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_steps</span><span class="p">):</span>
-            <span class="n">t</span> <span class="o">+=</span> <span class="n">dt</span>
-            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_accumulators</span><span class="p">):</span>
-                <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+=</span> <span class="n">drift_dt</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">noise_scales</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">()</span>
-                <span class="k">if</span> <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">thresholds</span><span class="p">[</span><span class="n">j</span><span class="p">]:</span>
-                    <span class="n">winner</span> <span class="o">=</span> <span class="n">j</span>
-                    <span class="k">break</span>
-            <span class="k">if</span> <span class="n">winner</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">response_time</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">t</span>
-                <span class="n">choice</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">winner</span><span class="p">)</span>
-                <span class="k">break</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">response_time</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span>
-            <span class="n">choice</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span>
+            <span class="n">winner</span><span class="p">,</span> <span class="n">first</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mf">2.0</span>
 
-    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;response_time&quot;</span><span class="p">:</span> <span class="n">response_time</span><span class="p">,</span> <span class="s2">&quot;choice&quot;</span><span class="p">:</span> <span class="n">choice</span><span class="p">}</span></div>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_accumulators</span><span class="p">):</span>
+                <span class="n">old</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+
+                <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="n">boost</span><span class="p">:</span>
+                    <span class="n">new</span> <span class="o">=</span> <span class="n">old</span> <span class="o">+</span> <span class="n">vc</span> <span class="o">+</span> <span class="n">sc</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">()</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">new</span> <span class="o">=</span> <span class="n">old</span> <span class="o">+</span> <span class="n">vi</span> <span class="o">+</span> <span class="n">si</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">()</span>
+
+                <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">new</span>
+                <span class="n">bound</span> <span class="o">=</span> <span class="n">ar</span> <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="n">bias</span> <span class="k">else</span> <span class="n">ao</span>
+
+                <span class="k">if</span> <span class="n">new</span> <span class="o">&gt;=</span> <span class="n">bound</span><span class="p">:</span>
+                    <span class="n">fraction</span> <span class="o">=</span> <span class="p">(</span><span class="n">bound</span> <span class="o">-</span> <span class="n">old</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">new</span> <span class="o">-</span> <span class="n">old</span><span class="p">)</span>
+
+                    <span class="k">if</span> <span class="n">fraction</span> <span class="o">&lt;</span> <span class="n">first</span><span class="p">:</span>
+                        <span class="n">winner</span><span class="p">,</span> <span class="n">first</span> <span class="o">=</span> <span class="n">j</span><span class="p">,</span> <span class="n">fraction</span>
+
+            <span class="k">if</span> <span class="n">winner</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">rt</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">tau</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">step</span> <span class="o">+</span> <span class="n">first</span><span class="p">)</span> <span class="o">*</span> <span class="n">dt</span>
+                <span class="n">choice</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">winner</span>
+                <span class="k">break</span>
+
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;response_time&quot;</span><span class="p">:</span> <span class="n">rt</span><span class="p">,</span> <span class="s2">&quot;choice&quot;</span><span class="p">:</span> <span class="n">choice</span><span class="p">}</span></div>
 
 </pre></div>
 

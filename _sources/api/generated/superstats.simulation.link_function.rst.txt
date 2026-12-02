@@ -1,0 +1,12 @@
+superstats.simulation.link\_function
+====================================
+
+.. automodule:: superstats.simulation.link_function
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      LinkFunction
+   

@@ -1,0 +1,12 @@
+superstats.diagnostics.plots.z\_score\_contraction
+==================================================
+
+.. automodule:: superstats.diagnostics.plots.z_score_contraction
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_z_score_contraction
+   

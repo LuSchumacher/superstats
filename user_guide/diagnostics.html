@@ -1,0 +1,988 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8. Diagnostics &#8212; superstats</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=e3a6060d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/diagnostics';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Examples" href="../examples/index.html" />
+    <link rel="prev" title="7. Posterior estimators" href="estimators.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/superstats-square-dark.svg" class="logo__image only-light" alt="superstats - Home"/>
+    <img src="../_static/superstats-square-dark.svg" class="logo__image only-dark pst-js-only" alt="superstats - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/LuSchumacher/superstats" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/LuSchumacher/superstats" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Core concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulator.html">2. Simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="joint_prior.html">3. Joint Prior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">4. Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="context.html">5. Context</a></li>
+<li class="toctree-l1"><a class="reference internal" href="augmentation.html">6. Data Augmentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimators.html">7. Posterior estimators</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">8. Diagnostics</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">8. </span>Diagnostics</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="diagnostics">
+<h1><span class="section-number">8. </span>Diagnostics<a class="headerlink" href="#diagnostics" title="Link to this heading">#</a></h1>
+<p>Diagnostics follow the two stages of a Superstats analysis. Before inference, the question is whether the generative assumptions are sensible. These checks are methods of <code class="docutils literal notranslate"><span class="pre">Model</span></code>, because they require only the prior, transitions, links, and simulator. After inference, the question is whether the learned posterior is accurate, calibrated, informative, and capable of reproducing the data. These checks are methods of <code class="docutils literal notranslate"><span class="pre">Workflow</span></code>, which knows the model, posterior estimator, and division between time-varying and time-invariant parameters.</p>
+<p>This separation prevents a common mistake: a plausible posterior cannot rescue an implausible generative model, and a plausible prior predictive distribution does not establish that the posterior approximation is reliable. Both stages need to be checked.</p>
+<section id="diagnostic-overview">
+<h2><span class="section-number">8.1. </span>Diagnostic overview<a class="headerlink" href="#diagnostic-overview" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Stage</p></th>
+<th class="head"><p>Question</p></th>
+<th class="head"><p>Method</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Before inference</p></td>
+<td><p>What parameter trajectories does the prior imply within each condition?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.plot_time_varying_prior()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Before inference</p></td>
+<td><p>Are shared parameters and transition hyperparameters plausible?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.plot_time_invariant_prior()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Before inference</p></td>
+<td><p>Are all inferred quantities jointly plausible?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.plot_joint_prior()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Before inference</p></td>
+<td><p>Does the complete model produce plausible observations?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.plot_push_forward()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>After inference</p></td>
+<td><p>Did optimization converge without a validation gap?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">workflow.plot_history()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>After inference</p></td>
+<td><p>Are time-varying parameters recovered across the sequence?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">workflow.verify_time_varying()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>After inference</p></td>
+<td><p>What happens at selected steps?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">workflow.recovery_at_steps()</span></code>, <code class="docutils literal notranslate"><span class="pre">calibration_at_steps()</span></code>, <code class="docutils literal notranslate"><span class="pre">z_score_contraction_at_steps()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>After inference</p></td>
+<td><p>Are time-invariant parameters recovered and calibrated?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">workflow.verify_time_invariant()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>After inference</p></td>
+<td><p>What do fitted posteriors look like?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">workflow.plot_time_varying_posterior()</span></code>, <code class="docutils literal notranslate"><span class="pre">plot_marginals()</span></code>, <code class="docutils literal notranslate"><span class="pre">plot_pairs()</span></code>, <code class="docutils literal notranslate"><span class="pre">plot_forest()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>After inference</p></td>
+<td><p>What parameter trajectories does the posterior imply within each condition?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">workflow.plot_time_varying_posterior()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>After inference</p></td>
+<td><p>Can posterior draws reproduce the observations?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">workflow.resimulate()</span></code> and <code class="docutils literal notranslate"><span class="pre">sup.diagnostics.plot_posterior_resimulation()</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>No single plot validates a model. Prior checks assess the specification, simulation-based checks assess amortized inference over the prior, posterior plots describe particular fitted datasets, and posterior predictive checks assess implications on the observation scale.</p>
+<section id="a-practical-order">
+<h3><span class="section-number">8.1.1. </span>A practical order<a class="headerlink" href="#a-practical-order" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Check raw and implied parameter priors with the prior plotting methods.</p></li>
+<li><p>Check observable implications with <code class="docutils literal notranslate"><span class="pre">model.plot_push_forward()</span></code>.</p></li>
+<li><p>Train the estimator and inspect <code class="docutils literal notranslate"><span class="pre">workflow.plot_history()</span></code>.</p></li>
+<li><p>Run recovery and calibration on fresh prior-predictive simulations.</p></li>
+<li><p>Inspect posteriors for representative and difficult datasets.</p></li>
+<li><p>Run posterior predictive checks on every important observed variable.</p></li>
+<li><p>Revise the model, prior, links, or training setup when a check fails, then repeat the sequence.</p></li>
+</ol>
+</section>
+</section>
+<section id="example-model">
+<h2><span class="section-number">8.2. </span>Example model<a class="headerlink" href="#example-model" title="Link to this heading">#</a></h2>
+<p>The runnable example uses a DDM with a stochastic drift trajectory and invariant boundary separation and non-decision time. Transitions produce raw trajectories; the model links the final parameters into valid simulator ranges. The small simulation and training budgets keep the notebook practical, but they should be increased for a substantive analysis.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">superstats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sup</span>
+
+<span class="n">SEED</span> <span class="o">=</span> <span class="mi">2026</span>
+<span class="n">NUM_STEPS</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">SEED</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prior</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">JointPrior</span><span class="p">(</span>
+    <span class="n">v</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">transition</span><span class="o">.</span><span class="n">RandomWalk</span><span class="p">(</span>
+        <span class="n">initial_prior</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;halfnormal&quot;</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.15</span><span class="p">),</span>
+        <span class="n">delta</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">a</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+    <span class="n">tau</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.4</span><span class="p">),</span>
+    <span class="n">bias</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">prior</span><span class="o">=</span><span class="n">prior</span><span class="p">,</span>
+    <span class="n">simulator</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">simulation</span><span class="o">.</span><span class="n">sample_ddm</span><span class="p">,</span>
+    <span class="n">latent_link_function</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;v&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">LinkFunction</span><span class="p">(</span><span class="s2">&quot;scaled_sigmoid&quot;</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">)),</span>
+        <span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">LinkFunction</span><span class="p">(</span><span class="s2">&quot;scaled_sigmoid&quot;</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">)),</span>
+        <span class="s2">&quot;tau&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">LinkFunction</span><span class="p">(</span><span class="s2">&quot;scaled_sigmoid&quot;</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)),</span>
+    <span class="p">},</span>
+    <span class="n">missing</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">contamination</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Time-varying targets:&quot;</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">local_keys</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Time-invariant targets:&quot;</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">hyper_keys</span> <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">shared_keys</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="parameter-trajectories-at-fixed-predictor-values">
+<h2><span class="section-number">8.3. </span>Parameter trajectories at fixed predictor values<a class="headerlink" href="#parameter-trajectories-at-fixed-predictor-values" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">model.plot_time_varying_prior()</span></code> to inspect raw coefficients alongside implied parameters. It preserves the prior
+plotting style: individual draws with a thicker average line, one color per
+condition. Every draw is reused across conditions. Marginal panels use the
+same resolved draws and colors.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">v_0</span> <span class="pre">+</span> <span class="pre">b_v</span> <span class="pre">*</span> <span class="pre">difficulty</span></code> with a random-walk <code class="docutils literal notranslate"><span class="pre">v_0</span></code>, the following plots
+one set of trajectories for <code class="docutils literal notranslate"><span class="pre">v_0</span></code> and another for <code class="docutils literal notranslate"><span class="pre">v_0</span> <span class="pre">+</span> <span class="pre">b_v</span></code>. Difficulty stays
+constant for each entire trajectory, so trial-to-trial changes in the design
+do not create artificial switches in the plotted parameter.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">plot_time_varying_prior</span><span class="p">(</span>
+    <span class="n">variable_keys</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;v&quot;</span><span class="p">],</span>
+    <span class="n">num_trajectories</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+    <span class="n">conditions</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;difficulty&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">conditions=None</span></code>, relevant categorical predictors use all declared levels,
+numeric 0/1 dummies use both observed levels, and continuous predictors use their
+mean and mean ± one standard deviation, clipped to the reference range. Supply
+<code class="docutils literal notranslate"><span class="pre">context</span></code> as a mapping or DataFrame to choose those values from a particular
+design. Otherwise the model’s configured context source is used. An optional
+<code class="docutils literal notranslate"><span class="pre">missing_mask</span></code> excludes masked reference values. The reference trial ordering is
+not plotted. Predictors unrelated to the selected parameter are held fixed.</p>
+<p>For interactions, a mapping forms a grid of conditions. To select only particular
+combinations, supply a list instead:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">plot_time_varying_prior</span><span class="p">(</span>
+    <span class="n">variable_keys</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;v&quot;</span><span class="p">],</span>
+    <span class="n">conditions</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">{</span><span class="s2">&quot;difficulty&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;condition&quot;</span><span class="p">:</span> <span class="s2">&quot;neutral&quot;</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">&quot;difficulty&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;condition&quot;</span><span class="p">:</span> <span class="s2">&quot;accuracy&quot;</span><span class="p">},</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Omitted predictors are held at their categorical reference, zero for observed
+0/1 dummies, or their numeric mean. Conditions use different colors; condition legends are currently hidden.
+Automatic grids exceeding 12 groups require an explicit selection.</p>
+<p>Posterior plots use the same conditions and the same resolution order, showing
+medians and the existing uncertainty intervals (HDI by default). Optional individual draws can be
+overlaid. Draws remain paired across conditions; deterministic transitions are
+reconstructed from their posterior coefficient draws, without sampling new
+parameters or observations.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">plot_time_varying_posterior</span><span class="p">(</span>
+    <span class="n">estimates</span><span class="o">=</span><span class="n">posterior</span><span class="p">,</span>
+    <span class="n">variable_keys</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;v&quot;</span><span class="p">],</span>
+    <span class="n">conditions</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;difficulty&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]},</span>
+    <span class="n">data_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">num_trajectories</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">uncertainty_fun</span><span class="o">=</span><span class="s2">&quot;hdi&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>For continuous defaults, pass the same reference <code class="docutils literal notranslate"><span class="pre">context</span></code> to prior and posterior
+plots to compare the same conditions. Posterior trial counts come from local
+trajectories, then reference context, or an explicit <code class="docutils literal notranslate"><span class="pre">num_steps</span></code>. Trajectories
+are never extrapolated.</p>
+<p>Both methods apply latent links, ordered formulas, and formula links separately
+for every draw before plotting. The scale is the resolved simulator input:
+transformations inside an observation simulator are not inferred. For example,
+the RDM’s <code class="docutils literal notranslate"><span class="pre">a_base</span></code> remains a boundary predictor because its softplus transform
+is internal to the RDM. All seven parameter plotting methods default to <code class="docutils literal notranslate"><span class="pre">scale=&quot;both&quot;</span></code>:
+raw coefficients and implied parameters get separate panels labeled <code class="docutils literal notranslate"><span class="pre">[raw]</span></code> and
+<code class="docutils literal notranslate"><span class="pre">[implied]</span></code>, using the same draws. Identical views share a single panel.
+Hyperparameters appear once on their own scale. Use <code class="docutils literal notranslate"><span class="pre">scale=&quot;raw&quot;</span></code> for coefficients
+alone or <code class="docutils literal notranslate"><span class="pre">scale=&quot;model&quot;</span></code> for the implied view alone.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">mu</span> <span class="pre">=</span> <span class="pre">b0</span> <span class="pre">+</span> <span class="pre">b1</span> <span class="pre">*</span> <span class="pre">condition</span></code>, a dynamic <code class="docutils literal notranslate"><span class="pre">b1</span></code> therefore gets its own raw trajectory
+panel alongside the implied <code class="docutils literal notranslate"><span class="pre">mu</span></code> curves for fixed condition values. A latent link
+on <code class="docutils literal notranslate"><span class="pre">b1</span></code> is applied before the formula; a formula link on <code class="docutils literal notranslate"><span class="pre">mu</span></code> is applied afterward.
+The raw panel shows <code class="docutils literal notranslate"><span class="pre">b1</span></code> before either operation. Posterior targets follow the same
+transformations as their corresponding panels.</p>
+</section>
+<section id="before-inference-diagnose-the-model">
+<h2><span class="section-number">8.4. </span>Before inference: diagnose the model<a class="headerlink" href="#before-inference-diagnose-the-model" title="Link to this heading">#</a></h2>
+<p>Run model diagnostics before spending time on training. The three prior plots show raw coefficients alongside implied parameters after configured links and formulas at fixed predictor conditions. They do not call the observation simulator. Set <code class="docutils literal notranslate"><span class="pre">scale=&quot;raw&quot;</span></code> to inspect unlinked coefficients. The push-forward plot then checks the complete model after those operations have been applied.</p>
+<section id="time-varying-prior-trajectories">
+<h3><span class="section-number">8.4.1. </span>Time-varying prior trajectories<a class="headerlink" href="#time-varying-prior-trajectories" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">plot_time_varying_prior()</span></code> displays stochastic and deterministic trajectories with individual draws, thicker average lines, and optional marginal distributions. When both views are shown, <strong>Raw</strong> and <strong>Implied</strong> headings identify their panels. Inspect starting values, variability, smoothness, drift, jumps, and behavior near the beginning and end of the sequence. Each condition uses the same draws with predictors held constant over time. Use <code class="docutils literal notranslate"><span class="pre">plot_push_forward()</span></code> to check the resulting observations.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">plot_time_varying_prior</span><span class="p">(</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="n">NUM_STEPS</span><span class="p">,</span>
+    <span class="n">num_trajectories</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="time-invariant-priors">
+<h3><span class="section-number">8.4.2. </span>Time-invariant priors<a class="headerlink" href="#time-invariant-priors" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">plot_time_invariant_prior()</span></code> displays inferred transition hyperparameters on their own scale under <strong>Hyperparameters</strong>. The <strong>Shared parameters</strong> section uses the same columns and shows raw and linked shared parameters and stationary formula targets by condition.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">plot_time_invariant_prior</span><span class="p">(</span>
+    <span class="n">num_draws</span><span class="o">=</span><span class="mi">1_000</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="n">NUM_STEPS</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="joint-inference-prior">
+<h3><span class="section-number">8.4.3. </span>Joint inference prior<a class="headerlink" href="#joint-inference-prior" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">plot_joint_prior()</span></code> groups panels under <strong>Hyperparameters</strong> and <strong>Trajectories</strong>, with each row labeled by its observation-model parameter. When both trajectory views are displayed, <strong>Raw</strong> and <strong>Implied</strong> label their columns. Time-varying formula coefficients appear in their target parameter’s row with their names below the panels. Stationary coefficients and targets appear under <strong>Shared parameters</strong>, aligned with the hyperparameter columns. Fixed conditions use different colors, and all views reuse the same draws. Identical raw and implied views share a panel. Use <code class="docutils literal notranslate"><span class="pre">scale=&quot;raw&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">scale=&quot;model&quot;</span></code> to show only one view.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">plot_joint_prior</span><span class="p">(</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="n">NUM_STEPS</span><span class="p">,</span>
+    <span class="n">num_trajectories</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">num_draws</span><span class="o">=</span><span class="mi">1_000</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="prior-push-forward-checks">
+<h3><span class="section-number">8.4.4. </span>Prior push-forward checks<a class="headerlink" href="#prior-push-forward-checks" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">plot_push_forward()</span></code> samples the complete generative model. It resolves transitions, formulas, and context, applies model-level links, calls the simulator, and applies configured contamination. Use it to assess observable implications such as response-time ranges, category frequencies, temporal trends, and between-dataset variation. Missingness is omitted by default; pass <code class="docutils literal notranslate"><span class="pre">apply_missing=True</span></code> when the missing-data pattern is itself part of the check.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">plot_push_forward</span><span class="p">(</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="n">NUM_STEPS</span><span class="p">,</span>
+    <span class="n">data_dim</span><span class="o">=</span><span class="s2">&quot;response_time&quot;</span><span class="p">,</span>
+    <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;dist&quot;</span><span class="p">,</span>
+    <span class="n">num_cols</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">plot_push_forward</span><span class="p">(</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="n">NUM_STEPS</span><span class="p">,</span>
+    <span class="n">data_dim</span><span class="o">=</span><span class="s2">&quot;choice&quot;</span><span class="p">,</span>
+    <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;time_series&quot;</span><span class="p">,</span>
+    <span class="n">aggregation</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">,</span>
+    <span class="n">uncertainty_fun</span><span class="o">=</span><span class="s2">&quot;ci&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="during-training-inspect-optimization">
+<h2><span class="section-number">8.5. </span>During training: inspect optimization<a class="headerlink" href="#during-training-inspect-optimization" title="Link to this heading">#</a></h2>
+<p>The workflow owns all post-model diagnostics. This example uses marginal smoothing with separate posterior heads for the drift trajectory and invariant parameters.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workflow</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Workflow</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
+    <span class="n">estimator</span><span class="o">=</span><span class="s2">&quot;marginal&quot;</span><span class="p">,</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;smoothing&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">train_data</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">20_000</span><span class="p">,</span> <span class="n">num_steps</span><span class="o">=</span><span class="n">NUM_STEPS</span><span class="p">)</span>
+<span class="n">validation_data</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">num_steps</span><span class="o">=</span><span class="n">NUM_STEPS</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">history</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">fit_offline</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">train_data</span><span class="p">,</span>
+    <span class="n">validation_data</span><span class="o">=</span><span class="n">validation_data</span><span class="p">,</span>
+    <span class="n">epochs</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">plot_history()</span></code> shows the training and validation losses. Look for stable optimization and a validation curve that does not progressively separate from training. Loss curves do not establish recovery or calibration.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">plot_history</span><span class="p">(</span><span class="n">history</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="after-inference-validate-on-held-out-simulations">
+<h2><span class="section-number">8.6. </span>After inference: validate on held-out simulations<a class="headerlink" href="#after-inference-validate-on-held-out-simulations" title="Link to this heading">#</a></h2>
+<p>Recovery and calibration require known ground truth. Generate fresh simulations that were not used for training, then infer their parameters. These checks evaluate performance over the prior predictive distribution and should be repeated for scientifically important subsets when necessary.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">targets</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">num_steps</span><span class="o">=</span><span class="n">NUM_STEPS</span><span class="p">)</span>
+<span class="n">estimates</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">targets</span><span class="p">,</span>
+    <span class="n">num_samples</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<section id="time-varying-verification">
+<h3><span class="section-number">8.6.1. </span>Time-varying verification<a class="headerlink" href="#time-varying-verification" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">verify_time_varying()</span></code> plots four quantities at every step: correlation across simulations, normalized RMSE relative to a prior-only baseline, posterior contraction relative to prior variance, and calibration error from empirical credible-interval coverage. Strong contraction is useful only when recovery and calibration are also adequate.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">verify_time_varying</span><span class="p">(</span>
+    <span class="n">targets</span><span class="o">=</span><span class="n">targets</span><span class="p">,</span>
+    <span class="n">estimates</span><span class="o">=</span><span class="n">estimates</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="diagnostics-at-selected-steps">
+<h3><span class="section-number">8.6.2. </span>Diagnostics at selected steps<a class="headerlink" href="#diagnostics-at-selected-steps" title="Link to this heading">#</a></h3>
+<p>The selected-step methods accept zero-based indices. <code class="docutils literal notranslate"><span class="pre">recovery_at_steps()</span></code> compares true values with posterior point estimates, <code class="docutils literal notranslate"><span class="pre">calibration_at_steps()</span></code> compares nominal and empirical coverage, and <code class="docutils literal notranslate"><span class="pre">z_score_contraction_at_steps()</span></code> combines bias-sensitive posterior z-scores with informativeness.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">selected_steps</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">NUM_STEPS</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="n">NUM_STEPS</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+
+<span class="n">fig_recovery</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">recovery_at_steps</span><span class="p">(</span>
+    <span class="n">targets</span><span class="p">,</span> <span class="n">estimates</span><span class="p">,</span> <span class="n">time_steps</span><span class="o">=</span><span class="n">selected_steps</span>
+<span class="p">)</span>
+<span class="n">fig_calibration</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">calibration_at_steps</span><span class="p">(</span>
+    <span class="n">targets</span><span class="p">,</span> <span class="n">estimates</span><span class="p">,</span> <span class="n">time_steps</span><span class="o">=</span><span class="n">selected_steps</span>
+<span class="p">)</span>
+<span class="n">fig_contraction</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">z_score_contraction_at_steps</span><span class="p">(</span>
+    <span class="n">targets</span><span class="p">,</span> <span class="n">estimates</span><span class="p">,</span> <span class="n">time_steps</span><span class="o">=</span><span class="n">selected_steps</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="time-invariant-verification">
+<h3><span class="section-number">8.6.3. </span>Time-invariant verification<a class="headerlink" href="#time-invariant-verification" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">verify_time_invariant()</span></code> produces recovery, calibration, and z-score-versus-contraction figures for shared parameters and inferred transition hyperparameters. Mixture parameters are expanded into named components. Pass <code class="docutils literal notranslate"><span class="pre">uncertainty_agg=None</span></code> to omit recovery intervals.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig_recovery</span><span class="p">,</span> <span class="n">fig_calibration</span><span class="p">,</span> <span class="n">fig_contraction</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">workflow</span><span class="o">.</span><span class="n">verify_time_invariant</span><span class="p">(</span>
+        <span class="n">targets</span><span class="o">=</span><span class="n">targets</span><span class="p">,</span>
+        <span class="n">estimates</span><span class="o">=</span><span class="n">estimates</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="numerical-diagnostics">
+<h3><span class="section-number">8.6.4. </span>Numerical diagnostics<a class="headerlink" href="#numerical-diagnostics" title="Link to this heading">#</a></h3>
+<p>The workflow methods are the recommended plotting interface. The four underlying time-varying metrics are also public when their values are needed for tables or comparisons. Estimates have shape <code class="docutils literal notranslate"><span class="pre">(simulations,</span> <span class="pre">posterior_samples,</span> <span class="pre">steps,</span> <span class="pre">parameters)</span></code> and targets have shape <code class="docutils literal notranslate"><span class="pre">(simulations,</span> <span class="pre">steps,</span> <span class="pre">parameters)</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">v_estimates</span> <span class="o">=</span> <span class="n">estimates</span><span class="p">[</span><span class="s2">&quot;v&quot;</span><span class="p">]</span>
+<span class="n">v_targets</span> <span class="o">=</span> <span class="n">targets</span><span class="p">[</span><span class="s2">&quot;v&quot;</span><span class="p">]</span>
+
+<span class="n">metric_values</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;correlation&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">diagnostics</span><span class="o">.</span><span class="n">correlation_per_step</span><span class="p">(</span><span class="n">v_estimates</span><span class="p">,</span> <span class="n">v_targets</span><span class="p">),</span>
+    <span class="s2">&quot;nrmse&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">diagnostics</span><span class="o">.</span><span class="n">nrmse_per_step</span><span class="p">(</span><span class="n">v_estimates</span><span class="p">,</span> <span class="n">v_targets</span><span class="p">),</span>
+    <span class="s2">&quot;contraction&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">diagnostics</span><span class="o">.</span><span class="n">posterior_contraction_per_step</span><span class="p">(</span><span class="n">v_estimates</span><span class="p">,</span> <span class="n">v_targets</span><span class="p">),</span>
+    <span class="s2">&quot;calibration_error&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">diagnostics</span><span class="o">.</span><span class="n">calibration_error_per_step</span><span class="p">(</span><span class="n">v_estimates</span><span class="p">,</span> <span class="n">v_targets</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">values</span><span class="o">.</span><span class="n">shape</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">metric_values</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="after-inference-inspect-fitted-posteriors">
+<h2><span class="section-number">8.7. </span>After inference: inspect fitted posteriors<a class="headerlink" href="#after-inference-inspect-fitted-posteriors" title="Link to this heading">#</a></h2>
+<p>Ground truth is normally unavailable for empirical data. Posterior plots then describe uncertainty and dependence for particular datasets, but they should be interpreted together with held-out simulation diagnostics. Here the simulated targets remain visible so the plots can be checked directly.</p>
+<section id="time-varying-posteriors">
+<h3><span class="section-number">8.7.1. </span>Time-varying posteriors<a class="headerlink" href="#time-varying-posteriors" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">plot_time_varying_posterior()</span></code> shows posterior centers and uncertainty bands over time. Select individual datasets with <code class="docutils literal notranslate"><span class="pre">data_idx</span></code>, or aggregate across datasets with a callable such as <code class="docutils literal notranslate"><span class="pre">np.median</span></code>. Smoothing is a display operation and does not change the posterior model.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">plot_time_varying_posterior</span><span class="p">(</span>
+    <span class="n">estimates</span><span class="o">=</span><span class="n">estimates</span><span class="p">,</span>
+    <span class="n">targets</span><span class="o">=</span><span class="n">targets</span><span class="p">,</span>
+    <span class="n">data_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">uncertainty_fun</span><span class="o">=</span><span class="s2">&quot;hdi&quot;</span><span class="p">,</span>
+    <span class="n">marginal</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="time-invariant-posterior-marginals">
+<h3><span class="section-number">8.7.2. </span>Time-invariant posterior marginals<a class="headerlink" href="#time-invariant-posterior-marginals" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">plot_marginals()</span></code> displays one-dimensional posteriors for one dataset. It uses the model’s shared and hyperparameter keys and understands named mixture components. When several datasets are present, <code class="docutils literal notranslate"><span class="pre">data_idx</span></code> is required.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">plot_marginals</span><span class="p">(</span>
+    <span class="n">estimates</span><span class="o">=</span><span class="n">estimates</span><span class="p">,</span>
+    <span class="n">targets</span><span class="o">=</span><span class="n">targets</span><span class="p">,</span>
+    <span class="n">data_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">dist_type</span><span class="o">=</span><span class="s2">&quot;both&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="pair-plots">
+<h3><span class="section-number">8.7.3. </span>Pair plots<a class="headerlink" href="#pair-plots" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">plot_pairs()</span></code> shows marginal distributions and pairwise dependence for the time-invariant posterior of one dataset. It can expose tradeoffs and non-identifiability hidden by univariate marginals.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">plot_pairs</span><span class="p">(</span>
+    <span class="n">estimates</span><span class="o">=</span><span class="n">estimates</span><span class="p">,</span>
+    <span class="n">targets</span><span class="o">=</span><span class="n">targets</span><span class="p">,</span>
+    <span class="n">data_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="forest-plots">
+<h3><span class="section-number">8.7.4. </span>Forest plots<a class="headerlink" href="#forest-plots" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">plot_forest()</span></code> compares time-invariant posteriors across datasets. Without aggregation, every selected dataset is retained as a row. An aggregation callable creates a visual population summary; it does not fit a hierarchical model.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">plot_forest</span><span class="p">(</span>
+    <span class="n">estimates</span><span class="o">=</span><span class="n">estimates</span><span class="p">,</span>
+    <span class="n">targets</span><span class="o">=</span><span class="n">targets</span><span class="p">,</span>
+    <span class="n">data_idx</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="posterior-predictive-checks">
+<h2><span class="section-number">8.8. </span>Posterior predictive checks<a class="headerlink" href="#posterior-predictive-checks" title="Link to this heading">#</a></h2>
+<p>Posterior predictive checks return to the observation scale. <code class="docutils literal notranslate"><span class="pre">Workflow.resimulate()</span></code> preserves the relationship between paired posterior parameters and the model, reconstructs deterministic trajectories, resolves formulas and links, and calls the simulator. For regression models, pass the original, unmasked design through <code class="docutils literal notranslate"><span class="pre">context</span></code>. Missingness is omitted by default. Pass an empirical <code class="docutils literal notranslate"><span class="pre">missing_mask</span></code> to reproduce the observed missingness pattern after simulation, or use <code class="docutils literal notranslate"><span class="pre">apply_missing=True</span></code> to draw a new pattern from the configured missing process; these options are mutually exclusive.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">selected_data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="n">prediction</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">resimulate</span><span class="p">(</span>
+    <span class="n">estimates</span><span class="p">,</span>
+    <span class="n">num_sims</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+    <span class="n">rng</span><span class="o">=</span><span class="n">SEED</span><span class="p">,</span>
+    <span class="n">data_idx</span><span class="o">=</span><span class="n">selected_data</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">empirical</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span><span class="p">[</span><span class="n">selected_data</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">targets</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+</pre></div>
+</div>
+<p>The final plot is stateless because it only compares two prepared data mappings. Repeat this comparison for every observed variable and relevant summary; matching one marginal distribution is not sufficient.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">diagnostics</span><span class="o">.</span><span class="n">plot_posterior_resimulation</span><span class="p">(</span>
+    <span class="n">prediction</span><span class="o">=</span><span class="n">prediction</span><span class="p">,</span>
+    <span class="n">empirical</span><span class="o">=</span><span class="n">empirical</span><span class="p">,</span>
+    <span class="n">data_dim</span><span class="o">=</span><span class="s2">&quot;response_time&quot;</span><span class="p">,</span>
+    <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;dist&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">diagnostics</span><span class="o">.</span><span class="n">plot_posterior_resimulation</span><span class="p">(</span>
+    <span class="n">prediction</span><span class="o">=</span><span class="n">prediction</span><span class="p">,</span>
+    <span class="n">empirical</span><span class="o">=</span><span class="n">empirical</span><span class="p">,</span>
+    <span class="n">data_dim</span><span class="o">=</span><span class="s2">&quot;choice&quot;</span><span class="p">,</span>
+    <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;time_series&quot;</span><span class="p">,</span>
+    <span class="n">aggregation</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">,</span>
+    <span class="n">smoothing</span><span class="o">=</span><span class="s2">&quot;sma&quot;</span><span class="p">,</span>
+    <span class="n">smoothing_window</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="estimators.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">7. </span>Posterior estimators</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../examples/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Examples</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diagnostic-overview">8.1. Diagnostic overview</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-practical-order">8.1.1. A practical order</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-model">8.2. Example model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-trajectories-at-fixed-predictor-values">8.3. Parameter trajectories at fixed predictor values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-inference-diagnose-the-model">8.4. Before inference: diagnose the model</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-varying-prior-trajectories">8.4.1. Time-varying prior trajectories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-invariant-priors">8.4.2. Time-invariant priors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#joint-inference-prior">8.4.3. Joint inference prior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prior-push-forward-checks">8.4.4. Prior push-forward checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#during-training-inspect-optimization">8.5. During training: inspect optimization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#after-inference-validate-on-held-out-simulations">8.6. After inference: validate on held-out simulations</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-varying-verification">8.6.1. Time-varying verification</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diagnostics-at-selected-steps">8.6.2. Diagnostics at selected steps</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-invariant-verification">8.6.3. Time-invariant verification</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-diagnostics">8.6.4. Numerical diagnostics</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#after-inference-inspect-fitted-posteriors">8.7. After inference: inspect fitted posteriors</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-varying-posteriors">8.7.1. Time-varying posteriors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-invariant-posterior-marginals">8.7.2. Time-invariant posterior marginals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pair-plots">8.7.3. Pair plots</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#forest-plots">8.7.4. Forest plots</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#posterior-predictive-checks">8.8. Posterior predictive checks</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/user_guide/diagnostics.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Lukas Schumacher and Stefan Radev.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

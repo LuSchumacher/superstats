@@ -32,7 +32,7 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css" />
   
   <!-- So that users can add custom icons -->
@@ -44,14 +44,14 @@
     <script src="_static/documentation_options.js?v=e3a6060d"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="User Guide" href="user_guide/index.html" />
+    <link rel="next" title="User guide" href="user_guide/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
@@ -144,7 +144,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -268,7 +268,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -367,11 +367,11 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="superstats">
 <h1>Superstats<a class="headerlink" href="#superstats" title="Link to this heading">#</a></h1>
-<p>Superstats is a Python library for simulation and Bayesian estimation of dynamic models with time-varying parameters.</p>
+<p>Superstats is a Python library for simulation and Bayesian estimation of dynamic models with time-varying and time-invariant parameters.</p>
 <p>The library aims to be domain-agnostic, but for now focuses on cognitive modeling. It provides users with:</p>
 <ul class="simple">
 <li><p>A lean API for non-stationary models: specify which parameters change across time, and how.</p></li>
-<li><p>A library of transition models: random walks, ARs, levy flights, jump processes, mixtures, and Gaussian processes.</p></li>
+<li><p>A library of transition models: random walks, ARs, levy flights, jump processes, mixtures, and Gaussian processes, as well as deterministic trends such as linear, polynomial, exponential, and logarithmic.</p></li>
 <li><p>Built-in cognitive models, plus a plug-in interface for any simulator of your own.</p></li>
 <li><p>Amortized Bayesian inference built on top of <a class="reference external" href="https://github.com/bayesflow-org/bayesflow">BayesFlow</a>: train once, then quickly fit every data set.</p></li>
 <li><p>Diagnostics and visualization tools for every critical step in a principled Bayesian workflow.</p></li>
@@ -382,13 +382,22 @@
 <img alt="Overview graphic of superstats" src="_images/superstats-arch-light.svg" />
 </div>
 <div class="docutils">
-<p>A superstatistical model has two levels. A <strong>low-level observation model</strong> <span class="math notranslate nohighlight">\(\mathcal{G}\)</span> generates the data at each time step.
+<p>A superstatistical model has two levels. A <strong>low-level observation model</strong> <span class="math notranslate nohighlight">\(\mathcal{G}\)</span> generates the data <span class="math notranslate nohighlight">\(x_t\)</span> at each time step.
 A <strong>high-level transition model</strong> <span class="math notranslate nohighlight">\(\mathcal{T}\)</span> describes how the parameters of that model evolve:</p>
 <div class="math notranslate nohighlight">
 \[\theta_t = \mathcal{T}(\theta_{0:t-1}; \eta) \qquad x_t = \mathcal{G}(x_{1:t-1}; \theta_t, \lambda)\]</div>
-<p>Superstats trains a neural estimator on simulations from any generative model of this form and returns the joint posterior <span class="math notranslate nohighlight">\(p(\theta_{1:T}, \eta, \lambda \mid x_{1:T})\)</span> over all time-varying parameters <span class="math notranslate nohighlight">\(\theta_{1:T}\)</span> and time-invariant parameters <span class="math notranslate nohighlight">\((\eta, \lambda)\)</span>.</p>
+<p>Superstats trains neural estimators on simulations from generative models of this form. Let <span class="math notranslate nohighlight">\(\phi = (\eta, \lambda)\)</span> collect the time-invariant transition hyperparameters and shared observation parameters, and let <span class="math notranslate nohighlight">\(x_{1:T}\)</span> denote the observation sequence. Generally, we can ask for four types of posteriors covering both the time-varying trajectory <span class="math notranslate nohighlight">\(\theta_{1:T}\)</span> and the invariant parameters <span class="math notranslate nohighlight">\(\phi\)</span>:</p>
+<ul class="simple">
+<li><p><strong>Marginal filtering (MF):</strong> <span class="math notranslate nohighlight">\(q_{\mathrm{MF}}(\theta_{1:T}, \phi \mid x_{1:T}) = q(\phi \mid x_{1:T}) \prod_{t=1}^T q(\theta_t \mid \phi, x_{1:t})\)</span>.</p></li>
+<li><p><strong>Marginal smoothing (MS):</strong> <span class="math notranslate nohighlight">\(q_{\mathrm{MS}}(\theta_{1:T}, \phi \mid x_{1:T}) = q(\phi \mid x_{1:T}) \prod_{t=1}^T q(\theta_t \mid \phi, x_{1:T})\)</span>.</p></li>
+<li><p><strong>Full joint filtering (JF):</strong> <span class="math notranslate nohighlight">\(q_{\mathrm{JF}}(\theta_{1:T}, \phi \mid x_{1:T}) = q(\phi \mid x_{1:T}) \prod_{t=1}^T q(\theta_t \mid \theta_{1:t-1}, \phi, x_{1:t})\)</span>.</p></li>
+<li><p><strong>Full joint smoothing (JS):</strong> <span class="math notranslate nohighlight">\(q_{\mathrm{JS}}(\theta_{1:T}, \phi \mid x_{1:T}) = q(\phi \mid x_{1:T}) \prod_{t=1}^T q(\theta_t \mid \theta_{1:t-1}, \phi, x_{1:T})\)</span>.</p></li>
+</ul>
+<p>Choose <code class="docutils literal notranslate"><span class="pre">estimator=&quot;marginal&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">estimator=&quot;joint&quot;</span></code> and set <code class="docutils literal notranslate"><span class="pre">mode</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;filtering&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;smoothing&quot;</span></code> when constructing a <code class="docutils literal notranslate"><span class="pre">Workflow</span></code>. An estimator passed directly to <code class="docutils literal notranslate"><span class="pre">Workflow</span></code> keeps its own mode. Marginal factors are independent across time conditional on the observations and invariants. Joint factors also condition on the preceding parameter trajectory. Sharing an invariant draw can induce temporal dependence even in the marginal approximations.
+See the <a class="reference internal" href="user_guide/estimators.html"><span class="std std-doc">estimator guide</span></a> for configuration and tensor shapes.</p>
 <p class="rubric" id="install">Install</p>
-<p>We support Python 3.12 to 3.13. Install the latest version from source:</p>
+<p>Superstats supports Python 3.12 and 3.13 and requires BayesFlow 2.1.1 or later.</p>
+<p>Install Superstats with pip.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>superstats
 </pre></div>
 </div>
@@ -413,21 +422,39 @@ A <strong>high-level transition model</strong> <span class="math notranslate noh
 <span class="p">)</span>
 
 <span class="c1"># 2. Plug in an observation model (any simulator will do)</span>
-<span class="n">generative_model</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">GenerativeModel</span><span class="p">(</span>
-    <span class="n">prior</span><span class="o">=</span><span class="n">joint_prior</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">simulation</span><span class="o">.</span><span class="n">sample_ddm</span><span class="p">,</span> <span class="n">missing</span><span class="o">=</span><span class="s2">&quot;random&quot;</span><span class="p">,</span> <span class="n">contamination</span><span class="o">=</span><span class="s2">&quot;random_choice&quot;</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">prior</span><span class="o">=</span><span class="n">joint_prior</span><span class="p">,</span> <span class="n">simulator</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">simulation</span><span class="o">.</span><span class="n">sample_ddm</span><span class="p">,</span> <span class="n">missing</span><span class="o">=</span><span class="s2">&quot;random&quot;</span><span class="p">,</span> <span class="n">contamination</span><span class="o">=</span><span class="s2">&quot;random_choice&quot;</span>
 <span class="p">)</span>
 
-<span class="c1"># 3. Train a neural approximator</span>
-<span class="n">workflow</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Workflow</span><span class="p">(</span><span class="n">simulator</span><span class="o">=</span><span class="n">generative_model</span><span class="p">)</span>
+<span class="c1"># 3. Train a neural estimator</span>
+<span class="n">workflow</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Workflow</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">)</span>
 <span class="n">history</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">fit_online</span><span class="p">(</span><span class="n">num_steps</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
 
-<span class="c1"># 4. Fit any number of data sets, instantly</span>
+<span class="c1"># 4. Fit any number of data sets</span>
 <span class="n">samples</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">rt_data</span><span class="p">,</span> <span class="n">num_samples</span><span class="o">=</span><span class="mi">250</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>It is highly recommended to use a GPU for fast training and inference. For an in-depth exposition, check out the examples below.</p>
+<p class="rubric" id="examples">Examples</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Notebook</p></th>
+<th class="head"><p>What it covers</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/LuSchumacher/superstats/blob/main/examples/workflow_demo.ipynb">Workflow demo</a></p></td>
+<td><p>Complete path from prior to posterior</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/LuSchumacher/superstats/blob/main/examples/joint_vs_marginal.ipynb">Marginal versus joint smoothing</a></p></td>
+<td><p>Compact comparison of the two trajectory approximations</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>More examples are always welcome. If you have an application, please consider opening a pull request.</p>
 <p class="rubric" id="contributing">Contributing</p>
-<p>Contributions are welcome. Install from source and see <a class="reference internal" href="contributing.html"><span class="std std-doc">CONTRIBUTING.md</span></a> for details.</p>
+<p>Contributions are welcome. Install from source and see the <a class="reference internal" href="contributing.html"><span class="std std-doc">contributing guide</span></a> for details.</p>
 <p class="rubric" id="reporting-issues">Reporting issues</p>
 <p>Please open an issue on <a class="reference external" href="https://github.com/LuSchumacher/superstats/issues">GitHub</a> for bug reports and
 feature requests. For questions about the underlying inference machinery, the
@@ -480,7 +507,7 @@ feature requests. For questions about the underlying inference machinery, the
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">User Guide</p>
+        <p class="prev-next-title">User guide</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

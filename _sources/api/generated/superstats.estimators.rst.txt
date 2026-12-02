@@ -1,0 +1,15 @@
+﻿superstats.estimators
+=====================
+
+.. automodule:: superstats.estimators
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   composite_estimator
+   joint_estimator
+   marginal_estimator

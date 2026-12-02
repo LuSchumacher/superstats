@@ -11,6 +11,6 @@
    :recursive:
 
    augmentation_defaults
-   color_palette
    network_defaults
+   plotting
    transition_defaults

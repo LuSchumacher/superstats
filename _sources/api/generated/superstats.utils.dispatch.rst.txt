@@ -9,7 +9,8 @@ superstats.utils.dispatch
    .. autosummary::
    
       find_contamination
+      find_embedding_network
+      find_estimator
       find_inference_network
       find_missing
-      find_summary_network
    

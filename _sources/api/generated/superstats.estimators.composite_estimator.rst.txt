@@ -1,0 +1,12 @@
+superstats.estimators.composite\_estimator
+==========================================
+
+.. automodule:: superstats.estimators.composite_estimator
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      CompositeEstimator
+   

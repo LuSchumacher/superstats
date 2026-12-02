@@ -1,0 +1,12 @@
+superstats.diagnostics.plots.calibration
+========================================
+
+.. automodule:: superstats.diagnostics.plots.calibration
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_calibration
+   

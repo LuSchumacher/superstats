@@ -1,0 +1,13 @@
+superstats.simulation.context
+=============================
+
+.. automodule:: superstats.simulation.context
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   context_simulator

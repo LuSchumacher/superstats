@@ -1,0 +1,12 @@
+superstats.simulation.cognitive.cpt
+===================================
+
+.. automodule:: superstats.simulation.cognitive.cpt
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      sample_cpt
+   

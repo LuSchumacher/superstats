@@ -11,5 +11,7 @@ superstats.transition.deterministic
    :recursive:
 
    deterministic_transition
+   exponential
    linear
+   logarithmic
    polynomial

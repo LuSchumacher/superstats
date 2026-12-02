@@ -8,5 +8,24 @@ superstats.utils.plotting
 
    .. autosummary::
    
+      add_prior_heading
+      add_prior_trajectory_legend
+      adjust_prior_layout
+      compute_uncertainty_band
+      compute_uncertainty_bands
+      flatten_time_invariant_parameters
+      format_condition_label
+      get_default_num_cols
+      get_layout
+      normalize_time_invariant_target
+      plot_dist
+      plot_prior_distribution
+      plot_prior_trajectories
+      plot_uncertainty_band
+      plot_uncertainty_bands
       prepare_plot_data
+      prepare_time_invariant_data
+      resolve_dist_alpha
+      select_data_variable
+      smooth_trajectories
    

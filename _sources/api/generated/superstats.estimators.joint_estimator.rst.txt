@@ -1,0 +1,12 @@
+superstats.estimators.joint\_estimator
+======================================
+
+.. automodule:: superstats.estimators.joint_estimator
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      JointEstimator
+   

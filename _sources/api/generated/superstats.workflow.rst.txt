@@ -10,4 +10,5 @@
    :toctree:
    :recursive:
 
+   categorical
    workflow

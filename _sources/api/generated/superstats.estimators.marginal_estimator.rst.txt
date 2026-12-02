@@ -1,0 +1,12 @@
+superstats.estimators.marginal\_estimator
+=========================================
+
+.. automodule:: superstats.estimators.marginal_estimator
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      MarginalEstimator
+   

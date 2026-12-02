@@ -1,0 +1,12 @@
+superstats.diagnostics.plots.recovery
+=====================================
+
+.. automodule:: superstats.diagnostics.plots.recovery
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_recovery
+   

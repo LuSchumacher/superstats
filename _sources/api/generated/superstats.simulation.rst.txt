@@ -11,5 +11,10 @@
    :recursive:
 
    augmentation
+   categorical
    cognitive
-   generative_model
+   conditional
+   context
+   formula
+   link_function
+   model

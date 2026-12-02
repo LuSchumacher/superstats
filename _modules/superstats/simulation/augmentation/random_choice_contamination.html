@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css" />
   
   <!-- So that users can add custom icons -->
@@ -43,7 +43,7 @@
     <script src="../../../../_static/documentation_options.js?v=e3a6060d"></script>
     <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/superstats/simulation/augmentation/random_choice_contamination';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
@@ -140,7 +140,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -260,7 +260,7 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../user_guide/index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -387,16 +387,13 @@
   <h1>Source code for superstats.simulation.augmentation.random_choice_contamination</h1><div class="highlight"><pre>
 <span></span><span class="sd">&quot;&quot;&quot;Wrapper for a contaminated random choice data augmentation process.&quot;&quot;&quot;</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">.contamination</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContaminationProcess</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">superstats.prior.prior</span><span class="w"> </span><span class="kn">import</span> <span class="n">Prior</span>
-
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="n">DEFAULT_P_CONTAMINATED_PRIOR</span> <span class="o">=</span> <span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;beta&quot;</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.contamination</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContaminationProcess</span>
 
 
 <div class="viewcode-block" id="RandomChoiceContamination">
-<a class="viewcode-back" href="../../../../api/generated/superstats.simulation.augmentation.random_choice_contamination.html#superstats.simulation.augmentation.RandomChoiceContamination">[docs]</a>
+<a class="viewcode-back" href="../../../../api/generated/superstats.simulation.augmentation.random_choice_contamination.html#superstats.simulation.RandomChoiceContamination">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RandomChoiceContamination</span><span class="p">(</span><span class="n">ContaminationProcess</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Contamination at random for diffusion models with a per-dataset</span>
 <span class="sd">    contamination probability.</span>
@@ -424,14 +421,12 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    p_contaminated : float, Prior, or None, default: None</span>
-<span class="sd">        Probability that a time step is contaminated.</span>
-<span class="sd">        - None (default): drawn from `DEFAULT_P_CONTAMINATED_PRIOR`.</span>
-<span class="sd">        - float: fixed probability, shared across the whole batch.</span>
-<span class="sd">        - Prior: sampled once per dataset to obtain a per-dataset</span>
-<span class="sd">          probability (i.e. `_draw_p` returns one value per batch</span>
-<span class="sd">          element, not one shared value for the whole batch).</span>
-<span class="sd">    student_t_df : float, default: 5</span>
+<span class="sd">    infer : bool, default: False</span>
+<span class="sd">        Include the probability and its sampled transition hyperparameters in</span>
+<span class="sd">        inference targets. Specify ``p_contaminated`` in ``JointPrior``;</span>
+<span class="sd">        otherwise Model supplies the default beta prior. With False, it is</span>
+<span class="sd">        a nuisance parameter drawn afresh during posterior resimulation.</span>
+<span class="sd">    student_t_df      : float, default: 5</span>
 <span class="sd">        Degrees of freedom for the Student&#39;s t distribution used to</span>
 <span class="sd">        generate contaminant response times. Must be greater than 2.</span>
 <span class="sd">    response_time_key : str, default: &quot;response_time&quot;</span>
@@ -442,7 +437,7 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">p_contaminated</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Prior</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">infer</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">student_t_df</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
         <span class="n">response_time_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;response_time&quot;</span><span class="p">,</span>
         <span class="n">choice_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;choice&quot;</span><span class="p">,</span>
@@ -451,8 +446,10 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;student_t_df must be greater than 2.&quot;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">response_time_key</span> <span class="o">==</span> <span class="n">choice_key</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;response_time_key and choice_key must be different.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">infer</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;infer must be a bool.&quot;</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">p_contaminated</span> <span class="o">=</span> <span class="n">p_contaminated</span> <span class="k">if</span> <span class="n">p_contaminated</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_P_CONTAMINATED_PRIOR</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">infer</span> <span class="o">=</span> <span class="n">infer</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">student_t_df</span> <span class="o">=</span> <span class="n">student_t_df</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">key_map</span> <span class="o">=</span> <span class="p">{</span>
             <span class="s2">&quot;response_time&quot;</span><span class="p">:</span> <span class="n">response_time_key</span><span class="p">,</span>
@@ -460,73 +457,43 @@
         <span class="p">}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">required_keys</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">key_map</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_draw_p</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return `n` contamination probabilities, one per dataset.</span>
-
-<span class="sd">        Note: `Prior.sample` draws from the global `np.random` state, not</span>
-<span class="sd">        from the `rng` passed into `apply`, so draws from a `Prior` are not</span>
-<span class="sd">        controlled by the seed threaded through `GenerativeModel.sample`.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">p_contaminated</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">Prior</span><span class="p">):</span>
-            <span class="n">vals</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">vals</span>
-
-    <span class="nd">@staticmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_choice_is_discrete</span><span class="p">(</span><span class="n">choice</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether numeric choices are integer-valued.&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">choice</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">choice</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">):</span>
-            <span class="k">return</span> <span class="kc">True</span>
-        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">choice</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">choice</span><span class="p">)))</span>
-
-    <span class="nd">@staticmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_log_rt_stats</span><span class="p">(</span><span class="n">response_time</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">mask</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute per-dataset log-RT mean/std over valid, positive RTs.&quot;&quot;&quot;</span>
-        <span class="n">stats_mask</span> <span class="o">=</span> <span class="n">mask</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">response_time</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
-        <span class="n">counts</span> <span class="o">=</span> <span class="n">stats_mask</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-        <span class="n">log_rt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">response_time</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">response_time</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">log_rt</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="n">stats_mask</span><span class="p">)</span>
-
-        <span class="n">sums</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">log_rt</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">mean_rt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">sums</span><span class="p">,</span> <span class="n">counts</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">sums</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">counts</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
-
-        <span class="n">centered</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">stats_mask</span><span class="p">,</span> <span class="n">log_rt</span> <span class="o">-</span> <span class="n">mean_rt</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
-        <span class="n">squared_sums</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">centered</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">var_rt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">squared_sums</span><span class="p">,</span> <span class="n">counts</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">squared_sums</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">counts</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
-        <span class="n">std_rt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">var_rt</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">mean_rt</span><span class="p">,</span> <span class="n">std_rt</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">probability</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">,</span> <span class="n">probability</span><span class="o">=</span><span class="n">probability</span><span class="p">)</span>
 
 <div class="viewcode-block" id="RandomChoiceContamination.apply">
-<a class="viewcode-back" href="../../../../api/generated/superstats.simulation.augmentation.random_choice_contamination.html#superstats.simulation.augmentation.RandomChoiceContamination.apply">[docs]</a>
+<a class="viewcode-back" href="../../../../api/generated/superstats.simulation.augmentation.random_choice_contamination.html#superstats.simulation.RandomChoiceContamination.apply">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
         <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">probability</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Apply random-choice contamination to response times and choices.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        data          : dict with at least the configured response-time and</span>
+<span class="sd">        data : dict with at least the configured response-time and</span>
 <span class="sd">            choice keys, each an np.ndarray of shape (batch_size, num_steps).</span>
 <span class="sd">            Any additional keys are passed through unchanged.</span>
-<span class="sd">        rng           : np.random.Generator or None, optional, default: None</span>
+<span class="sd">        rng  : np.random.Generator or None, optional, default: None</span>
 <span class="sd">            Random generator to use. If None, a fresh, unseeded generator</span>
 <span class="sd">            is created via `_default_rng`, so calling `apply` directly is</span>
 <span class="sd">            safe but not reproducible unless a seeded `rng` is supplied.</span>
+
+<span class="sd">        probability : float or np.ndarray</span>
+<span class="sd">            Final linked probability supplied by Model, in [0, 1].</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        result : dict</span>
 <span class="sd">            A shallow copy of `data` with the configured response-time and</span>
 <span class="sd">            choice keys replaced by their contaminated versions, plus</span>
-<span class="sd">            &quot;p_contaminated&quot; (the per-dataset contamination probability</span>
-<span class="sd">            used, shape (batch_size,)). All other keys in `data` are</span>
-<span class="sd">            carried over unchanged.</span>
+<span class="sd">            &quot;p_contaminated&quot; (the contamination probability used, shape</span>
+<span class="sd">            (batch_size,) for a shared value, and</span>
+<span class="sd">            (batch_size, num_steps) for a trajectory). The</span>
+<span class="sd">            raw inference targets are returned by Model separately. All other</span>
+<span class="sd">            keys in `data` are carried over unchanged.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -545,13 +512,45 @@
         <span class="n">choice</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">choice_key</span><span class="p">]</span>
 
         <span class="n">batch_size</span><span class="p">,</span> <span class="n">num_steps</span> <span class="o">=</span> <span class="n">response_time</span><span class="o">.</span><span class="n">shape</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_draw_p</span><span class="p">(</span><span class="n">batch_size</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">probability</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">3</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="n">p</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">p</span><span class="p">))</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">((</span><span class="n">p</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">p</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;Sampled p_contaminated values must be between 0 and 1; configure Model.latent_link_function.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+
+        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">shape</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">((</span><span class="n">batch_size</span><span class="p">,),</span> <span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">num_steps</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;probability must be scalar, per-dataset, or per-trial.&quot;</span><span class="p">)</span>
+
         <span class="n">valid_rt</span> <span class="o">=</span> <span class="n">response_time</span> <span class="o">&gt;</span> <span class="mi">0</span>
-        <span class="n">mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">num_steps</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">p</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span> <span class="o">&amp;</span> <span class="n">valid_rt</span>
+        <span class="n">probabilities</span> <span class="o">=</span> <span class="n">p</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">p</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">num_steps</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">probabilities</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">valid_rt</span>
         <span class="n">n_contaminated</span> <span class="o">=</span> <span class="n">mask</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 
         <span class="c1"># contaminant response times</span>
-        <span class="n">mean_rt</span><span class="p">,</span> <span class="n">std_rt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_log_rt_stats</span><span class="p">(</span><span class="n">response_time</span><span class="p">,</span> <span class="n">valid_rt</span><span class="p">)</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">valid_rt</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">log_rt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">response_time</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">response_time</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">log_rt</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="n">valid_rt</span><span class="p">)</span>
+        <span class="n">mean_rt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span>
+            <span class="n">log_rt</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+            <span class="n">counts</span><span class="p">,</span>
+            <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+            <span class="n">where</span><span class="o">=</span><span class="n">counts</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">centered</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">valid_rt</span><span class="p">,</span> <span class="n">log_rt</span> <span class="o">-</span> <span class="n">mean_rt</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">std_rt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">centered</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+                <span class="n">counts</span><span class="p">,</span>
+                <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+                <span class="n">where</span><span class="o">=</span><span class="n">counts</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
 
         <span class="n">student_samples</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_t</span><span class="p">(</span><span class="n">df</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">student_t_df</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">num_steps</span><span class="p">))</span>
         <span class="n">contaminant_log_rt</span> <span class="o">=</span> <span class="n">mean_rt</span> <span class="o">+</span> <span class="n">student_samples</span> <span class="o">*</span> <span class="n">std_rt</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">student_t_df</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">student_t_df</span><span class="p">)</span>
@@ -561,9 +560,11 @@
         <span class="n">contaminated_choices</span> <span class="o">=</span> <span class="n">choice</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">n_contaminated</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">valid_choices</span> <span class="o">=</span> <span class="n">choice</span><span class="p">[</span><span class="n">valid_rt</span><span class="p">]</span>
-            <span class="n">is_discrete</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_choice_is_discrete</span><span class="p">(</span><span class="n">valid_choices</span><span class="p">)</span>
-
-            <span class="k">if</span> <span class="n">is_discrete</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">choice</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">choice</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">valid_choices</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">valid_choices</span><span class="p">))</span>
+            <span class="p">):</span>
                 <span class="n">unique_choices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">valid_choices</span><span class="p">)</span>
                 <span class="n">contaminant_choices</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">unique_choices</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">n_contaminated</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>

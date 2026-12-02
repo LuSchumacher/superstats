@@ -1,0 +1,12 @@
+superstats.diagnostics.plots.conditional\_parameters
+====================================================
+
+.. automodule:: superstats.diagnostics.plots.conditional_parameters
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_conditional_parameters
+   

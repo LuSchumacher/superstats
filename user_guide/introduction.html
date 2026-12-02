@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>1. Introduction &#8212; superstats</title>
+    <title>1. Core concepts &#8212; superstats</title>
   
   
   
@@ -32,7 +32,7 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
   
   <!-- So that users can add custom icons -->
@@ -44,13 +44,15 @@
     <script src="../_static/documentation_options.js?v=e3a6060d"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/introduction';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="2. Simulator" href="simulator.html" />
-    <link rel="prev" title="User Guide" href="index.html" />
+    <link rel="prev" title="User guide" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
@@ -143,7 +145,7 @@
     
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -265,7 +267,7 @@
     
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -347,9 +349,14 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">1. Introduction</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">1. Core concepts</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulator.html">2. Simulator</a></li>
 <li class="toctree-l1"><a class="reference internal" href="joint_prior.html">3. Joint Prior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">4. Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="context.html">5. Context</a></li>
+<li class="toctree-l1"><a class="reference internal" href="augmentation.html">6. Data Augmentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimators.html">7. Posterior estimators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagnostics.html">8. Diagnostics</a></li>
 </ul>
 </div>
 </nav></div>
@@ -391,9 +398,9 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User Guide</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">1. </span>Introduction</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">1. </span>Core concepts</span></li>
   </ul>
 </nav>
 </div>
@@ -410,21 +417,60 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="introduction">
-<h1><span class="section-number">1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h1>
-<p>In Superstats, a dynamic generative model is built from two pieces: a <strong>low-level observation model</strong> (e.g., a cognitive model such as the Diffusion Decision Model) that generates data at each time step, and a <strong>high-level transition model</strong> that describes how the model’s parameters evolve over time.</p>
-<p>A typical amortized Bayesian workflow (<a class="reference external" href="https://openreview.net/forum?id=osV7adJlKD">Li et al., 2026</a>) consists of the following steps:</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="core-concepts">
+<h1><span class="section-number">1. </span>Core concepts<a class="headerlink" href="#core-concepts" title="Link to this heading">#</a></h1>
+<p>Superstats estimates models whose parameters may change across ordered observations.
+A model has two layers:</p>
+<ul class="simple">
+<li><p>An <strong>observation model</strong> <span class="math notranslate nohighlight">\(\mathcal{G}\)</span> generates an observation <span class="math notranslate nohighlight">\(x_t\)</span> from the observation history <span class="math notranslate nohighlight">\(x_{1:t-1}\)</span> and parameters <span class="math notranslate nohighlight">\(\theta_t\)</span> at step <span class="math notranslate nohighlight">\(t\)</span>.</p></li>
+<li><p>A <strong>transition model</strong> <span class="math notranslate nohighlight">\(\mathcal{T}\)</span> describes how those parameters evolve across steps.</p></li>
+</ul>
+<p>In compact form,</p>
+<div class="math notranslate nohighlight">
+\[\theta_t = \mathcal{T}(\theta_{0:t-1}; \eta),
+\qquad
+x_t = \mathcal{G}(x_{1:t-1}; \theta_t, \lambda),\]</div>
+<p>where <span class="math notranslate nohighlight">\(\eta\)</span> contains transition hyperparameters and <span class="math notranslate nohighlight">\(\lambda\)</span> contains time-invariant observation-model parameters.
+Let <span class="math notranslate nohighlight">\(\phi = (\eta, \lambda)\)</span> collect these time-invariant parameters.</p>
+<section id="why-amortized-inference">
+<h2><span class="section-number">1.1. </span>Why amortized inference?<a class="headerlink" href="#why-amortized-inference" title="Link to this heading">#</a></h2>
+<p>Superstats relies entirely on amortized Bayesian inference through <a class="reference external" href="https://github.com/bayesflow-org/bayesflow">BayesFlow</a> for parameter estimation, and therefore only requires that <span class="math notranslate nohighlight">\(\mathcal{G}\)</span> can be <em>simulated</em> — no closed-form likelihood is needed.
+The ability to estimate models with intractable likelihoods is a major advantage of this approach.</p>
+<p>Instead of fitting one dataset with a new optimization or sampling run, it trains a neural posterior estimator on many simulated parameter-data pairs.
+Training has an upfront cost, but the trained estimator can then return posterior draws for many datasets quickly.</p>
+<p>Superstats supports four posterior approximations for the time-varying trajectory <span class="math notranslate nohighlight">\(\theta_{1:T}\)</span> and the invariant parameters <span class="math notranslate nohighlight">\(\phi\)</span>:</p>
+<ul class="simple">
+<li><p><strong>Marginal filtering (MF):</strong> <span class="math notranslate nohighlight">\(q_{\mathrm{MF}}(\theta_{1:T}, \phi \mid x_{1:T}) = q(\phi \mid x_{1:T}) \prod_{t=1}^T q(\theta_t \mid \phi, x_{1:t})\)</span>.</p></li>
+<li><p><strong>Marginal smoothing (MS):</strong> <span class="math notranslate nohighlight">\(q_{\mathrm{MS}}(\theta_{1:T}, \phi \mid x_{1:T}) = q(\phi \mid x_{1:T}) \prod_{t=1}^T q(\theta_t \mid \phi, x_{1:T})\)</span>.</p></li>
+<li><p><strong>Full joint filtering (JF):</strong> <span class="math notranslate nohighlight">\(q_{\mathrm{JF}}(\theta_{1:T}, \phi \mid x_{1:T}) = q(\phi \mid x_{1:T}) \prod_{t=1}^T q(\theta_t \mid \theta_{1:t-1}, \phi, x_{1:t})\)</span>.</p></li>
+<li><p><strong>Full joint smoothing (JS):</strong> <span class="math notranslate nohighlight">\(q_{\mathrm{JS}}(\theta_{1:T}, \phi \mid x_{1:T}) = q(\phi \mid x_{1:T}) \prod_{t=1}^T q(\theta_t \mid \theta_{1:t-1}, \phi, x_{1:T})\)</span>.</p></li>
+</ul>
+<p>Filtering factors use observations up to the current step, while smoothing factors use the full observation sequence.
+Joint factors also condition on the preceding parameter trajectory.
+See the <a class="reference internal" href="estimators.html"><span class="std std-doc">estimator guide</span></a> for configuration and tensor shapes.</p>
+<p>Because these posterior approximations are learned from simulations, they are only trustworthy in regions represented by the prior-predictive training distribution.
+Empirical data that look unlike the simulations are out of distribution, even if their array shapes are valid.</p>
+</section>
+<section id="a-principled-workflow">
+<h2><span class="section-number">1.2. </span>A principled workflow<a class="headerlink" href="#a-principled-workflow" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
-<li><p><strong>Define the observation model</strong> as a data simulator.</p></li>
-<li><p><strong>Specify a joint prior</strong>, assigning a transition model to each parameter that should vary over time, and a standard prior to those that should not.</p></li>
-<li><p><strong>Prior push-forward checks:</strong> Simulate from the generative model and ask whether the implied parameter trajectories and data are consistent with your domain knowledge. Adjust the priors and transition models until they are.</p></li>
-<li><p><strong>Set up the amortized Bayesian workflow:</strong> specify a neural approximator consisting of a summary and inference network.</p></li>
-<li><p><strong>Train the neural approximator</strong> on simulations from the generative model.</p></li>
-<li><p><strong>Model verification:</strong> Check that the approximate posteriors are well calibrated (via simulation-based calibration) and that the model and design can answer your question at all (via parameter recovery and posterior contraction). If they cannot, return to steps 1–2 and revise.</p></li>
-<li><p><strong>Fit empirical data</strong> for any number of datasets, at negligible cost.</p></li>
-<li><p><strong>Evaluate the absolute model fit:</strong> Re-simulate data from the posterior and ask whether the model reproduces the patterns you care about. A model that misses them is not worth interpreting, no matter how well it did in step 6.</p></li>
-<li><p><strong>Inspect the posteriors</strong> of the time-varying and time-invariant parameters.</p></li>
+<li><p><strong>Define the observation model.</strong> Choose a built-in model simulator or implement one on your own.</p></li>
+<li><p><strong>Specify the joint prior.</strong> Decide which parameters vary, what dynamics are plausible, and which values are fixed or shared.</p></li>
+<li><p><strong>Check prior trajectories and simulated data.</strong> Revise assumptions until trajectories and observations are scientifically reasonable.</p></li>
+<li><p><strong>Train the estimator.</strong> Use online training for fresh simulations per batch or offline training for a fixed, reusable simulation set.</p></li>
+<li><p><strong>Verify on new simulations.</strong> Inspect parameter recovery, posterior contraction, and simulation-based calibration. If the model cannot recover known simulated values, do not interpret an empirical fit.</p></li>
+<li><p><strong>Fit empirical data.</strong> Preserve observation order and use the same coding, sequence length, and missing-data convention used during training.</p></li>
+<li><p><strong>Run posterior re-simulations.</strong> Re-simulate from posterior draws and compare distributions and temporal patterns with the observed data.</p></li>
+<li><p><strong>Interpret the posterior.</strong> Inspect time-varying trajectories together with uncertainty and the time-invariant transition parameters that regularize them.</p></li>
 </ol>
+<p>Steps 3 and 5 are decision points, not formalities.
+Implausible simulations call for revised priors or model assumptions; poor recovery or calibration calls for a revised model, design, training budget, or network.</p>
+</section>
+<section id="data-and-shape-vocabulary">
+<h2><span class="section-number">1.3. </span>Data and shape vocabulary<a class="headerlink" href="#data-and-shape-vocabulary" title="Link to this heading">#</a></h2>
+<p>After a <code class="docutils literal notranslate"><span class="pre">Model</span></code> wraps the simulator, its output is a dictionary. Observation arrays have shape <code class="docutils literal notranslate"><span class="pre">(batch_size,</span> <span class="pre">num_steps)</span></code>.
+Inference targets have a trailing component dimension and are either time-varying, with shape <code class="docutils literal notranslate"><span class="pre">(batch_size,</span> <span class="pre">num_steps,</span> <span class="pre">1)</span></code>, or time-invariant, with shape <code class="docutils literal notranslate"><span class="pre">(batch_size,</span> <span class="pre">1)</span></code>.</p>
+</section>
 </section>
 
 
@@ -443,7 +489,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">User Guide</p>
+        <p class="prev-next-title">User guide</p>
       </div>
     </a>
     <a class="right-next"
@@ -465,6 +511,20 @@
                 <dialog id="pst-secondary-sidebar-modal"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-amortized-inference">1.1. Why amortized inference?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-principled-workflow">1.2. A principled workflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-and-shape-vocabulary">1.3. Data and shape vocabulary</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 

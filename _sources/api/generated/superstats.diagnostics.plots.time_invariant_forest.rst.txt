@@ -1,0 +1,12 @@
+superstats.diagnostics.plots.time\_invariant\_forest
+====================================================
+
+.. automodule:: superstats.diagnostics.plots.time_invariant_forest
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_forest
+   

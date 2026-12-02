@@ -1,0 +1,12 @@
+superstats.simulation.formula
+=============================
+
+.. automodule:: superstats.simulation.formula
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Formula
+   

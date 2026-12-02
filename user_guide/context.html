@@ -1,0 +1,1102 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>5. Context &#8212; superstats</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../_static/documentation_options.js?v=e3a6060d"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/context';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6. Data Augmentation" href="augmentation.html" />
+    <link rel="prev" title="4. Model" href="model.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/superstats-square-dark.svg" class="logo__image only-light" alt="superstats - Home"/>
+    <img src="../_static/superstats-square-dark.svg" class="logo__image only-dark pst-js-only" alt="superstats - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/LuSchumacher/superstats" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../contributing.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/LuSchumacher/superstats" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Core concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulator.html">2. Simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="joint_prior.html">3. Joint Prior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">4. Model</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">5. Context</a></li>
+<li class="toctree-l1"><a class="reference internal" href="augmentation.html">6. Data Augmentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimators.html">7. Posterior estimators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagnostics.html">8. Diagnostics</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5. </span>Context</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="context">
+<h1><span class="section-number">5. </span>Context<a class="headerlink" href="#context" title="Link to this heading">#</a></h1>
+<p>For short examples, see <a class="reference external" href="https://github.com/LuSchumacher/superstats/blob/main/examples/context_and_regression.ipynb">Context and regressors</a>.
+It shows simulator context, design context, continuous and categorical formulas,
+and their interactions.</p>
+<p>Context represents variables that are defined outside the model parameters but
+vary across trials, datasets, or experimental conditions. Examples include
+stimulus difficulty, reward, condition labels, available options, and the index
+of a correct response.</p>
+<p>Superstats separates two questions:</p>
+<ol class="arabic simple">
+<li><p><strong>Where does context come from?</strong> It can be fixed or generated anew for
+every simulated dataset.</p></li>
+<li><p><strong>Where is context used?</strong> Design context enters parameter formulas, while
+simulator context is passed to the observation simulator.</p></li>
+</ol>
+<p>The same generated variable may be used by both consumers. All generated
+context is returned by <code class="docutils literal notranslate"><span class="pre">Model.sample()</span></code> and included in the workflow’s summary
+variables, even when a variable is not selected for either consumer.</p>
+<section id="design-context-and-simulator-context">
+<h2><span class="section-number">5.1. </span>Design context and simulator context<a class="headerlink" href="#design-context-and-simulator-context" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Context role</p></th>
+<th class="head"><p>Selected with</p></th>
+<th class="head"><p>Destination</p></th>
+<th class="head"><p>Typical examples</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Design context</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">design_context=(...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Formula</span></code></p></td>
+<td><p>difficulty, condition, reward, trial type</p></td>
+</tr>
+<tr class="row-odd"><td><p>Simulator context</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simulator_context=(...)</span></code></p></td>
+<td><p>Simulator argument or its <code class="docutils literal notranslate"><span class="pre">context</span></code> keyword</p></td>
+<td><p>stimulus arrays, available options, correct-response index</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A simulator-context name matching a named simulator argument is bound directly
+to that argument. Other selected names are forwarded in the simulator’s
+<code class="docutils literal notranslate"><span class="pre">context</span></code> mapping, so the simulator must accept a <code class="docutils literal notranslate"><span class="pre">context</span></code> keyword.
+Context-bound parameters replace prior or formula values with the same
+simulator-parameter name. They are expected to already be on the simulator
+scale.</p>
+<p>The processing order is therefore:</p>
+<ol class="arabic simple">
+<li><p>Sample model parameters and context.</p></li>
+<li><p>Apply latent links to configured prior parameters.</p></li>
+<li><p>Evaluate formulas with design context.</p></li>
+<li><p>Apply formula links to configured formula targets.</p></li>
+<li><p>Bind matching simulator-context variables and collect the remaining
+simulator context.</p></li>
+<li><p>Call the simulator.</p></li>
+</ol>
+<p>The examples below use the following imports:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">superstats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sup</span>
+
+<span class="n">SEED</span> <span class="o">=</span> <span class="mi">2026</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">SEED</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="a-minimal-routing-example">
+<h2><span class="section-number">5.2. </span>A minimal routing example<a class="headerlink" href="#a-minimal-routing-example" title="Link to this heading">#</a></h2>
+<p>This small simulator makes both routes visible. <code class="docutils literal notranslate"><span class="pre">difficulty</span></code> changes the
+parameter <code class="docutils literal notranslate"><span class="pre">theta</span></code> through a formula. <code class="docutils literal notranslate"><span class="pre">condition</span></code> matches a named simulator
+argument and is bound directly. <code class="docutils literal notranslate"><span class="pre">offset</span></code> does not match a simulator argument
+and is therefore passed through the simulator’s <code class="docutils literal notranslate"><span class="pre">context</span></code> mapping.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">observation_model</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="n">condition</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
+    <span class="n">observation</span> <span class="o">=</span> <span class="n">theta</span> <span class="o">+</span> <span class="n">condition</span> <span class="o">+</span> <span class="n">context</span><span class="p">[</span><span class="s2">&quot;offset&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;observation&quot;</span><span class="p">:</span> <span class="n">observation</span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="fixed-context">
+<h2><span class="section-number">5.3. </span>Fixed context<a class="headerlink" href="#fixed-context" title="Link to this heading">#</a></h2>
+<p>A mapping defines one fixed trial sequence. Each value may be a scalar, which
+is repeated over all trials, or an array whose first dimension equals
+<code class="docutils literal notranslate"><span class="pre">num_steps</span></code>. The complete sequence is repeated across simulated datasets. This
+is useful when every simulated participant should receive the same experimental
+design.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fixed_context</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;difficulty&quot;</span><span class="p">:</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span>
+    <span class="s2">&quot;condition&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+    <span class="s2">&quot;offset&quot;</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
+    <span class="s2">&quot;unused&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">],</span>
+<span class="p">}</span>
+
+<span class="n">fixed_model</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">prior</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">JointPrior</span><span class="p">(</span><span class="n">intercept</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">slope</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+    <span class="n">simulator</span><span class="o">=</span><span class="n">observation_model</span><span class="p">,</span>
+    <span class="n">formula</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Formula</span><span class="p">([</span>
+        <span class="s2">&quot;theta = intercept + slope * difficulty&quot;</span><span class="p">,</span>
+    <span class="p">]),</span>
+    <span class="n">context_simulator</span><span class="o">=</span><span class="n">fixed_context</span><span class="p">,</span>
+    <span class="n">design_context</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;difficulty&quot;</span><span class="p">,),</span>
+    <span class="n">simulator_context</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;condition&quot;</span><span class="p">,</span> <span class="s2">&quot;offset&quot;</span><span class="p">),</span>
+    <span class="n">missing</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">contamination</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">fixed_sample</span> <span class="o">=</span> <span class="n">fixed_model</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">num_steps</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">fixed_sample</span><span class="p">[</span><span class="s2">&quot;observation&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Context keys:&quot;</span><span class="p">,</span> <span class="n">fixed_model</span><span class="o">.</span><span class="n">context_keys</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Summary keys:&quot;</span><span class="p">,</span> <span class="n">fixed_model</span><span class="o">.</span><span class="n">summary_keys</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The unselected variable <code class="docutils literal notranslate"><span class="pre">unused</span></code> is neither part of the formula nor passed to
+the simulator. It is nevertheless returned and included in <code class="docutils literal notranslate"><span class="pre">summary_keys</span></code>.
+Selectors control generative routing; they do not remove variables from the
+data seen by the posterior encoder. Remove unwanted variables from the context
+source itself.</p>
+<p>A pandas <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> is another representation of the same fixed design.
+Column names become context names and rows become trials.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">context_frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;difficulty&quot;</span><span class="p">:</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span>
+    <span class="s2">&quot;condition&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+    <span class="s2">&quot;offset&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">],</span>
+<span class="p">})</span>
+
+<span class="n">frame_model</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">prior</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">JointPrior</span><span class="p">(</span><span class="n">intercept</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">slope</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+    <span class="n">simulator</span><span class="o">=</span><span class="n">observation_model</span><span class="p">,</span>
+    <span class="n">formula</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Formula</span><span class="p">([</span>
+        <span class="s2">&quot;theta = intercept + slope * difficulty&quot;</span><span class="p">,</span>
+    <span class="p">]),</span>
+    <span class="n">context_simulator</span><span class="o">=</span><span class="n">context_frame</span><span class="p">,</span>
+    <span class="n">design_context</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;difficulty&quot;</span><span class="p">,),</span>
+    <span class="n">simulator_context</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;condition&quot;</span><span class="p">,</span> <span class="s2">&quot;offset&quot;</span><span class="p">),</span>
+    <span class="n">missing</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">contamination</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">frame_sample</span> <span class="o">=</span> <span class="n">frame_model</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">context_frame</span><span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="context-sources">
+<h2><span class="section-number">5.4. </span>Context sources<a class="headerlink" href="#context-sources" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Model(context_simulator=...)</span></code> accepts four forms:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Source</p></th>
+<th class="head"><p>Behavior</p></th>
+<th class="head"><p>Expected shape</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mapping</p></td>
+<td><p>One fixed design, repeated across datasets</p></td>
+<td><p>scalar or <code class="docutils literal notranslate"><span class="pre">(num_steps,</span> <span class="pre">...)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></p></td>
+<td><p>One fixed design, with columns used as names</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(num_steps,</span> <span class="pre">num_columns)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Batched callable</p></td>
+<td><p>Generates fresh context for a complete batch</p></td>
+<td><p>returns <code class="docutils literal notranslate"><span class="pre">(batch_size,</span> <span class="pre">num_steps,</span> <span class="pre">...)</span></code> values</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ContextSimulator</span></code></p></td>
+<td><p>Explicit wrapper for batched or per-dataset generation</p></td>
+<td><p>depends on <code class="docutils literal notranslate"><span class="pre">is_batched</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A callable passed through <code class="docutils literal notranslate"><span class="pre">context_simulator</span></code> is automatically wrapped as a batched
+<code class="docutils literal notranslate"><span class="pre">ContextSimulator</span></code>. It must accept <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> and <code class="docutils literal notranslate"><span class="pre">num_steps</span></code> as keyword
+arguments and return a mapping with consistent string keys.</p>
+</section>
+<section id="simulating-context">
+<h2><span class="section-number">5.5. </span>Simulating context<a class="headerlink" href="#simulating-context" title="Link to this heading">#</a></h2>
+<p>Use generated context when the experimental design or environment should vary
+across simulated datasets. The following generator randomizes difficulty and
+condition independently while keeping a dataset-specific offset constant across
+its trials.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">generate_context</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">num_steps</span><span class="p">):</span>
+    <span class="n">dataset_offset</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;difficulty&quot;</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span>
+            <span class="p">[</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+            <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">num_steps</span><span class="p">),</span>
+        <span class="p">),</span>
+        <span class="s2">&quot;condition&quot;</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span>
+            <span class="mi">0</span><span class="p">,</span>
+            <span class="mi">2</span><span class="p">,</span>
+            <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">num_steps</span><span class="p">),</span>
+        <span class="p">),</span>
+        <span class="s2">&quot;offset&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span>
+            <span class="n">dataset_offset</span><span class="p">,</span>
+            <span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">num_steps</span><span class="p">),</span>
+        <span class="p">),</span>
+    <span class="p">}</span>
+
+
+<span class="n">generated_model</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">prior</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">JointPrior</span><span class="p">(</span><span class="n">intercept</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">slope</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+    <span class="n">simulator</span><span class="o">=</span><span class="n">observation_model</span><span class="p">,</span>
+    <span class="n">formula</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Formula</span><span class="p">([</span>
+        <span class="s2">&quot;theta = intercept + slope * difficulty&quot;</span><span class="p">,</span>
+    <span class="p">]),</span>
+    <span class="n">context_simulator</span><span class="o">=</span><span class="n">generate_context</span><span class="p">,</span>
+    <span class="n">design_context</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;difficulty&quot;</span><span class="p">,),</span>
+    <span class="n">simulator_context</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;condition&quot;</span><span class="p">,</span> <span class="s2">&quot;offset&quot;</span><span class="p">),</span>
+    <span class="n">missing</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">contamination</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">generated_sample</span> <span class="o">=</span> <span class="n">generated_model</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<section id="explicit-contextsimulator">
+<h3><span class="section-number">5.5.1. </span>Explicit <code class="docutils literal notranslate"><span class="pre">ContextSimulator</span></code><a class="headerlink" href="#explicit-contextsimulator" title="Link to this heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">ContextSimulator(...,</span> <span class="pre">is_batched=True)</span></code> when the function already
+generates a full batch. This is also what a direct callable <code class="docutils literal notranslate"><span class="pre">context_simulator</span></code> uses
+internally. Set <code class="docutils literal notranslate"><span class="pre">is_batched=False</span></code> when the function generates one dataset at a
+time and accepts only <code class="docutils literal notranslate"><span class="pre">num_steps</span></code>; the wrapper calls it once per batch element
+and stacks the results.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">generate_one_context</span><span class="p">(</span><span class="n">num_steps</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;difficulty&quot;</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">num_steps</span><span class="p">),</span>
+    <span class="p">}</span>
+
+
+<span class="n">unbatched_context</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">ContextSimulator</span><span class="p">(</span>
+    <span class="n">generate_one_context</span><span class="p">,</span>
+    <span class="n">is_batched</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">unbatched_draw</span> <span class="o">=</span> <span class="n">unbatched_context</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>A name may appear in both <code class="docutils literal notranslate"><span class="pre">design_context</span></code> and <code class="docutils literal notranslate"><span class="pre">simulator_context</span></code>. In that
+case, the same draw is available to the formula and simulator. Context and
+parameters share one namespace inside <code class="docutils literal notranslate"><span class="pre">Formula</span></code>, so a context name must not
+shadow a coefficient or other parameter name. Selectors must be sequences such
+as <code class="docutils literal notranslate"><span class="pre">(&quot;difficulty&quot;,)</span></code>, not a bare string. Missing selected names raise an error
+when the model validates its pilot draw.</p>
+</section>
+</section>
+<section id="context-as-regressors">
+<h2><span class="section-number">5.6. </span>Context as regressors<a class="headerlink" href="#context-as-regressors" title="Link to this heading">#</a></h2>
+<p>Regression uses <code class="docutils literal notranslate"><span class="pre">Formula</span></code> as the sole design API. A formula names a final
+simulator parameter on the left and combines coefficients with design context
+on the right. Formulas support numeric literals, parentheses, <code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code>, <code class="docutils literal notranslate"><span class="pre">*</span></code>,
+<code class="docutils literal notranslate"><span class="pre">/</span></code>, and <code class="docutils literal notranslate"><span class="pre">**</span></code>. They are evaluated in order, so later formulas may use earlier
+targets.</p>
+<p>More generally, for design columns <span class="math notranslate nohighlight">\(X_{btk}\)</span> and coefficients <span class="math notranslate nohighlight">\(B_{btkp}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\eta_{btp} = \sum_k X_{btk}B_{btkp}, \qquad
+\theta_{btp} = h_p(\eta_{btp}).\]</div>
+<p>A time-invariant coefficient is broadcast across trials, whereas a
+time-varying coefficient retains its full trajectory. Intercepts and slopes
+can vary independently; the output link does not depend on which coefficients
+vary. With a formula link, coefficients are defined on the predictor scale. In
+particular, at a zero-valued covariate the simulator parameter is <span class="math notranslate nohighlight">\(h_p(\beta_0)\)</span>,
+not <span class="math notranslate nohighlight">\(\beta_0\)</span>, and coefficient priors should be chosen accordingly.</p>
+<p>Interactions can be written directly, for example
+<code class="docutils literal notranslate"><span class="pre">&quot;a</span> <span class="pre">=</span> <span class="pre">a_0</span> <span class="pre">+</span> <span class="pre">b_a</span> <span class="pre">*</span> <span class="pre">difficulty</span> <span class="pre">+</span> <span class="pre">b_interaction</span> <span class="pre">*</span> <span class="pre">difficulty</span> <span class="pre">*</span> <span class="pre">reward&quot;</span></code>.
+Categorical predictors can be declared with <code class="docutils literal notranslate"><span class="pre">sup.Categorical</span></code> and used through
+<code class="docutils literal notranslate"><span class="pre">C(...)</span></code> terms, as shown below. Superstats does not implicitly standardize
+predictors or generate random design columns. Use the same scaling during
+simulation and inference.</p>
+<section id="categorical-predictors">
+<h3><span class="section-number">5.6.1. </span>Categorical predictors<a class="headerlink" href="#categorical-predictors" title="Link to this heading">#</a></h3>
+<p>Supply one context variable with its original category labels. A fixed schema
+declares every possible level and the reference category; <code class="docutils literal notranslate"><span class="pre">C(...)</span></code> associates
+each non-reference level with an effect. No dummy columns need to be created.
+Numeric 0/1 dummy predictors still work directly, for example
+<code class="docutils literal notranslate"><span class="pre">&quot;v</span> <span class="pre">=</span> <span class="pre">v_0</span> <span class="pre">+</span> <span class="pre">b_dummy</span> <span class="pre">*</span> <span class="pre">dummy&quot;</span></code>, without <code class="docutils literal notranslate"><span class="pre">C(...)</span></code> or a categorical declaration.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">condition_formula</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Formula</span><span class="p">(</span>
+    <span class="p">[</span><span class="s2">&quot;v = v_0 + C(condition, low=b_low, high=b_high)&quot;</span><span class="p">],</span>
+    <span class="n">categorical</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;condition&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">Categorical</span><span class="p">(</span>
+            <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;control&quot;</span><span class="p">,</span> <span class="s2">&quot;low&quot;</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">],</span>
+            <span class="n">reference</span><span class="o">=</span><span class="s2">&quot;control&quot;</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+
+<span class="n">condition_prior</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">JointPrior</span><span class="p">(</span>
+    <span class="n">v_0</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span>
+    <span class="n">b_low</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+    <span class="n">b_high</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">condition_model</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">prior</span><span class="o">=</span><span class="n">condition_prior</span><span class="p">,</span>
+    <span class="n">simulator</span><span class="o">=</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;observation&quot;</span><span class="p">:</span> <span class="n">v</span><span class="p">},</span>
+    <span class="n">formula</span><span class="o">=</span><span class="n">condition_formula</span><span class="p">,</span>
+    <span class="n">context_simulator</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;condition&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;control&quot;</span><span class="p">,</span> <span class="s2">&quot;low&quot;</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">,</span> <span class="s2">&quot;low&quot;</span><span class="p">]},</span>
+    <span class="n">design_context</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;condition&quot;</span><span class="p">,),</span>
+    <span class="n">missing</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The resulting predictor is <code class="docutils literal notranslate"><span class="pre">v_0</span></code> for control trials, <code class="docutils literal notranslate"><span class="pre">v_0</span> <span class="pre">+</span> <span class="pre">b_low</span></code> for low
+trials, and <code class="docutils literal notranslate"><span class="pre">v_0</span> <span class="pre">+</span> <span class="pre">b_high</span></code> for high trials. Treatment coding is currently the
+supported regression coding: the reference contributes zero, and every other
+level requires exactly one effect. <code class="docutils literal notranslate"><span class="pre">C(...)</span></code> evaluates to the selected effect
+at each trial. With a formula link, these differences are on the predictor
+scale, before the link is applied.</p>
+<p>Effects can be numeric constants or arithmetic expressions involving named
+coefficients. Specify coefficients in <code class="docutils literal notranslate"><span class="pre">JointPrior</span></code> as usual: they can be fixed,
+inferred once per dataset, or time-varying transitions independently for each
+level. Effects can differ between targets while sharing the same predictor
+schema, for example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">condition_formula</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Formula</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="s2">&quot;v = v_0 + C(condition, low=b_v_low, high=b_v_high)&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;a = a_0 + C(condition, low=b_a_low, high=b_a_high)&quot;</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="n">categorical</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;condition&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">Categorical</span><span class="p">([</span><span class="s2">&quot;control&quot;</span><span class="p">,</span> <span class="s2">&quot;low&quot;</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">],</span> <span class="n">reference</span><span class="o">=</span><span class="s2">&quot;control&quot;</span><span class="p">),</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>For numeric labels, Boolean labels, or strings that are not Python keyword
+argument names, pass a literal mapping instead:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">numeric_formula</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Formula</span><span class="p">(</span>
+    <span class="p">[</span><span class="s2">&quot;v = v_0 + C(condition, {-1: b_low, 2: b_high})&quot;</span><span class="p">],</span>
+    <span class="n">categorical</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;condition&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">Categorical</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">reference</span><span class="o">=</span><span class="mi">0</span><span class="p">)},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Numeric labels are treated as nominal categories. Levels must be at least two
+distinct strings, finite numbers, or Booleans of the same kind. The schema is
+immutable, its reference is explicit, and its level ordering stays fixed even
+when a batch contains only a subset of levels. Unknown or missing labels raise
+an error; they are never silently treated as the reference. Declared categorical
+predictors must appear in <code class="docutils literal notranslate"><span class="pre">design_context</span></code> and must be used through <code class="docutils literal notranslate"><span class="pre">C(...)</span></code>
+in formulas. Each declaration must be used, and formula targets cannot
+overwrite categorical context.</p>
+<p>Ordinary arithmetic composes with categorical terms. For example,
+<code class="docutils literal notranslate"><span class="pre">&quot;v</span> <span class="pre">=</span> <span class="pre">v_0</span> <span class="pre">+</span> <span class="pre">C(condition,</span> <span class="pre">low=b_low,</span> <span class="pre">high=b_high)</span> <span class="pre">*</span> <span class="pre">difficulty&quot;</span></code> specifies
+condition-specific slopes relative to a zero reference slope. Multiplying two
+<code class="docutils literal notranslate"><span class="pre">C(...)</span></code> terms gives a product of their effects. To estimate unrestricted
+interactions, give the level combinations independent coefficients, for example
+<code class="docutils literal notranslate"><span class="pre">C(a,</span> <span class="pre">treatment=C(b,</span> <span class="pre">active=b_interaction))</span></code> for two binary predictors. This
+does not implicitly add main effects.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Model.sample()</span></code> returns raw category labels under the original context key.
+<code class="docutils literal notranslate"><span class="pre">Workflow.prepare_data()</span></code> accepts and validates those same labels in empirical
+DataFrame columns. The default adapter supplies the network with a full one-hot
+vector in declared level order, including the reference level; these features
+are separate from the treatment-coded regression effects. Adapter checkpoints
+preserve the schema. A custom adapter must provide its own categorical encoding.</p>
+<p>When observations are missing, context labels at those trials are masked using
+the model’s missing-value convention. The default adapter ignores labels only
+at explicitly masked positions and encodes them as all-zero vectors. Unknown
+labels on observed trials remain errors. For posterior prediction, pass the
+original, unmasked category labels through <code class="docutils literal notranslate"><span class="pre">Workflow.resimulate(context=...)</span></code>;
+pass an empirical <code class="docutils literal notranslate"><span class="pre">missing_mask</span></code> separately if it should be reproduced.</p>
+</section>
+<section id="multiple-regression-targets">
+<h3><span class="section-number">5.6.2. </span>Multiple regression targets<a class="headerlink" href="#multiple-regression-targets" title="Link to this heading">#</a></h3>
+<p>The example below assigns one regressor to DDM drift and another to boundary
+separation:</p>
+<div class="math notranslate nohighlight">
+\[v_t = h_v(\beta_{v,0} + \beta_{v,1}x_{v,t}), \qquad
+a_t = h_a(\beta_{a,0} + \beta_{a,1}x_{a,t}).\]</div>
+<p>The coefficients are inferred on the raw predictor scale. <code class="docutils literal notranslate"><span class="pre">Model</span></code> applies the
+links to the completed formula outputs immediately before calling the DDM.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">NUM_STEPS</span> <span class="o">=</span> <span class="mi">30</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_ddm_design</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">num_steps</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;x_drift&quot;</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span>
+            <span class="p">[</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+            <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">num_steps</span><span class="p">),</span>
+        <span class="p">),</span>
+        <span class="s2">&quot;x_boundary&quot;</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span>
+            <span class="p">[</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+            <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">num_steps</span><span class="p">),</span>
+        <span class="p">),</span>
+    <span class="p">}</span>
+
+
+<span class="n">ddm_formula</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Formula</span><span class="p">([</span>
+    <span class="s2">&quot;v = v_intercept + v_slope * x_drift&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;a = a_intercept + a_slope * x_boundary&quot;</span><span class="p">,</span>
+<span class="p">])</span>
+
+<span class="n">ddm_prior</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">JointPrior</span><span class="p">(</span>
+    <span class="n">v_intercept</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.6</span><span class="p">),</span>
+    <span class="n">v_slope</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.3</span><span class="p">),</span>
+    <span class="n">a_intercept</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.4</span><span class="p">),</span>
+    <span class="n">a_slope</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">Prior</span><span class="p">(</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=-</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.25</span><span class="p">),</span>
+    <span class="n">tau</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
+    <span class="n">bias</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">ddm_model</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">prior</span><span class="o">=</span><span class="n">ddm_prior</span><span class="p">,</span>
+    <span class="n">simulator</span><span class="o">=</span><span class="n">sup</span><span class="o">.</span><span class="n">simulation</span><span class="o">.</span><span class="n">sample_ddm</span><span class="p">,</span>
+    <span class="n">formula</span><span class="o">=</span><span class="n">ddm_formula</span><span class="p">,</span>
+    <span class="n">context_simulator</span><span class="o">=</span><span class="n">generate_ddm_design</span><span class="p">,</span>
+    <span class="n">design_context</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;x_drift&quot;</span><span class="p">,</span> <span class="s2">&quot;x_boundary&quot;</span><span class="p">),</span>
+    <span class="n">simulator_context</span><span class="o">=</span><span class="p">(),</span>
+    <span class="n">formula_link_function</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;v&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">LinkFunction</span><span class="p">(</span>
+            <span class="s2">&quot;scaled_sigmoid&quot;</span><span class="p">,</span>
+            <span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">),</span>
+        <span class="p">),</span>
+        <span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="n">sup</span><span class="o">.</span><span class="n">LinkFunction</span><span class="p">(</span>
+            <span class="s2">&quot;scaled_sigmoid&quot;</span><span class="p">,</span>
+            <span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">),</span>
+        <span class="p">),</span>
+    <span class="p">},</span>
+    <span class="n">missing</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">contamination</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">ddm_sample</span> <span class="o">=</span> <span class="n">ddm_model</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="n">NUM_STEPS</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Time-varying inference targets:&quot;</span><span class="p">,</span> <span class="n">ddm_model</span><span class="o">.</span><span class="n">local_keys</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Time-invariant inference targets:&quot;</span><span class="p">,</span> <span class="n">ddm_model</span><span class="o">.</span><span class="n">shared_keys</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Formula-derived parameters:&quot;</span><span class="p">,</span> <span class="n">ddm_model</span><span class="o">.</span><span class="n">formula_keys</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Workflow summaries:&quot;</span><span class="p">,</span> <span class="n">ddm_model</span><span class="o">.</span><span class="n">summary_keys</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">v</span></code> and <code class="docutils literal notranslate"><span class="pre">a</span></code> vary across trials because their regressors vary, but they are
+deterministic formula outputs rather than independent posterior targets. The
+posterior learns the four free coefficients. Formula targets are returned at
+their final linked values for inspection and are listed in
+<code class="docutils literal notranslate"><span class="pre">model.formula_keys</span></code>; they are not added to the inference targets, summary
+inputs, or raw-prior plots. Posterior resimulation reconstructs them from the
+raw inferred coefficients and the supplied context.</p>
+</section>
+</section>
+<section id="context-during-inference">
+<h2><span class="section-number">5.7. </span>Context during inference<a class="headerlink" href="#context-during-inference" title="Link to this heading">#</a></h2>
+<p>The default adapter concatenates observations, time, and every generated
+context variable into <code class="docutils literal notranslate"><span class="pre">summary_variables</span></code>. Consequently, the posterior is
+conditioned on the design that generated each observation. The four
+coefficients are time-invariant, so this model activates only the workflow’s
+invariant posterior head.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workflow</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">Workflow</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">ddm_model</span><span class="p">,</span>
+    <span class="n">estimator</span><span class="o">=</span><span class="s2">&quot;marginal&quot;</span><span class="p">,</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;smoothing&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">adapted</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">adapter</span><span class="p">(</span><span class="n">ddm_sample</span><span class="p">)</span>
+<span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span><span class="o">.</span><span class="n">shape</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">adapted</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+</pre></div>
+</div>
+<p>A small offline training run would then use the complete model output:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">train_data</span> <span class="o">=</span> <span class="n">ddm_model</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">1_000</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="n">NUM_STEPS</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">validation_data</span> <span class="o">=</span> <span class="n">ddm_model</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="n">NUM_STEPS</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">history</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">fit_offline</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">train_data</span><span class="p">,</span>
+    <span class="n">validation_data</span><span class="o">=</span><span class="n">validation_data</span><span class="p">,</span>
+    <span class="n">epochs</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Increase the simulation budget and number of epochs for an application.</p>
+</section>
+<section id="preserve-context-during-posterior-resimulation">
+<h2><span class="section-number">5.8. </span>Preserve context during posterior resimulation<a class="headerlink" href="#preserve-context-during-posterior-resimulation" title="Link to this heading">#</a></h2>
+<p>When fitting observed data, posterior prediction should normally use the
+original design rather than generate a new one. Pass the observed context to
+<code class="docutils literal notranslate"><span class="pre">Workflow.resimulate()</span></code>. Batched context values have shape
+<code class="docutils literal notranslate"><span class="pre">(datasets,</span> <span class="pre">steps,</span> <span class="pre">...)</span></code>; the workflow selects <code class="docutils literal notranslate"><span class="pre">data_idx</span></code> and repeats the design
+for the requested posterior simulations.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">observed</span> <span class="o">=</span> <span class="n">ddm_model</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="o">=</span><span class="n">NUM_STEPS</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">posterior</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">observed</span><span class="p">,</span>
+    <span class="n">num_samples</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+    <span class="n">batch_size</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">observed_context</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">key</span><span class="p">:</span> <span class="n">observed</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;x_drift&quot;</span><span class="p">,</span> <span class="s2">&quot;x_boundary&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="n">prediction</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">resimulate</span><span class="p">(</span>
+    <span class="n">estimates</span><span class="o">=</span><span class="n">posterior</span><span class="p">,</span>
+    <span class="n">num_sims</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+    <span class="n">rng</span><span class="o">=</span><span class="n">SEED</span><span class="p">,</span>
+    <span class="n">context</span><span class="o">=</span><span class="n">observed_context</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>For empirical data, include every context variable in <code class="docutils literal notranslate"><span class="pre">data_mapping</span></code> alongside
+the observations. <code class="docutils literal notranslate"><span class="pre">workflow.prepare_data()</span></code> reshapes both observation and
+context columns with the same dataset and trial ordering. Mapping values must
+match the model’s <code class="docutils literal notranslate"><span class="pre">summary_keys</span></code> (its observation and context keys). An
+observation-only mapping matching <code class="docutils literal notranslate"><span class="pre">data_keys</span></code> remains supported when context
+arrays are attached separately.</p>
+<p>Use the same coding and scaling at training and inference time. Changing a
+regressor’s reference level or scale changes the meaning of its coefficients.</p>
+</section>
+<section id="common-pitfalls">
+<h2><span class="section-number">5.9. </span>Common pitfalls<a class="headerlink" href="#common-pitfalls" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>A fixed mapping or DataFrame must contain exactly <code class="docutils literal notranslate"><span class="pre">num_steps</span></code> trial rows; it
+is then repeated across datasets.</p></li>
+<li><p>A batched generator must return arrays beginning with
+<code class="docutils literal notranslate"><span class="pre">(batch_size,</span> <span class="pre">num_steps)</span></code>. Use <code class="docutils literal notranslate"><span class="pre">is_batched=False</span></code> for one-dataset generators.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">design_context</span></code> and <code class="docutils literal notranslate"><span class="pre">simulator_context</span></code> must be sequences, even when
+selecting one name: use <code class="docutils literal notranslate"><span class="pre">(&quot;x&quot;,)</span></code>.</p></li>
+<li><p>Every selected name must be produced by the context source.</p></li>
+<li><p>Non-matching simulator-context names require a simulator that accepts
+<code class="docutils literal notranslate"><span class="pre">context</span></code>.</p></li>
+<li><p>Context names used by <code class="docutils literal notranslate"><span class="pre">Formula</span></code> must not shadow parameter names.</p></li>
+<li><p>Formula coefficients live on the raw predictor scale unless they have a
+latent link. Formula links constrain final formula targets.</p></li>
+<li><p>Formula-derived parameters are returned for inspection but are not additional
+inference targets.</p></li>
+<li><p>Posterior resimulation should receive the original observed context when
+predictions must preserve the experimental design.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="model.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">4. </span>Model</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="augmentation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">6. </span>Data Augmentation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#design-context-and-simulator-context">5.1. Design context and simulator context</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-minimal-routing-example">5.2. A minimal routing example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed-context">5.3. Fixed context</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#context-sources">5.4. Context sources</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simulating-context">5.5. Simulating context</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-contextsimulator">5.5.1. Explicit <code class="docutils literal notranslate"><span class="pre">ContextSimulator</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#context-as-regressors">5.6. Context as regressors</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#categorical-predictors">5.6.1. Categorical predictors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multiple-regression-targets">5.6.2. Multiple regression targets</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#context-during-inference">5.7. Context during inference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preserve-context-during-posterior-resimulation">5.8. Preserve context during posterior resimulation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-pitfalls">5.9. Common pitfalls</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/user_guide/context.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Lukas Schumacher and Stefan Radev.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

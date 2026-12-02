@@ -1,0 +1,12 @@
+superstats.workflow.categorical
+===============================
+
+.. automodule:: superstats.workflow.categorical
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      EncodeCategorical
+   

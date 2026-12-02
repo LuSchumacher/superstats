@@ -1,0 +1,6 @@
+superstats.defaults.plotting
+============================
+
+.. automodule:: superstats.defaults.plotting
+
+   

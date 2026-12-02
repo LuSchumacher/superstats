@@ -1,0 +1,33 @@
+superstats.simulation.conditional
+=================================
+
+.. automodule:: superstats.simulation.conditional
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      condition_indices
+      invariant_parameter_names
+      joint_prior_groups
+      parameter_base_name
+      parameter_bounds
+      parameter_dependencies
+      parameter_display_names
+      parameter_view_groups
+      parameter_views
+      posterior_invariant_samples
+      posterior_parameters
+      prior_parameters
+      prior_plot_samples
+      raw_parameter_names
+      target_parameters
+      varying_parameter_names
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      ConditionalDraws
+   

@@ -11,6 +11,7 @@
    :recursive:
 
    dispatch
+   indexing
    logging
    plotting
    transformations

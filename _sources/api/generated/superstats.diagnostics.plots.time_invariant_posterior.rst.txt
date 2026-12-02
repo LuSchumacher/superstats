@@ -1,0 +1,12 @@
+superstats.diagnostics.plots.time\_invariant\_posterior
+=======================================================
+
+.. automodule:: superstats.diagnostics.plots.time_invariant_posterior
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_time_invariant_posterior
+   

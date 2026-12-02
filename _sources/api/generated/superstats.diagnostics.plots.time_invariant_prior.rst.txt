@@ -1,0 +1,12 @@
+superstats.diagnostics.plots.time\_invariant\_prior
+===================================================
+
+.. automodule:: superstats.diagnostics.plots.time_invariant_prior
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_time_invariant_prior
+   

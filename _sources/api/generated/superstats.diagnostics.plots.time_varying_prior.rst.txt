@@ -1,0 +1,12 @@
+superstats.diagnostics.plots.time\_varying\_prior
+=================================================
+
+.. automodule:: superstats.diagnostics.plots.time_varying_prior
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_time_varying_prior
+   

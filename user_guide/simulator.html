@@ -32,7 +32,7 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
   
   <!-- So that users can add custom icons -->
@@ -44,7 +44,7 @@
     <script src="../_static/documentation_options.js?v=e3a6060d"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/simulator';</script>
@@ -52,7 +52,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="3. Joint Prior" href="joint_prior.html" />
-    <link rel="prev" title="1. Introduction" href="introduction.html" />
+    <link rel="prev" title="1. Core concepts" href="introduction.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
@@ -145,7 +145,7 @@
     
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -267,7 +267,7 @@
     
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    User Guide
+    User guide
   </a>
 </li>
 
@@ -349,9 +349,14 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Core concepts</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">2. Simulator</a></li>
 <li class="toctree-l1"><a class="reference internal" href="joint_prior.html">3. Joint Prior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">4. Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="context.html">5. Context</a></li>
+<li class="toctree-l1"><a class="reference internal" href="augmentation.html">6. Data Augmentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimators.html">7. Posterior estimators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagnostics.html">8. Diagnostics</a></li>
 </ul>
 </div>
 </nav></div>
@@ -393,7 +398,7 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User Guide</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">2. </span>Simulator</span></li>
   </ul>
@@ -416,8 +421,8 @@
 <h1><span class="section-number">2. </span>Simulator<a class="headerlink" href="#simulator" title="Link to this heading">#</a></h1>
 <p>The first step in our workflow is to formalize a data-generating process, which in Superstats we also call low-level observation model <span class="math notranslate nohighlight">\(\mathcal{G}\)</span>. Formally, it implements</p>
 <div class="math notranslate nohighlight">
-\[x_t = \mathcal{G}(\theta_t, z_t), \qquad t = 1, \dots, T\]</div>
-<p>where <span class="math notranslate nohighlight">\(\theta_t\)</span> collects the model parameters at time step <span class="math notranslate nohighlight">\(t\)</span> and <span class="math notranslate nohighlight">\(z_t\)</span> is the simulator’s own source of randomness (e.g. diffusion noise). Superstats relies entirely on amortized Bayesian inference for estimating parameters <span class="math notranslate nohighlight">\(\theta\)</span>, and therefore only requires that <span class="math notranslate nohighlight">\(\mathcal{G}\)</span> can be <em>simulated</em> — no closed-form likelihood is needed.</p>
+\[x_t = \mathcal{G}(x_{1:t-1}; \theta_t, \lambda), \qquad t = 1, \dots, T\]</div>
+<p>where <span class="math notranslate nohighlight">\(x_{1:t-1}\)</span> is the observation time series, <span class="math notranslate nohighlight">\(\theta_t\)</span> the time-varying model parameters at time step <span class="math notranslate nohighlight">\(t\)</span>, and <span class="math notranslate nohighlight">\(\lambda\)</span> the time-invariant observation-model parameters. Any simulator randomness, such as diffusion noise, is implicit in <span class="math notranslate nohighlight">\(\mathcal{G}\)</span>.</p>
 <p><strong>Function signature.</strong>
 Superstats expects a function that:</p>
 <ul class="simple">
@@ -427,13 +432,13 @@ Superstats expects a function that:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">observation_model</span><span class="p">(</span>
     <span class="n">param_1</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>    <span class="c1"># shape (num_steps,)</span>
     <span class="n">param_2</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>    <span class="c1"># shape (num_steps,)</span>
-    <span class="o">...</span>
+    <span class="n">param_n</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>    <span class="c1"># shape (num_steps,)</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span> <span class="c1"># variables with shape (num_steps,)</span>
     <span class="o">...</span>
 </pre></div>
 </div>
 <p><strong>Simulation speed.</strong>
-You will probably need to simulate many datasets, both for simulation-based calibration and for model verification. We recommend using just-in-time compilation and parallelizing across simulated datasets, for example via <code class="docutils literal notranslate"><span class="pre">numba</span></code> or <code class="docutils literal notranslate"><span class="pre">jax</span></code>, to substantially speed up the simulator’s execution.</p>
+You will probably need to simulate many datasets, both for neural network training and for model verification. We recommend using just-in-time compilation and parallelizing across simulated datasets, for example via <code class="docutils literal notranslate"><span class="pre">numba</span></code> or <code class="docutils literal notranslate"><span class="pre">jax</span></code>, to substantially speed up the simulator’s execution.</p>
 <p><strong>Fixing parameters.</strong>
 We can fix parameters in two ways: either directly in the simulator, or in the next step, where we specify priors for the simulator. We recommend fixing a parameter in the simulator only if it is unlikely to be a target of inference, even though it could in theory be estimated (e.g., diffusion noise in an evidence accumulation model).</p>
 <section id="example-diffusion-decision-model-ddm">
@@ -443,19 +448,13 @@ We can fix parameters in two ways: either directly in the simulator, or in the n
 \[dx = v_t \, dt + \sigma \, dW_t.\]</div>
 <p>Evidence <span class="math notranslate nohighlight">\(x\)</span> starts at <span class="math notranslate nohighlight">\(\text{bias}_t \cdot a_t\)</span> and accumulates until it hits <span class="math notranslate nohighlight">\(a_t\)</span> (upper boundary, choice <span class="math notranslate nohighlight">\(=1\)</span>) or <span class="math notranslate nohighlight">\(0\)</span> (lower boundary, choice <span class="math notranslate nohighlight">\(=0\)</span>); the response time is <span class="math notranslate nohighlight">\(\tau_t\)</span> (non-decision time) plus the time to reach a boundary. <span class="math notranslate nohighlight">\(v_t\)</span> is the drift rate, <span class="math notranslate nohighlight">\(a_t\)</span> the boundary separation (speed–accuracy trade-off), and <span class="math notranslate nohighlight">\(\text{bias}_t \in (0,1)\)</span> the relative starting point — <span class="math notranslate nohighlight">\(0.5\)</span> is unbiased, and values above or below shift the start point toward the upper or lower boundary, respectively.</p>
 <p>The DDM is already implemented in Superstats.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">superstats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sup</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">superstats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sup</span>
 
 <span class="n">simulator</span> <span class="o">=</span> <span class="n">sup</span><span class="o">.</span><span class="n">simulation</span><span class="o">.</span><span class="n">cognitive</span><span class="o">.</span><span class="n">sample_ddm</span>
 </pre></div>
 </div>
-</div>
-</div>
 <p><code class="docutils literal notranslate"><span class="pre">sample_ddm</span></code> integrates the DDM via Euler–Maruyama: at each step of size <code class="docutils literal notranslate"><span class="pre">dt</span></code>, it adds drift <code class="docutils literal notranslate"><span class="pre">v_t</span> <span class="pre">*</span> <span class="pre">dt</span></code> plus Gaussian noise scaled by <code class="docutils literal notranslate"><span class="pre">sigma</span> <span class="pre">*</span> <span class="pre">sqrt(dt)</span></code>, checking for a boundary crossing after each step. Trials that do not resolve within <code class="docutils literal notranslate"><span class="pre">max_steps</span></code> are marked as timeouts (RT <span class="math notranslate nohighlight">\(= -1.0\)</span>). Trials are simulated in parallel via <code class="docutils literal notranslate"><span class="pre">numba</span></code>.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numba</span><span class="w"> </span><span class="kn">import</span> <span class="n">njit</span><span class="p">,</span> <span class="n">prange</span>
 
 <span class="nd">@njit</span><span class="p">(</span><span class="n">parallel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -498,15 +497,14 @@ We can fix parameters in two ways: either directly in the simulator, or in the n
     <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;response_time&quot;</span><span class="p">:</span> <span class="n">response_time</span><span class="p">,</span> <span class="s2">&quot;choice&quot;</span><span class="p">:</span> <span class="n">choice</span><span class="p">}</span>
 </pre></div>
 </div>
-</div>
-</div>
 </section>
 <section id="other-built-in-simulators">
 <h2><span class="section-number">2.2. </span>Other Built-in Simulators<a class="headerlink" href="#other-built-in-simulators" title="Link to this heading">#</a></h2>
-<p>Besides the DDM, Superstats has the following models implemented:</p>
+<p>Besides the DDM, Superstats has the following cognitive models implemented:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">sup.simulation.cognitive.sample_rdm</span></code> <span class="math notranslate nohighlight">\(-\)</span> Racing Diffusion Model (<a class="reference external" href="https://doi.org/10.3758/s13423-020-01719-6">Tillman, et al., 2020</a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sup.simulation.cognitive.sample_cdm</span></code> <span class="math notranslate nohighlight">\(-\)</span> Circular Diffusion Model (<a class="reference external" href="https://doi.org/10.1037/rev0000023">Smith, 2016</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sup.simulation.cognitive.sample_cpt</span></code> <span class="math notranslate nohighlight">\(-\)</span> Cumulative Prospect Theory (CPT) model for binary choices between risky options (<a class="reference external" href="https://doi.org/10.1007/BF00122574">Tversky and Kahneman, 1992</a>)</p></li>
 </ul>
 <p>Please feel free to contribute additional models, either by opening a pull request or an issue with a feature request.</p>
 </section>
@@ -528,7 +526,7 @@ We can fix parameters in two ways: either directly in the simulator, or in the n
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">1. </span>Introduction</p>
+        <p class="prev-next-title"><span class="section-number">1. </span>Core concepts</p>
       </div>
     </a>
     <a class="right-next"
@@ -567,7 +565,7 @@ We can fix parameters in two ways: either directly in the simulator, or in the n
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="../_sources/user_guide/simulator.ipynb.txt">
+    <a href="../_sources/user_guide/simulator.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>

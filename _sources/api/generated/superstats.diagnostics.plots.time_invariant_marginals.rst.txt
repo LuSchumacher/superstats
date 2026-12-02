@@ -1,0 +1,12 @@
+superstats.diagnostics.plots.time\_invariant\_marginals
+=======================================================
+
+.. automodule:: superstats.diagnostics.plots.time_invariant_marginals
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_marginals
+   
